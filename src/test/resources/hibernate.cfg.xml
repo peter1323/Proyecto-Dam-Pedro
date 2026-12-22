@@ -14,5 +14,6 @@
         <mapping class="com.mycompany.Modelo.Equipo"/>
         <mapping class="com.mycompany.Modelo.Entrenadores"/>
         <mapping class="com.mycompany.Modelo.Jugadores"/>
+        <mapping class="com.mycompany.Modelo.Partidos"/>
     </session-factory>
 </hibernate-configuration>

@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.mycompany.Modelo.Entrenadores;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
+import com.mycompany.Modelo.Partidos;
+import java.time.LocalDate;
 import java.util.List;
 import org.hibernate.Session;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,7 +28,7 @@ class BaseDeDatosTest {
   void prepararDatos() {
     try (Session session = HibernateUtil.getSessionFactory().openSession()) {
       session.beginTransaction();
-      for (String tabla : List.of("Jugadores", "Entrenadores", "Equipo", "Usuarios")) {
+      for (String tabla : List.of("Partidos", "Jugadores", "Entrenadores", "Equipo", "Usuarios")) {
         session.createQuery("DELETE FROM " + tabla).executeUpdate();
       }
       session.getTransaction().commit();
@@ -156,6 +158,39 @@ class BaseDeDatosTest {
     assertEquals(33, sqlhelpercomun.obtenerJugadores().get(1).getDorsal());
     // Con su propio dorsal si puede cambiar el nombre
     assertTrue(actualizar.actualizarJugador(marc, "Marcos", 33));
+  }
+
+  @Test
+  void soloGuardaPartidosValidosYLosBorraElEquipoDeCasa() {
+    guardarEquipoConJugador("Lakers", "Pau", 16);
+    Equipo lakers = sqlhelpercomun.obtenerEquipo();
+    assertTrue(registro.introducirUsuario("bea", "clave1", "bea@correo.com", "Bea", "Lopez"));
+    SesionUsuario.setUsuario("bea");
+    guardarEquipoConJugador("Bulls", "Toni", 7);
+    Equipo bulls = sqlhelpercomun.obtenerEquipo();
+    SesionUsuario.setUsuario("ana");
+    sqlhelperinscripartido inscribir = new sqlhelperinscripartido();
+    LocalDate fecha = LocalDate.of(2024, 2, 29);
+
+    assertFalse(inscribir.inscribirPartido(null, fecha, 80, 70));
+    assertFalse(inscribir.inscribirPartido(lakers, fecha, 80, 70));
+    assertFalse(inscribir.inscribirPartido(bulls, fecha, 80, 80));
+    assertFalse(inscribir.inscribirPartido(bulls, fecha, -1, 80));
+    assertFalse(inscribir.inscribirPartido(bulls, LocalDate.now().plusDays(1), 80, 70));
+    assertTrue(inscribir.inscribirPartido(bulls, fecha, 80, 70));
+    // El mismo partido no se puede inscribir dos veces
+    assertFalse(inscribir.inscribirPartido(bulls, fecha, 90, 70));
+
+    List<Partidos> partidos = sqlhelpertablas.selectPartidos();
+    assertEquals(1, partidos.size());
+    assertEquals(fecha, partidos.get(0).getFecha());
+    assertEquals("Bulls", partidos.get(0).getVisitante().getNombreEquipo());
+
+    SesionUsuario.setUsuario("bea");
+    assertFalse(new sqlhelperborrarpartido().borrarPartido(partidos.get(0)));
+    SesionUsuario.setUsuario("ana");
+    assertTrue(new sqlhelperborrarpartido().borrarPartido(partidos.get(0)));
+    assertTrue(sqlhelpertablas.selectPartidos().isEmpty());
   }
 
   private void guardarEquipoConJugador(String nombreEquipo, String nombreJugador, int dorsal) {

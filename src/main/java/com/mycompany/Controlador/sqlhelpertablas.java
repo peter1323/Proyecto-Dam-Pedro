@@ -6,7 +6,9 @@ package com.mycompany.Controlador;
 
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
+import com.mycompany.Modelo.Partidos;
 import java.util.List;
+import javax.swing.JOptionPane;
 import org.hibernate.Session;
 
 /**
@@ -35,6 +37,21 @@ public class sqlhelpertablas {
     String hql = "FROM Jugadores j JOIN FETCH j.equipo ORDER BY j.idjugador";
     try (Session session = HibernateUtil.getSessionFactory().openSession()) {
       return session.createQuery(hql, Jugadores.class).list();
+    }
+  }
+
+  /**
+   * Metodo para meter en una tabla los partidos de todos los equipos
+   * @return devuelve los partidos, primero los mas recientes
+   */
+  public static List<Partidos> selectPartidos() {
+    String hql = "FROM Partidos p JOIN FETCH p.local JOIN FETCH p.visitante ORDER BY p.fecha DESC, p.idpartido DESC";
+    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+      return session.createQuery(hql, Partidos.class).list();
+    } catch (Exception e) {
+      e.printStackTrace();
+      JOptionPane.showMessageDialog(null, "No se han podido cargar los partidos. Comprueba que MySQL está encendido y que existe la tabla partidos", "Error", JOptionPane.ERROR_MESSAGE);
+      return List.of();
     }
   }
 }
