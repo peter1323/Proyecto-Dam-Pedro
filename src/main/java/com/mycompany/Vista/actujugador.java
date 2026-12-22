@@ -4,6 +4,7 @@
  */
 package com.mycompany.Vista;
 
+import com.mycompany.Controlador.ValidadorTexto;
 import com.mycompany.Controlador.sqlhelperactujugador;
 import com.mycompany.Controlador.sqlhelperborrarjugador;
 import com.mycompany.Controlador.sqlhelpercomun;
@@ -280,14 +281,14 @@ public class actujugador extends javax.swing.JPanel {
    */
     private void btnactujugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnactujugadorActionPerformed
     Jugadores jugador = obtenerSeleccionado();
-    String nombre = tfnombre.getText();
-    String dorsalText = tfdorsal.getText();
+    String nombre = tfnombre.getText().strip();
+    String dorsalText = tfdorsal.getText().strip();
+    String motivo = ValidadorTexto.revisarTextos(50, nombre, dorsalText);
 
     if (jugador == null) {
       JOptionPane.showMessageDialog(this, "Elige un jugador de la tabla", "Jugadores", JOptionPane.WARNING_MESSAGE);
-      //if por los campos vacios
-    } else if (nombre.isBlank() || dorsalText.isBlank()) {
-      JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
+    } else if (motivo != null) {
+      JOptionPane.showMessageDialog(this, motivo, "Revisa los datos", JOptionPane.WARNING_MESSAGE);
     } else if (!inscrijugador.esDorsalValido(dorsalText)) {
       JOptionPane.showMessageDialog(this, "El dorsal tiene que ser un número entre 0 y 99", "Dorsal", JOptionPane.WARNING_MESSAGE);
     } else {

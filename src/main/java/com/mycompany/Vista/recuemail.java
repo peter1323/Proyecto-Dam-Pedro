@@ -156,7 +156,7 @@ public class recuemail extends javax.swing.JFrame {
    */
     private void btnrecuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnrecuActionPerformed
     // TODO add your handling code here:
-    String mail = tfemail.getText();
+    String mail = tfemail.getText().strip();
     boolean existe = cemail.verificarEmail(mail);
 
     //if si existe el email

@@ -43,7 +43,7 @@ public class sqlhelperactuequipo {
         transaction.commit();
         JOptionPane.showMessageDialog(null, "Equipo actualizado.");
       } else {
-        JOptionPane.showMessageDialog(null, "Equipo no encontrado.");
+        JOptionPane.showMessageDialog(null, "Antes tienes que inscribir tu equipo.");
       }
     } catch (Exception e) {
       // Manejar cualquier excepción

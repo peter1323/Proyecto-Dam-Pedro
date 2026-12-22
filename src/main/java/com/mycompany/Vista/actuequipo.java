@@ -4,6 +4,7 @@
  */
 package com.mycompany.Vista;
 
+import com.mycompany.Controlador.ValidadorTexto;
 import com.mycompany.Controlador.sqlhelperactuequipo;
 import com.mycompany.Controlador.sqlhelpercomun;
 import com.mycompany.Modelo.Equipo;
@@ -199,12 +200,12 @@ public class actuequipo extends javax.swing.JPanel {
    */
   private void btnactuequipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnactuequipoActionPerformed
     // TODO add your handling code here:
-    String nequipo = tfnombre.getText();
-    String estadio = tfestadio.getText();
+    String nequipo = tfnombre.getText().strip();
+    String estadio = tfestadio.getText().strip();
+    String motivo = ValidadorTexto.revisarTextos(50, nequipo, estadio);
 
-    //if para campos vacios
-    if (nequipo.isBlank() || estadio.isBlank()) {
-      JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
+    if (motivo != null) {
+      JOptionPane.showMessageDialog(this, motivo, "Revisa los datos", JOptionPane.WARNING_MESSAGE);
     } else {
       sql.actualizarEquipo(nequipo, estadio);
       cargarEquipo();

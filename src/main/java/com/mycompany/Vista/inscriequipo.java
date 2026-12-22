@@ -5,6 +5,7 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.SesionUsuario;
+import com.mycompany.Controlador.ValidadorTexto;
 import com.mycompany.Controlador.sqlhelperinscriequipo;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
@@ -199,14 +200,15 @@ public class inscriequipo extends javax.swing.JPanel {
    */
   private void btninscribirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btninscribirActionPerformed
     // TODO add your handling code here:
-    if (tfnombre.getText().toString().isEmpty() || tfciudad.getText().toString().isEmpty() || tfestadio.getText().toString().isEmpty()) {
-      JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
-    } else {
-      String nequipo = tfnombre.getText();
-      String estadio = tfestadio.getText();
-      String Ciudad = tfciudad.getText();
+    String nequipo = tfnombre.getText().strip();
+    String ciudad = tfciudad.getText().strip();
+    String estadio = tfestadio.getText().strip();
+    String motivo = ValidadorTexto.revisarTextos(50, nequipo, ciudad, estadio);
 
-      sql.inscribirEquipo(nequipo, Ciudad, estadio);
+    if (motivo != null) {
+      JOptionPane.showMessageDialog(this, motivo, "Revisa los datos", JOptionPane.WARNING_MESSAGE);
+    } else {
+      sql.inscribirEquipo(nequipo, ciudad, estadio);
 
       tfnombre.setText("");
       tfestadio.setText("");

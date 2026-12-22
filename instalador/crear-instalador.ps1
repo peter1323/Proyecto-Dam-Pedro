@@ -17,7 +17,8 @@ Copy-Item 'target\trabajointerfaces-1.0-SNAPSHOT-jar-with-dependencies.jar' "$en
 
 $opciones = @(
   '--name', 'NGALAXYSTAR',
-  '--app-version', '1.0.0',
+  # Hay que subir este numero en cada version para que sustituya a la anterior
+  '--app-version', '1.1.0',
   '--vendor', 'Pedro Garcia Vicente',
   '--description', 'Gestion de equipos de baloncesto',
   '--icon', 'instalador\ngalaxystar.ico',

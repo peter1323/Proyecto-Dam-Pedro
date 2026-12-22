@@ -172,7 +172,7 @@ public class iniciosesion extends javax.swing.JFrame {
    */
     private void btniniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btniniActionPerformed
     // TODO add your handling code here:
-    String usu = tfusername.getText();
+    String usu = tfusername.getText().strip();
     String cont = new String(tfpassword.getPassword());
     try {
       // Obtener la contraseña almacenada del usuario

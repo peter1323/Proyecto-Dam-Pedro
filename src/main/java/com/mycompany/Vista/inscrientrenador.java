@@ -4,6 +4,7 @@
  */
 package com.mycompany.Vista;
 
+import com.mycompany.Controlador.ValidadorTexto;
 import com.mycompany.Controlador.sqlhelperinscrientrenador;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
@@ -183,13 +184,14 @@ public class inscrientrenador extends javax.swing.JPanel {
    */
     private void btninscribirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btninscribirActionPerformed
     // TODO add your handling code here:
-    if (tfnombre.getText().toString().isEmpty() || tfclocal.getText().toString().isEmpty() || tfcvisitante.getText().toString().isEmpty()) {
-      JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
-    } else {
-      String nombrenetrenador = tfnombre.getText();
-      String clocalcolor = tfclocal.getText();
-      String cvisitante = tfcvisitante.getText();
+    String nombrenetrenador = tfnombre.getText().strip();
+    String clocalcolor = tfclocal.getText().strip();
+    String cvisitante = tfcvisitante.getText().strip();
+    String motivo = ValidadorTexto.revisarTextos(50, nombrenetrenador, clocalcolor, cvisitante);
 
+    if (motivo != null) {
+      JOptionPane.showMessageDialog(this, motivo, "Revisa los datos", JOptionPane.WARNING_MESSAGE);
+    } else {
       sql.inscribirentrenador(nombrenetrenador, clocalcolor, cvisitante);
 
       tfnombre.setText("");

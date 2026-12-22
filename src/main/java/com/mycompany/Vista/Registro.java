@@ -5,6 +5,7 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.ValidadorEmail;
+import com.mycompany.Controlador.ValidadorTexto;
 import com.mycompany.Controlador.sqlhelperloginregister;
 import javax.swing.JOptionPane;
 
@@ -167,17 +168,20 @@ public class Registro extends javax.swing.JFrame {
    */
   private void btnregiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnregiActionPerformed
     // TODO add your handling code here:
-    String user = tfusername.getText();
+    String user = tfusername.getText().strip();
     String cont = new String(tfpassword.getPassword());
-    String correo = tfemail.getText();
-    String nombre = tfnombre.getText();
-    String apellido = tfapellidos.getText();
-    //if para campos vacios
-    if (user.isEmpty() || cont.isEmpty() || correo.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
-      JOptionPane.showMessageDialog(rootPane, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
-      //if para que no se pase del tamaño de las columnas de la base de datos
-    } else if (user.length() > 15 || correo.length() > 50 || nombre.length() > 100 || apellido.length() > 100) {
-      JOptionPane.showMessageDialog(rootPane, "Máximo 15 letras para el usuario, 50 para el email y 100 para nombre y apellidos", "Texto demasiado largo", JOptionPane.WARNING_MESSAGE);
+    String correo = tfemail.getText().strip();
+    String nombre = tfnombre.getText().strip();
+    String apellido = tfapellidos.getText().strip();
+    String motivo = ValidadorTexto.revisarTextos(50, user, correo, nombre, apellido);
+    //la contraseña puede llevar cualquier simbolo, solo se mira que no este vacia
+    if (motivo == null && cont.isEmpty()) {
+      motivo = "Por favor, completa todos los campos";
+    } else if (motivo == null && user.length() > 15) {
+      motivo = "El usuario puede tener como máximo 15 letras";
+    }
+    if (motivo != null) {
+      JOptionPane.showMessageDialog(rootPane, motivo, "Revisa los datos", JOptionPane.WARNING_MESSAGE);
     } else {
       try {
         boolean comprueba = sql.verificarCredenciales(user, correo);

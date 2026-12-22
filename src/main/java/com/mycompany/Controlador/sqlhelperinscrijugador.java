@@ -62,7 +62,7 @@ public class sqlhelperinscrijugador {
       }
     } else {
 
-      JOptionPane.showMessageDialog(null, "Equipo no encontrado.");
+      JOptionPane.showMessageDialog(null, "Antes tienes que inscribir tu equipo.");
     }
   }
 

@@ -4,6 +4,7 @@
  */
 package com.mycompany.Vista;
 
+import com.mycompany.Controlador.ValidadorTexto;
 import com.mycompany.Controlador.sqlhelperinscrijugador;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
@@ -162,13 +163,13 @@ public class inscrijugador extends javax.swing.JPanel {
     private void btninscribirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btninscribirActionPerformed
     // TODO add your handling code here:
 
-    //if para campos vacios
-    if (tfnombre.getText().toString().isEmpty() || tfdorsal.getText().toString().isEmpty()) {
-      JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
-    } else {
+    String dorsalText = tfdorsal.getText().strip();
+    String nombre = tfnombre.getText().strip();
+    String motivo = ValidadorTexto.revisarTextos(50, nombre, dorsalText);
 
-      String dorsalText = tfdorsal.getText();
-      String nombre = tfnombre.getText();
+    if (motivo != null) {
+      JOptionPane.showMessageDialog(this, motivo, "Revisa los datos", JOptionPane.WARNING_MESSAGE);
+    } else {
 
       //este if es por si es un numero entero entre 0 y 99
       if (esDorsalValido(dorsalText)) {

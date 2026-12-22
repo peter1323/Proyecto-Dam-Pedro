@@ -4,6 +4,7 @@
  */
 package com.mycompany.Vista;
 
+import com.mycompany.Controlador.ValidadorTexto;
 import com.mycompany.Controlador.sqlhelperactuentrenador;
 import com.mycompany.Controlador.sqlhelpercomun;
 import com.mycompany.Modelo.Entrenadores;
@@ -192,12 +193,16 @@ public class actuentrenador extends javax.swing.JPanel {
    * @param evt
    */
     private void btnactualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnactualizarActionPerformed
+    String nombre = tfnombre.getText().strip();
+    String clocal = tfclocal.getText().strip();
+    String cvisitante = tfcvisitante.getText().strip();
+    String motivo = ValidadorTexto.revisarTextos(50, nombre, clocal, cvisitante);
+
     if (entrenador == null) {
       JOptionPane.showMessageDialog(this, "No hay ningún entrenador para actualizar", "Entrenador", JOptionPane.WARNING_MESSAGE);
-      //if para campos vacios
-    } else if (tfnombre.getText().isBlank() || tfclocal.getText().isBlank() || tfcvisitante.getText().isBlank()) {
-      JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
-    } else if (sql.actualizarEntrenador(entrenador, tfnombre.getText(), tfclocal.getText(), tfcvisitante.getText())) {
+    } else if (motivo != null) {
+      JOptionPane.showMessageDialog(this, motivo, "Revisa los datos", JOptionPane.WARNING_MESSAGE);
+    } else if (sql.actualizarEntrenador(entrenador, nombre, clocal, cvisitante)) {
       JOptionPane.showMessageDialog(this, "Entrenador actualizado");
     } else {
       JOptionPane.showMessageDialog(this, "No se ha podido actualizar el entrenador", "Error", JOptionPane.ERROR_MESSAGE);
