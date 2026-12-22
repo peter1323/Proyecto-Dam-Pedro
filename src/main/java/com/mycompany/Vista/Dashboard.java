@@ -71,6 +71,7 @@ public class Dashboard extends javax.swing.JFrame {
     btncontrasena = new javax.swing.JButton();
     btnusuarios = new javax.swing.JButton();
     btnclasificacion = new javax.swing.JButton();
+    btnverestadisticas = new javax.swing.JButton();
     btnpartidos = new javax.swing.JButton();
     frame = new javax.swing.JPanel();
 
@@ -106,7 +107,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnactualizarActionPerformed(evt);
       }
     });
-    jPanel1.add(btnactualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 266, 220, 36));
+    jPanel1.add(btnactualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 290, 220, 33));
 
     btnmenu.setBackground(new java.awt.Color(51, 51, 51));
     btnmenu.setForeground(new java.awt.Color(255, 255, 255));
@@ -130,7 +131,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnmenuActionPerformed(evt);
       }
     });
-    jPanel1.add(btnmenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 110, 220, 36));
+    jPanel1.add(btnmenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 110, 220, 33));
 
     btninscriequipo.setBackground(new java.awt.Color(51, 51, 51));
     btninscriequipo.setForeground(new java.awt.Color(255, 255, 255));
@@ -152,7 +153,7 @@ public class Dashboard extends javax.swing.JFrame {
         btninscriequipoActionPerformed(evt);
       }
     });
-    jPanel1.add(btninscriequipo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 227, 220, 36));
+    jPanel1.add(btninscriequipo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 254, 220, 33));
 
     btnlogout.setBackground(new java.awt.Color(51, 51, 51));
     btnlogout.setForeground(new java.awt.Color(255, 255, 255));
@@ -188,7 +189,7 @@ public class Dashboard extends javax.swing.JFrame {
         btninscrientrenadorActionPerformed(evt);
       }
     });
-    jPanel1.add(btninscrientrenador, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 305, 220, 36));
+    jPanel1.add(btninscrientrenador, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 326, 220, 33));
 
     btnborrarentre.setBackground(new java.awt.Color(51, 51, 51));
     btnborrarentre.setForeground(new java.awt.Color(255, 255, 255));
@@ -210,7 +211,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnborrarentreActionPerformed(evt);
       }
     });
-    jPanel1.add(btnborrarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 383, 220, 36));
+    jPanel1.add(btnborrarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 398, 220, 33));
 
     btninscrijugadores.setBackground(new java.awt.Color(51, 51, 51));
     btninscrijugadores.setForeground(new java.awt.Color(255, 255, 255));
@@ -232,7 +233,7 @@ public class Dashboard extends javax.swing.JFrame {
         btninscrijugadoresActionPerformed(evt);
       }
     });
-    jPanel1.add(btninscrijugadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 422, 220, 36));
+    jPanel1.add(btninscrijugadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 434, 220, 33));
 
     btnactualizarjuga.setBackground(new java.awt.Color(51, 51, 51));
     btnactualizarjuga.setForeground(new java.awt.Color(255, 255, 255));
@@ -254,7 +255,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnactualizarjugaActionPerformed(evt);
       }
     });
-    jPanel1.add(btnactualizarjuga, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 461, 220, 36));
+    jPanel1.add(btnactualizarjuga, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 470, 220, 33));
 
     btnactualizarentre.setBackground(new java.awt.Color(51, 51, 51));
     btnactualizarentre.setForeground(new java.awt.Color(255, 255, 255));
@@ -276,7 +277,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnactualizarentreActionPerformed(evt);
       }
     });
-    jPanel1.add(btnactualizarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 344, 220, 36));
+    jPanel1.add(btnactualizarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 362, 220, 33));
 
     btncontrasena.setBackground(new java.awt.Color(51, 51, 51));
     btncontrasena.setForeground(new java.awt.Color(255, 255, 255));
@@ -298,7 +299,7 @@ public class Dashboard extends javax.swing.JFrame {
         btncontrasenaActionPerformed(evt);
       }
     });
-    jPanel1.add(btncontrasena, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 500, 220, 36));
+    jPanel1.add(btncontrasena, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 506, 220, 33));
 
     btnusuarios.setBackground(new java.awt.Color(51, 51, 51));
     btnusuarios.setForeground(new java.awt.Color(255, 255, 255));
@@ -320,7 +321,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnusuariosActionPerformed(evt);
       }
     });
-    jPanel1.add(btnusuarios, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 539, 220, 36));
+    jPanel1.add(btnusuarios, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 542, 220, 33));
 
     btnclasificacion.setBackground(new java.awt.Color(51, 51, 51));
     btnclasificacion.setForeground(new java.awt.Color(255, 255, 255));
@@ -342,7 +343,29 @@ public class Dashboard extends javax.swing.JFrame {
         btnclasificacionActionPerformed(evt);
       }
     });
-    jPanel1.add(btnclasificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 149, 220, 36));
+    jPanel1.add(btnclasificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 146, 220, 33));
+
+    btnverestadisticas.setBackground(new java.awt.Color(51, 51, 51));
+    btnverestadisticas.setForeground(new java.awt.Color(255, 255, 255));
+    btnverestadisticas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/estadisticas.png"))); // NOI18N
+    btnverestadisticas.setText("Estadísticas");
+    btnverestadisticas.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnverestadisticas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+    btnverestadisticas.setIconTextGap(10);
+    btnverestadisticas.addFocusListener(new java.awt.event.FocusAdapter() {
+      public void focusGained(java.awt.event.FocusEvent evt) {
+        btnmenuFocusGained(evt);
+      }
+      public void focusLost(java.awt.event.FocusEvent evt) {
+        btnmenuFocusLost(evt);
+      }
+    });
+    btnverestadisticas.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnverestadisticasActionPerformed(evt);
+      }
+    });
+    jPanel1.add(btnverestadisticas, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 218, 220, 33));
 
     btnpartidos.setBackground(new java.awt.Color(51, 51, 51));
     btnpartidos.setForeground(new java.awt.Color(255, 255, 255));
@@ -364,7 +387,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnpartidosActionPerformed(evt);
       }
     });
-    jPanel1.add(btnpartidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 188, 220, 36));
+    jPanel1.add(btnpartidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 182, 220, 33));
 
     getContentPane().add(jPanel1, java.awt.BorderLayout.WEST);
 
@@ -493,6 +516,15 @@ public class Dashboard extends javax.swing.JFrame {
   private void btnclasificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnclasificacionActionPerformed
     mostrarpanel(new clasificacion());
   }//GEN-LAST:event_btnclasificacionActionPerformed
+
+  /**
+   * boton para ir a un panel
+   *
+   * @param evt
+   */
+  private void btnverestadisticasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnverestadisticasActionPerformed
+    mostrarpanel(new estadisticas());
+  }//GEN-LAST:event_btnverestadisticasActionPerformed
 
   /**
    * boton para ir a un panel
@@ -675,6 +707,7 @@ public class Dashboard extends javax.swing.JFrame {
   private javax.swing.JButton btnmenu;
   private javax.swing.JButton btnpartidos;
   private javax.swing.JButton btnusuarios;
+  private javax.swing.JButton btnverestadisticas;
   private javax.swing.JPanel frame;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JPanel jPanel1;

@@ -4,6 +4,7 @@
  */
 package com.mycompany.Vista;
 
+import com.mycompany.Controlador.ControladorImprimir;
 import com.mycompany.Controlador.sqlhelperborrarpartido;
 import com.mycompany.Controlador.sqlhelpercomun;
 import com.mycompany.Controlador.sqlhelperinscripartido;
@@ -82,6 +83,8 @@ public class partidos extends javax.swing.JPanel {
     spvisitante = new javax.swing.JSpinner();
     btninscribir = new javax.swing.JButton();
     btnborrar = new javax.swing.JButton();
+    btnestadisticas = new javax.swing.JButton();
+    btnimprimir = new javax.swing.JButton();
     jScrollPane1 = new javax.swing.JScrollPane();
     tablapartidos = new javax.swing.JTable();
 
@@ -145,6 +148,30 @@ public class partidos extends javax.swing.JPanel {
       }
     });
 
+    btnestadisticas.setBackground(new java.awt.Color(98, 75, 255));
+    btnestadisticas.setForeground(new java.awt.Color(255, 255, 255));
+    btnestadisticas.setText("Anotar estadísticas");
+    btnestadisticas.setBorder(null);
+    btnestadisticas.setBorderPainted(false);
+    btnestadisticas.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnestadisticas.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnestadisticasActionPerformed(evt);
+      }
+    });
+
+    btnimprimir.setBackground(new java.awt.Color(98, 75, 255));
+    btnimprimir.setForeground(new java.awt.Color(255, 255, 255));
+    btnimprimir.setText("Imprimir o PDF");
+    btnimprimir.setBorder(null);
+    btnimprimir.setBorderPainted(false);
+    btnimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnimprimir.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnimprimirActionPerformed(evt);
+      }
+    });
+
     tablapartidos.setBackground(new java.awt.Color(51, 51, 51));
     tablapartidos.setForeground(new java.awt.Color(255, 255, 255));
     tablapartidos.setModel(new javax.swing.table.DefaultTableModel(
@@ -187,10 +214,13 @@ public class partidos extends javax.swing.JPanel {
               .addComponent(splocal, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(spvisitante, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))
           .addGroup(jPanel2Layout.createSequentialGroup()
-            .addGap(190, 190, 190)
-            .addComponent(btninscribir, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(41, 41, 41)
-            .addComponent(btnborrar, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addComponent(btninscribir, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(35, 35, 35)
+            .addComponent(btnborrar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(35, 35, 35)
+            .addComponent(btnestadisticas, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(35, 35, 35)
+            .addComponent(btnimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
         .addContainerGap(94, Short.MAX_VALUE))
     );
     jPanel2Layout.setVerticalGroup(
@@ -217,7 +247,9 @@ public class partidos extends javax.swing.JPanel {
         .addGap(30, 30, 30)
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
           .addComponent(btninscribir, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(btnborrar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+          .addComponent(btnborrar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(btnestadisticas, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(btnimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addGap(40, 40, 40))
     );
 
@@ -308,7 +340,7 @@ public class partidos extends javax.swing.JPanel {
       JOptionPane.showMessageDialog(this, "Elige un partido de la tabla", "Partidos", JOptionPane.WARNING_MESSAGE);
     } else if (!sqlborrar.puedeBorrar(lista.get(fila))) {
       JOptionPane.showMessageDialog(this, "Solo puedes borrar los partidos que tu equipo jugó en casa", "Partidos", JOptionPane.WARNING_MESSAGE);
-    } else if (JOptionPane.showConfirmDialog(this, "¿Seguro que quieres borrar este partido?", "Borrar partido", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+    } else if (JOptionPane.showConfirmDialog(this, "¿Seguro que quieres borrar este partido?\nSe borrarán también sus estadísticas", "Borrar partido", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
       if (sqlborrar.borrarPartido(lista.get(fila))) {
         JOptionPane.showMessageDialog(this, "Partido borrado");
       } else {
@@ -318,8 +350,36 @@ public class partidos extends javax.swing.JPanel {
     }
     }//GEN-LAST:event_btnborrarActionPerformed
 
+  /**
+   * Este boton es para apuntar lo que han hecho los jugadores del usuario en el partido elegido
+   *
+   * @param evt
+   */
+    private void btnestadisticasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnestadisticasActionPerformed
+    int fila = tablapartidos.getSelectedRow();
+
+    if (fila == -1) {
+      JOptionPane.showMessageDialog(this, "Elige un partido de la tabla", "Partidos", JOptionPane.WARNING_MESSAGE);
+    } else if (!lista.get(fila).getLocal().equals(miequipo) && !lista.get(fila).getVisitante().equals(miequipo)) {
+      JOptionPane.showMessageDialog(this, "Solo puedes anotar las estadísticas de los partidos de tu equipo", "Partidos", JOptionPane.WARNING_MESSAGE);
+    } else {
+      new anotarestadisticas(lista.get(fila)).mostrar(this);
+    }
+    }//GEN-LAST:event_btnestadisticasActionPerformed
+
+  /**
+   * Este boton es para imprimir los partidos o guardarlos en un PDF
+   *
+   * @param evt
+   */
+    private void btnimprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnimprimirActionPerformed
+    ControladorImprimir.imprimirTabla(this, tablapartidos, "Partidos");
+    }//GEN-LAST:event_btnimprimirActionPerformed
+
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JButton btnborrar;
+  private javax.swing.JButton btnestadisticas;
+  private javax.swing.JButton btnimprimir;
   private javax.swing.JButton btninscribir;
   private javax.swing.JComboBox<String> cbrival;
   private javax.swing.JLabel jLabel1;

@@ -283,7 +283,7 @@ public class actujugador extends javax.swing.JPanel {
 
     if (jugador == null) {
       JOptionPane.showMessageDialog(this, "Elige un jugador de la tabla", "Jugadores", JOptionPane.WARNING_MESSAGE);
-    } else if (JOptionPane.showConfirmDialog(this, "¿Seguro que quieres borrar a " + jugador.getNombrejugador() + "?", "Borrar jugador", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+    } else if (JOptionPane.showConfirmDialog(this, "¿Seguro que quieres borrar a " + jugador.getNombrejugador() + "?\nSe borrarán también sus estadísticas", "Borrar jugador", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
       if (sqlborrar.borrarJugador(jugador)) {
         JOptionPane.showMessageDialog(this, "Jugador borrado");
       } else {

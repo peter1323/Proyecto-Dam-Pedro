@@ -65,4 +65,17 @@ public class sqlhelpertablas {
       return session.createQuery("FROM Usuarios u ORDER BY u.usuario", Usuarios.class).list();
     }
   }
+
+  /**
+   * Metodo para obtener lo que lleva cada jugador sumando todos sus partidos
+   * @return devuelve por cada jugador: nombre, equipo, partidos, puntos, rebotes y asistencias
+   */
+  public static List<Object[]> selectEstadisticas() {
+    String hql = "SELECT j.nombrejugador, e.nombreEquipo, COUNT(s), SUM(s.puntos), SUM(s.rebotes), SUM(s.asistencias) "
+      + "FROM Estadisticas s JOIN s.jugador j JOIN j.equipo e "
+      + "GROUP BY j.idjugador, j.nombrejugador, e.nombreEquipo ORDER BY SUM(s.puntos) DESC, j.nombrejugador";
+    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+      return session.createQuery(hql, Object[].class).list();
+    }
+  }
 }

@@ -18,6 +18,8 @@ Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto
 | 👟 **Jugadores** | Inscribir jugadores (nombre y dorsal), elegirlos en una tabla y actualizarlos o borrarlos. |
 | 🧑‍🏫 **Entrenador** | Inscribir, actualizar y borrar el entrenador del equipo, con los colores de la equipación local y visitante. |
 | 🏀 **Partidos** | El presidente inscribe los partidos que su equipo juega en casa, con fecha y resultado. |
+| 📈 **Estadísticas** | Puntos, rebotes y asistencias de cada jugador en cada partido, con totales y media. |
+| 🖨️ **Imprimir o PDF** | Clasificación, partidos y estadísticas, con la impresora o "Microsoft Print to PDF". |
 | 🛡️ **Administrador** | Es el primer usuario que se registra. Puede borrar los partidos de cualquier equipo para corregir resultados, poner una contraseña nueva a quien la olvide, sin internet, y nombrar a otros administradores. |
 | 🏆 **Clasificación** | Se calcula sola con los partidos: 2 puntos por ganar y 1 por perder. |
 | 📊 **Dashboard** | Panel principal con menú lateral, tablas de equipos y jugadores que se pueden ordenar, y un buscador. |
@@ -46,7 +48,7 @@ El proyecto sigue el patrón **MVC (Modelo – Vista – Controlador)**:
 ```
 src/main/
 ├── java/com/mycompany/
-│   ├── Modelo/         → Entidades: Usuarios, Equipo, Jugadores, Entrenadores, Partidos
+│   ├── Modelo/         → Entidades: Usuarios, Equipo, Jugadores, Entrenadores, Partidos, Estadisticas
 │   ├── Vista/          → Ventanas Swing: Splash, inicio, Registro, iniciosesion,
 │   │                     recuemail, Dashboard y formularios de equipo/jugador/entrenador
 │   └── Controlador/    → Lógica y acceso a datos (sqlhelper*, HibernateUtil,

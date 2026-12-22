@@ -5,6 +5,7 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.ControladorClasificacion;
+import com.mycompany.Controlador.ControladorImprimir;
 import com.mycompany.Controlador.sqlhelpertablas;
 import com.mycompany.Modelo.Clasificacion;
 import javax.swing.table.DefaultTableModel;
@@ -53,6 +54,7 @@ public class clasificacion extends javax.swing.JPanel {
     jPanel2 = new Fondopanelmedio();
     jScrollPane1 = new javax.swing.JScrollPane();
     tablaclasificacion = new javax.swing.JTable();
+    btnimprimir = new javax.swing.JButton();
 
     setPreferredSize(new java.awt.Dimension(900, 740));
 
@@ -87,20 +89,36 @@ public class clasificacion extends javax.swing.JPanel {
     tablaclasificacion.setToolTipText("clasificacion de los equipos");
     jScrollPane1.setViewportView(tablaclasificacion);
 
+    btnimprimir.setBackground(new java.awt.Color(98, 75, 255));
+    btnimprimir.setForeground(new java.awt.Color(255, 255, 255));
+    btnimprimir.setText("Imprimir o PDF");
+    btnimprimir.setBorder(null);
+    btnimprimir.setBorderPainted(false);
+    btnimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnimprimir.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnimprimirActionPerformed(evt);
+      }
+    });
+
     javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
     jPanel2.setLayout(jPanel2Layout);
     jPanel2Layout.setHorizontalGroup(
       jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel2Layout.createSequentialGroup()
         .addGap(40, 40, 40)
-        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 773, Short.MAX_VALUE)
+        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 773, Short.MAX_VALUE)
+          .addComponent(btnimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addGap(40, 40, 40))
     );
     jPanel2Layout.setVerticalGroup(
       jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel2Layout.createSequentialGroup()
         .addGap(40, 40, 40)
-        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 540, Short.MAX_VALUE)
+        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 476, Short.MAX_VALUE)
+        .addGap(30, 30, 30)
+        .addComponent(btnimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
         .addGap(40, 40, 40))
     );
 
@@ -137,7 +155,17 @@ public class clasificacion extends javax.swing.JPanel {
     );
   }// </editor-fold>//GEN-END:initComponents
 
+  /**
+   * Este boton es para imprimir la clasificacion o guardarla en un PDF
+   *
+   * @param evt
+   */
+    private void btnimprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnimprimirActionPerformed
+    ControladorImprimir.imprimirTabla(this, tablaclasificacion, "Clasificación");
+    }//GEN-LAST:event_btnimprimirActionPerformed
+
   // Variables declaration - do not modify//GEN-BEGIN:variables
+  private javax.swing.JButton btnimprimir;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JPanel jPanel1;
   private javax.swing.JPanel jPanel2;

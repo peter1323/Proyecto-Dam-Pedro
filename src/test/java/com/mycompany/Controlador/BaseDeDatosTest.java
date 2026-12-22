@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.mycompany.Modelo.Entrenadores;
 import com.mycompany.Modelo.Equipo;
+import com.mycompany.Modelo.Estadisticas;
 import com.mycompany.Modelo.Jugadores;
 import com.mycompany.Modelo.Partidos;
 import com.mycompany.Modelo.Usuarios;
@@ -29,7 +30,7 @@ class BaseDeDatosTest {
   void prepararDatos() {
     try (Session session = HibernateUtil.getSessionFactory().openSession()) {
       session.beginTransaction();
-      for (String tabla : List.of("Partidos", "Jugadores", "Entrenadores", "Equipo", "Usuarios")) {
+      for (String tabla : List.of("Estadisticas", "Partidos", "Jugadores", "Entrenadores", "Equipo", "Usuarios")) {
         session.createQuery("DELETE FROM " + tabla).executeUpdate();
       }
       session.getTransaction().commit();
@@ -247,6 +248,45 @@ class BaseDeDatosTest {
     Usuarios ana = sqlhelpercomun.obtenerUsuario();
     SesionUsuario.setUsuario("bea");
     assertTrue(new sqlhelperrestablecer().restablecerContrasena(ana, "nueva"));
+  }
+
+  @Test
+  void anotaEstadisticasSoloDeSuEquipoYSinPasarseDelResultado() {
+    guardarEquipoConJugador("Lakers", "Pau", 16);
+    assertTrue(registro.introducirUsuario("bea", "clave1", "bea@correo.com", "Bea", "Lopez"));
+    SesionUsuario.setUsuario("bea");
+    guardarEquipoConJugador("Bulls", "Toni", 7);
+    Equipo bulls = sqlhelpercomun.obtenerEquipo();
+    Jugadores toni = sqlhelpercomun.obtenerJugadores().get(0);
+    SesionUsuario.setUsuario("ana");
+    Jugadores pau = sqlhelpercomun.obtenerJugadores().get(0);
+    assertTrue(new sqlhelperinscripartido().inscribirPartido(bulls, LocalDate.of(2024, 1, 1), 80, 70));
+    Partidos partido = sqlhelpertablas.selectPartidos().get(0);
+    sqlhelperestadisticas estadisticas = new sqlhelperestadisticas();
+
+    assertFalse(estadisticas.guardarEstadisticas(partido, List.of(new Estadisticas(partido, pau, 81, 0, 0))));
+    assertFalse(estadisticas.guardarEstadisticas(partido, List.of(new Estadisticas(partido, pau, -1, 0, 0))));
+    assertFalse(estadisticas.guardarEstadisticas(partido, List.of(new Estadisticas(partido, toni, 10, 0, 0))));
+    assertTrue(estadisticas.guardarEstadisticas(partido, List.of(new Estadisticas(partido, pau, 20, 5, 3))));
+    // Guardar otra vez corrige lo anterior, no lo suma
+    assertTrue(estadisticas.guardarEstadisticas(partido, List.of(new Estadisticas(partido, pau, 25, 5, 3))));
+
+    // El visitante apunta los suyos sin borrar los del otro equipo
+    SesionUsuario.setUsuario("bea");
+    assertFalse(estadisticas.guardarEstadisticas(partido, List.of(new Estadisticas(partido, toni, 71, 0, 0))));
+    assertTrue(estadisticas.guardarEstadisticas(partido, List.of(new Estadisticas(partido, toni, 10, 1, 1))));
+
+    List<Object[]> totales = sqlhelpertablas.selectEstadisticas();
+    assertEquals(2, totales.size());
+    assertEquals("Pau", totales.get(0)[0]);
+    assertEquals(25L, totales.get(0)[3]);
+
+    // Al borrar un jugador o el partido se borran sus estadisticas
+    assertTrue(new sqlhelperborrarjugador().borrarJugador(toni));
+    assertEquals(1, sqlhelpertablas.selectEstadisticas().size());
+    SesionUsuario.setUsuario("ana");
+    assertTrue(new sqlhelperborrarpartido().borrarPartido(partido));
+    assertTrue(sqlhelpertablas.selectEstadisticas().isEmpty());
   }
 
   private void guardarEquipoConJugador(String nombreEquipo, String nombreJugador, int dorsal) {
