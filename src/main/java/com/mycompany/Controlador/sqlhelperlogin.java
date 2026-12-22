@@ -8,7 +8,6 @@ import com.mycompany.Modelo.Usuarios;
 import javax.swing.JOptionPane;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -43,7 +42,6 @@ public class sqlhelperlogin {
         }
 }
 
-    
   /**
    * Método para obtener la contraseña de un usuario específico
    * @param username nombre de usuario

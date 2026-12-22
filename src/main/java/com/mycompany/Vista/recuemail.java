@@ -4,7 +4,6 @@
  */
 package com.mycompany.Vista;
 
-import com.formdev.flatlaf.intellijthemes.FlatLightFlatIJTheme;
 import com.mycompany.Controlador.ControladorEmail;
 import com.mycompany.Controlador.EmailUtil;
 import java.util.Properties;
@@ -168,7 +167,6 @@ public class recuemail extends javax.swing.JFrame {
         return;
       }
       final String toemail = mail;
-      System.out.println("SSLEmail Start");
       Properties props = new Properties();
       props.put("mail.user", fromemail);
       props.put("mail.smtp.host", System.getenv().getOrDefault("NGALAXYSTAR_MAIL_HOST", "smtp-mail.outlook.com"));
@@ -187,7 +185,6 @@ public class recuemail extends javax.swing.JFrame {
       };
 
       Session session = Session.getInstance(props, auth);
-      System.out.println("Session created");
       try {
         EmailUtil.sendEmail(session, toemail, "Recuperar contraseña NGALAXYSTAR", "Tu nueva contraseña es: " + nuevac);
       } catch (MessagingException ex) {
@@ -227,42 +224,6 @@ public class recuemail extends javax.swing.JFrame {
     loginn.setVisible(true);
     dispose();
   }//GEN-LAST:event_btnvolverActionPerformed
-
-  /**
-   * @param args the command line arguments
-   */
-  public static void main(String args[]) {
-    /* Set the Nimbus look and feel */
-    //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-    /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
-     */
-    try {
-      for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-        if ("Nimbus".equals(info.getName())) {
-          javax.swing.UIManager.setLookAndFeel(info.getClassName());
-          break;
-        }
-      }
-    } catch (ClassNotFoundException ex) {
-      java.util.logging.Logger.getLogger(recuemail.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-    } catch (InstantiationException ex) {
-      java.util.logging.Logger.getLogger(recuemail.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-    } catch (IllegalAccessException ex) {
-      java.util.logging.Logger.getLogger(recuemail.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-    } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-      java.util.logging.Logger.getLogger(recuemail.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-    }
-    //</editor-fold>
-    FlatLightFlatIJTheme.setup();
-
-    /* Create and display the form */
-    java.awt.EventQueue.invokeLater(new Runnable() {
-      public void run() {
-        new recuemail().setVisible(true);
-      }
-    });
-  }
 
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JButton btnrecu;

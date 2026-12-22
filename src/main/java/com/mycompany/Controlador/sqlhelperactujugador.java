@@ -6,7 +6,6 @@ package com.mycompany.Controlador;
 
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
-import com.mycompany.Modelo.Usuarios;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -15,61 +14,12 @@ import javax.swing.JOptionPane;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.query.Query;
 
 /**
  *
  * @author Pedro Garcia Vicente
  */
 public class sqlhelperactujugador {
-
-  private String contenidoLeido = SesionUsuario.getUsuario();
-  private int idusuario;
-
-    /**
-   * metodo para obtener id de usuario
-   * @return devuelve el id del usuario
-   */
-  public int obtenerIdUsuarioPorNombre() {
-    SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
-    Session session = sessionFactory.openSession();
-    try {
-      // Consulta HQL para obtener el idUsuario por nombre de usuario
-      String hql = "SELECT u.id FROM Usuarios u WHERE usuario = :nombreusuario";
-      Query<Integer> query = session.createQuery(hql, Integer.class);
-      query.setParameter("nombreusuario", contenidoLeido);
-
-      // Obtener el resultado de la consulta
-      Integer idUsuario = query.uniqueResult();
-      idusuario = idUsuario;
-      // System.out.println(idusuario);
-      return idusuario; // Devolver -1 si no se encuentra el usuario
-    } catch (Exception e) {
-      e.printStackTrace();
-      return -1;
-    } finally {
-      session.close();
-    }
-  }
-
-  /**
-   * Este metodo es para buscar el usuario por el id 
-   * @param id se pasa el id del usuario
-   * @return devuelve el usuario
-   */
-  public static Usuarios findById(int id) {
-    System.out.println(id + "metodo find");
-    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-      // Consulta HQL para obtener el usuario por su id
-      String hql = "FROM Usuarios u WHERE u.id = :id";
-      return session.createQuery(hql, Usuarios.class)
-        .setParameter("id", id)
-        .uniqueResult();
-    } catch (Exception e) {
-      e.printStackTrace();
-      return null;
-    }
-  }
 
     /**
      * Este metdo es para actualizar el equipo
@@ -86,7 +36,7 @@ public class sqlhelperactujugador {
       transaction = session.beginTransaction();
 
       // Obtener el equipo por ID
-      Equipo equipo = obtenerEquipoPorId();
+      Equipo equipo = sqlhelpercomun.obtenerEquipo();
 
       if (equipo != null) {
         // Obtener el jugador por nombre y perteneciente al equipo
@@ -155,38 +105,4 @@ public class sqlhelperactujugador {
     }
     return List.of();
   }
-
-/**
- * Método para obtener un equipo por su id
- * @return  devuelve el equipo por id
- */
-  private Equipo obtenerEquipoPorId() {
-    Transaction transaction = null;
-    SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
-    Session session = sessionFactory.openSession();
-
-    try {
-      // Comenzar transacción
-      transaction = session.beginTransaction();
-
-      Usuarios usuario = findById(obtenerIdUsuarioPorNombre());
-      // Obtener el equipo por su id
-      //Equipo equipo = session.get(Equipo.class, idEquipo);
-      Equipo equipo = Usuarios.findByEquipo(usuario);
-      // Commit de la transacción
-      transaction.commit();
-
-      return equipo;
-    } catch (Exception e) {
-      if (transaction != null) {
-        // Rollback en caso de error
-        transaction.rollback();
-      }
-      e.printStackTrace();
-      return null;
-    } finally {
-      session.close();
-    }
-  }
-
 }

@@ -5,11 +5,7 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.sqlhelperinscrientrenador;
-import java.awt.Graphics;
-import java.awt.Image;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.UIManager;
 
 /**
@@ -22,15 +18,11 @@ public class inscrientrenador extends javax.swing.JPanel {
   /**
    * Creates new form inicio
    */
-  Fondopanel fondo = new Fondopanel();
-  Fondopanelmedio fondop = new Fondopanelmedio();
 
   public inscrientrenador() {
-    //this.setContentPane(fondo);
     initComponents();
     UIManager.put("Button.arc", 10);
 
-    //tfpassword.putClientProperty( "JComponent.roundRect", true );
     tfnombre.putClientProperty("JTextField.placeholderText", "Introduzca nombre entrenador");
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
 
@@ -221,38 +213,4 @@ public class inscrientrenador extends javax.swing.JPanel {
   private javax.swing.JTextField tfcvisitante;
   private javax.swing.JTextField tfnombre;
   // End of variables declaration//GEN-END:variables
-
-  /**
-   * Esta clase es para meter una foto en un panel
-   */
-  class Fondopanel extends JPanel {
-
-    private Image imagen;
-
-    public void paint(Graphics g) {
-      imagen = new ImageIcon(getClass().getResource("/img/fondopaneles2.jpg")).getImage();
-      g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
-
-      setOpaque(false);
-
-      super.paint(g);
-    }
-  }
-
-  /**
-   * Esta clase es para meter una foto en un panel
-   */
-  class Fondopanelmedio extends JPanel {
-
-    private Image imagen;
-
-    public void paint(Graphics g) {
-      imagen = new ImageIcon(getClass().getResource("/img/panelformu2.png")).getImage();
-      g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
-
-      setOpaque(false);
-
-      super.paint(g);
-    }
-  }
 }

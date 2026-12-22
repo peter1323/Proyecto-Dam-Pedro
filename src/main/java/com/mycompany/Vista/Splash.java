@@ -5,11 +5,6 @@
 package com.mycompany.Vista;
 
 import com.formdev.flatlaf.intellijthemes.FlatLightFlatIJTheme;
-import com.mycompany.Vista.iniciosesion;
-import java.awt.Graphics;
-import java.awt.Image;
-import javax.swing.ImageIcon;
-import javax.swing.JPanel;
 
 /**
  *
@@ -38,7 +33,7 @@ public class Splash extends javax.swing.JFrame {
         ProgressBar = new javax.swing.JProgressBar();
         percount = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jPanel2 = new Fondopanel();
+        jPanel2 = new Fondopanel("/img/fondosplash.jpg");
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -128,28 +123,7 @@ public class Splash extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Splash.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Splash.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Splash.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Splash.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+        /* Tema visual de la aplicacion */
         FlatLightFlatIJTheme.setup();
 
         /* Create and display the form */
@@ -182,22 +156,6 @@ public class Splash extends javax.swing.JFrame {
         sp.dispose();
         
     }
-    /**
-     * Para meter una imagen en un panel
-     */
-class Fondopanel extends JPanel {
-
-    private Image imagen;
-
-    public void paint(Graphics g) {
-      imagen = new ImageIcon(getClass().getResource("/img/fondosplash.jpg")).getImage();
-      g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
-
-      setOpaque(false);
-
-      super.paint(g);
-    }
-  }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JProgressBar ProgressBar;
     private javax.swing.JLabel jLabel1;

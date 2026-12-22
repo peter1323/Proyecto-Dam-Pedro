@@ -4,10 +4,8 @@
  */
 package com.mycompany.Controlador;
 
-import static com.mycompany.Controlador.sqlhelperactuequipo.findById;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
-import com.mycompany.Modelo.Usuarios;
 import javax.swing.JOptionPane;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -20,56 +18,6 @@ import org.hibernate.query.Query;
  */
 public class sqlhelperinscrijugador {
 
-  private String contenidoLeido = SesionUsuario.getUsuario();
-  private int idusuario;
-
-  /**
-   * metodo para obtener id de usuario
-   *
-   * @return devuelve el id del usuario
-   */
-  public int obtenerIdUsuarioPorNombre() {
-    SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
-    Session session = sessionFactory.openSession();
-    try {
-      // Consulta HQL para obtener el idUsuario por nombre de usuario
-      String hql = "SELECT u.id FROM Usuarios u WHERE usuario = :nombreusuario";
-      Query<Integer> query = session.createQuery(hql, Integer.class);
-      query.setParameter("nombreusuario", contenidoLeido);
-
-      // Obtener el resultado de la consulta
-      Integer idUsuario = query.uniqueResult();
-      idusuario = idUsuario;
-      // System.out.println(idusuario);
-      return idusuario; // Devolver -1 si no se encuentra el usuario
-    } catch (Exception e) {
-      e.printStackTrace();
-      return -1;
-    } finally {
-      session.close();
-    }
-  }
-
-  /**
-   * Este metodo es para buscar el usuario por el id
-   *
-   * @param id se pasa el id del usuario
-   * @return devuelve el usuario
-   */
-  public static Usuarios findById(int id) {
-    System.out.println(id + "metodo find");
-    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-      // Consulta HQL para obtener el usuario por su id
-      String hql = "FROM Usuarios u WHERE u.id = :id";
-      return session.createQuery(hql, Usuarios.class)
-        .setParameter("id", id)
-        .uniqueResult();
-    } catch (Exception e) {
-      e.printStackTrace();
-      return null;
-    }
-  }
-
   /**
    * Metodo para inscribir jugadores
    *
@@ -78,7 +26,7 @@ public class sqlhelperinscrijugador {
    */
   public void inscribirJugador(String nombreJugador, int dorsal) {
     // Obtener el equipo utilizando el idEquipo proporcionado
-    Equipo equipo = obtenerEquipoPorId();
+    Equipo equipo = sqlhelpercomun.obtenerEquipo();
 
     if (equipo != null) {
       Transaction transaction = null;
@@ -124,15 +72,14 @@ public class sqlhelperinscrijugador {
    * @return devuelve el numero de jugadores
    */
   public long obtenerConteoJugadoresPorEquipo() {
-    Equipo equipo = obtenerEquipoPorId();
+    Equipo equipo = sqlhelpercomun.obtenerEquipo();
     SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
     Session sesion = sessionFactory.openSession();
 
     try {
-      String hql = "SELECT COUNT(*) FROM Jugadores WHERE idequipo = :id";
+      String hql = "SELECT COUNT(*) FROM Jugadores WHERE equipo = :equipo";
       Query<Long> query = sesion.createQuery(hql, Long.class);
-      query.setParameter("id", equipo);
-      //System.out.println(query.uniqueResult());
+      query.setParameter("equipo", equipo);
       return query.uniqueResult();
     } catch (Exception e) {
       e.printStackTrace();
@@ -152,12 +99,12 @@ public class sqlhelperinscrijugador {
   public boolean verificarDorsalRepetido(int dorsal) {
     SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
     Session sesion = sessionFactory.openSession();
-    Equipo equipo = obtenerEquipoPorId();
+    Equipo equipo = sqlhelpercomun.obtenerEquipo();
     try {
-      String hql = "SELECT COUNT(*) FROM Jugadores WHERE dorsal = :dorsal AND idequipo = :idEquipo";
+      String hql = "SELECT COUNT(*) FROM Jugadores WHERE dorsal = :dorsal AND equipo = :equipo";
       Query<Long> query = sesion.createQuery(hql, Long.class);
       query.setParameter("dorsal", dorsal);
-      query.setParameter("idEquipo", equipo);
+      query.setParameter("equipo", equipo);
 
       Long count = query.uniqueResult();
       return count != null && count >= 1;
@@ -169,39 +116,4 @@ public class sqlhelperinscrijugador {
       sesion.close();
     }
   }
-
-  /**
-   * Método para obtener un equipo por su id
-   *
-   * @return devuelve el equipo por id
-   */
-  private Equipo obtenerEquipoPorId() {
-    Transaction transaction = null;
-    SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
-    Session session = sessionFactory.openSession();
-
-    try {
-      // Comenzar transacción
-      transaction = session.beginTransaction();
-
-      Usuarios usuario = findById(obtenerIdUsuarioPorNombre());
-      // Obtener el equipo por su id
-      //Equipo equipo = session.get(Equipo.class, idEquipo);
-      Equipo equipo = Usuarios.findByEquipo(usuario);
-      // Commit de la transacción
-      transaction.commit();
-
-      return equipo;
-    } catch (Exception e) {
-      if (transaction != null) {
-        // Rollback en caso de error
-        transaction.rollback();
-      }
-      e.printStackTrace();
-      return null;
-    } finally {
-      session.close();
-    }
-  }
-
 }

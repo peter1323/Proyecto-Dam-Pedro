@@ -7,10 +7,7 @@ package com.mycompany.Controlador;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.query.Query;
 
 /**
  *
@@ -22,12 +19,11 @@ public class sqlhelpertablas {
  * @return devuelve una lista de los equipos
  */
   public static List<Equipo> selectEquipos() {
-    SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
-    Session session = sessionFactory.openSession();
-
-    String hql = "FROM Equipo";
-    Query query = session.createQuery(hql, Equipo.class);
-    return query.list();
+    // Trae tambien los entrenadores para poder cerrar la sesion
+    String hql = "SELECT DISTINCT e FROM Equipo e LEFT JOIN FETCH e.entrenadoreses ORDER BY e.idEquipo";
+    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+      return session.createQuery(hql, Equipo.class).list();
+    }
   }
   
   /**
@@ -35,11 +31,10 @@ public class sqlhelpertablas {
  * @return devuelve una lista de los Jugadores
  */
   public static List<Jugadores> selectjugadores() {
-    SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
-    Session session = sessionFactory.openSession();
-
-    String hql = "FROM Jugadores";
-    Query query = session.createQuery(hql, Jugadores.class);
-    return query.list();
+    // Trae tambien el equipo para poder cerrar la sesion
+    String hql = "FROM Jugadores j JOIN FETCH j.equipo ORDER BY j.idjugador";
+    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+      return session.createQuery(hql, Jugadores.class).list();
+    }
   }
 }

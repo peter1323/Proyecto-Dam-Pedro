@@ -2,7 +2,6 @@ package com.mycompany.Modelo;
 
 import lombok.*;
 import org.hibernate.proxy.HibernateProxy;
-
 import javax.persistence.*;
 import java.util.HashSet;
 import java.util.Objects;

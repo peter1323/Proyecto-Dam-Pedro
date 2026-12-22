@@ -5,18 +5,7 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.SesionUsuario;
-import com.formdev.flatlaf.intellijthemes.FlatLightFlatIJTheme;
-import com.mycompany.Modelo.Usuarios;
 import java.awt.Color;
-import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
-import org.hibernate.cfg.Configuration;
-
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.List;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 
@@ -25,14 +14,14 @@ import javax.swing.UIManager;
  */
 public class Dashboard extends javax.swing.JFrame {
 
-  private SessionFactory sessionFactory;
+  //colores de los botones del menu lateral
+  private static final Color COLOR_MARCADO = new Color(0, 106, 255);
+  private static final Color COLOR_NORMAL = new Color(51, 51, 51);
 
   /**
    * Creates new form Dashboard
    */
-  //Fondopanel fondo = new Fondopanel();
   public Dashboard() {
-    // this.setContentPane(fondo);
     initComponents();
     mostrarpanel(new inicio());
     //btnmenu.putClientProperty("JButton.buttonType", "arc:5");
@@ -359,12 +348,7 @@ public class Dashboard extends javax.swing.JFrame {
     private void btnmenuFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnmenuFocusGained
     // TODO add your handling code here:
 
-    int red = 0;
-    int green = 106;
-    int blue = 255;
-
-    Color color = new Color(red, green, blue);
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_MARCADO);
     }//GEN-LAST:event_btnmenuFocusGained
 
   /**
@@ -374,12 +358,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btnmenuFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnmenuFocusLost
     // TODO add your handling code here:
-    int red = 51;
-    int green = 51;
-    int blue = 51;
-    Color color = new Color(red, green, blue);
-
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_NORMAL);
     }//GEN-LAST:event_btnmenuFocusLost
 
   /**
@@ -389,12 +368,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btninscriequipoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btninscriequipoFocusGained
     // TODO add your handling code here:
-    int red = 0;
-    int green = 106;
-    int blue = 255;
-
-    Color color = new Color(red, green, blue);
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_MARCADO);
     }//GEN-LAST:event_btninscriequipoFocusGained
 
   /**
@@ -404,12 +378,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btninscriequipoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btninscriequipoFocusLost
     // TODO add your handling code here:
-    int red = 51;
-    int green = 51;
-    int blue = 51;
-    Color color = new Color(red, green, blue);
-
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_NORMAL);
     }//GEN-LAST:event_btninscriequipoFocusLost
 
   /**
@@ -419,12 +388,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btnactualizarFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnactualizarFocusGained
     // TODO add your handling code here:
-    int red = 0;
-    int green = 106;
-    int blue = 255;
-
-    Color color = new Color(red, green, blue);
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_MARCADO);
     }//GEN-LAST:event_btnactualizarFocusGained
 
   /**
@@ -434,12 +398,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btnactualizarFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnactualizarFocusLost
     // TODO add your handling code here:
-    int red = 51;
-    int green = 51;
-    int blue = 51;
-    Color color = new Color(red, green, blue);
-
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_NORMAL);
     }//GEN-LAST:event_btnactualizarFocusLost
 
   /**
@@ -449,12 +408,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btninscrientrenadorFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btninscrientrenadorFocusGained
     // TODO add your handling code here:
-    int red = 0;
-    int green = 106;
-    int blue = 255;
-
-    Color color = new Color(red, green, blue);
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_MARCADO);
     }//GEN-LAST:event_btninscrientrenadorFocusGained
 
   /**
@@ -464,12 +418,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btninscrientrenadorFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btninscrientrenadorFocusLost
     // TODO add your handling code here:
-    int red = 51;
-    int green = 51;
-    int blue = 51;
-    Color color = new Color(red, green, blue);
-
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_NORMAL);
     }//GEN-LAST:event_btninscrientrenadorFocusLost
 
   /**
@@ -479,12 +428,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btnborrarentreFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnborrarentreFocusGained
     // TODO add your handling code here:
-    int red = 0;
-    int green = 106;
-    int blue = 255;
-
-    Color color = new Color(red, green, blue);
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_MARCADO);
     }//GEN-LAST:event_btnborrarentreFocusGained
 
   /**
@@ -494,12 +438,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btnborrarentreFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnborrarentreFocusLost
     // TODO add your handling code here:
-    int red = 51;
-    int green = 51;
-    int blue = 51;
-    Color color = new Color(red, green, blue);
-
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_NORMAL);
     }//GEN-LAST:event_btnborrarentreFocusLost
 
   /**
@@ -509,12 +448,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btninscrijugadoresFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btninscrijugadoresFocusGained
     // TODO add your handling code here:
-    int red = 0;
-    int green = 106;
-    int blue = 255;
-
-    Color color = new Color(red, green, blue);
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_MARCADO);
     }//GEN-LAST:event_btninscrijugadoresFocusGained
 
   /**
@@ -524,12 +458,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btninscrijugadoresFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btninscrijugadoresFocusLost
     // TODO add your handling code here:
-    int red = 51;
-    int green = 51;
-    int blue = 51;
-    Color color = new Color(red, green, blue);
-
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_NORMAL);
     }//GEN-LAST:event_btninscrijugadoresFocusLost
 
   /**
@@ -539,12 +468,7 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btnactualizarjugaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnactualizarjugaFocusGained
     // TODO add your handling code here:
-    int red = 0;
-    int green = 106;
-    int blue = 255;
-
-    Color color = new Color(red, green, blue);
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_MARCADO);
     }//GEN-LAST:event_btnactualizarjugaFocusGained
 
   /**
@@ -554,49 +478,8 @@ public class Dashboard extends javax.swing.JFrame {
    */
     private void btnactualizarjugaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnactualizarjugaFocusLost
     // TODO add your handling code here:
-    int red = 51;
-    int green = 51;
-    int blue = 51;
-    Color color = new Color(red, green, blue);
-
-    evt.getComponent().setBackground(color);
+    evt.getComponent().setBackground(COLOR_NORMAL);
     }//GEN-LAST:event_btnactualizarjugaFocusLost
-
-  /**
-   * @param args the command line arguments
-   */
-  public static void main(String args[]) {
-    /* Set the Nimbus look and feel */
-    //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-    /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-     * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
-     */
-    try {
-      for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-        if ("Nimbus".equals(info.getName())) {
-          javax.swing.UIManager.setLookAndFeel(info.getClassName());
-          break;
-        }
-      }
-    } catch (ClassNotFoundException ex) {
-      java.util.logging.Logger.getLogger(Dashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-    } catch (InstantiationException ex) {
-      java.util.logging.Logger.getLogger(Dashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-    } catch (IllegalAccessException ex) {
-      java.util.logging.Logger.getLogger(Dashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-    } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-      java.util.logging.Logger.getLogger(Dashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-    }
-    //</editor-fold>
-    FlatLightFlatIJTheme.setup();
-
-    /* Create and display the form */
-    java.awt.EventQueue.invokeLater(new Runnable() {
-      public void run() {
-        new Dashboard().setVisible(true);
-      }
-    });
-  }
 
   /**
    * Este metodo se llama para que muestre en el panel a los paneles que llamo
@@ -626,5 +509,4 @@ public class Dashboard extends javax.swing.JFrame {
   private javax.swing.JLabel jLabel1;
   private javax.swing.JPanel jPanel1;
   // End of variables declaration//GEN-END:variables
-
 }

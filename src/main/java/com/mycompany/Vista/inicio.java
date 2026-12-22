@@ -6,16 +6,10 @@ package com.mycompany.Vista;
 
 import com.mycompany.Controlador.sqlhelpertablas;
 import com.mycompany.Modelo.Entrenadores;
-import java.awt.Graphics;
-import java.awt.Image;
 import java.util.List;
-import javax.swing.ImageIcon;
-import javax.swing.JPanel;
-import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
-import java.util.Set;
 
 /**
  *
@@ -26,10 +20,8 @@ public class inicio extends javax.swing.JPanel {
   /**
    * Creates new form inicio
    */
-  Fondopanel fondo = new Fondopanel();
 
   public inicio() {
-    //this.setContentPane(fondo);
     sqlhelpertablas sql = new sqlhelpertablas();
     initComponents();
     String textoreglas = "<html><p>1.Solo se podra inscribir un equipo por presidente no puedes ser dueño de dos equipos.</p>" + "<p></p>"
@@ -232,21 +224,4 @@ public class inicio extends javax.swing.JPanel {
   private javax.swing.JLabel labelreglas;
   private javax.swing.JTable tablajugadores;
   // End of variables declaration//GEN-END:variables
-
-  /**
-   * Esta clase es para meter una foto en un panel
-   */
-  class Fondopanel extends JPanel {
-
-    private Image imagen;
-
-    public void paint(Graphics g) {
-      imagen = new ImageIcon(getClass().getResource("/img/fondopaneles2.jpg")).getImage();
-      g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
-
-      setOpaque(false);
-
-      super.paint(g);
-    }
-  }
 }

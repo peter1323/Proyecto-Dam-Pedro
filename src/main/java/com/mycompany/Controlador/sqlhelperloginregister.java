@@ -5,7 +5,6 @@
 package com.mycompany.Controlador;
 
 import com.mycompany.Modelo.Usuarios;
-import javax.swing.JOptionPane;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;

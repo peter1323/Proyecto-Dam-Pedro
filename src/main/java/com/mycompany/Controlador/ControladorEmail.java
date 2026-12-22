@@ -4,13 +4,8 @@
  */
 package com.mycompany.Controlador;
 
-import com.mycompany.Controlador.HibernateUtil;
 import com.mycompany.Modelo.Usuarios;
-import java.net.Authenticator;
-import java.net.PasswordAuthentication;
 import java.security.SecureRandom;
-import java.util.Properties;
-import javax.swing.JOptionPane;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;

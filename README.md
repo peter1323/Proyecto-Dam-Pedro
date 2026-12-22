@@ -26,11 +26,12 @@ Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto
 - **Java 17** + **Swing** (formularios diseñados con NetBeans)
 - **Maven** para dependencias y compilación
 - **Hibernate 5.6** (ORM con anotaciones JPA)
-- **MySQL 8** (`mysql-connector-java`)
+- **MySQL 8** (`mysql-connector-j`)
 - **jBCrypt** para el cifrado de contraseñas
 - **JavaMail** para el envío de correos
 - **FlatLaf** para el aspecto visual
 - **Lombok** para reducir código repetitivo en las entidades
+- **JUnit 5** y **H2** para los tests
 
 ---
 
@@ -45,7 +46,7 @@ src/main/
 │   ├── Vista/          → Ventanas Swing: Splash, inicio, Registro, iniciosesion,
 │   │                     recuemail, Dashboard y formularios de equipo/jugador/entrenador
 │   └── Controlador/    → Lógica y acceso a datos (sqlhelper*, HibernateUtil,
-│                         ControladorEmail, EmailUtil, ValidadorEmail)
+│                         SesionUsuario, ControladorEmail, EmailUtil, ValidadorEmail)
 └── resources/
     ├── hibernate.cfg.xml   → Configuración de la conexión a la base de datos
     └── img/                → Imágenes y fondos de la interfaz
@@ -148,6 +149,11 @@ CREATE TABLE entrenadores (
    java -jar target/trabajointerfaces-1.0-SNAPSHOT-jar-with-dependencies.jar
    ```
    La aplicación arranca desde la clase `com.mycompany.Vista.Splash`.
+
+6. **Ejecuta los tests** (usan una base de datos en memoria, no la tuya)
+   ```bash
+   mvn test
+   ```
 
 > 💡 También puedes abrir el proyecto en **NetBeans** o **IntelliJ IDEA** y ejecutar directamente `Splash.java`.
 

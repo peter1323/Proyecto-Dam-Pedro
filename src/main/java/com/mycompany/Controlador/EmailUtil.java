@@ -36,8 +36,6 @@ public class EmailUtil {
     msg.setText(body, "UTF-8");
     msg.setSentDate(new Date());
     msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
-    System.out.println("Message is ready");
     Transport.send(msg);
-    System.out.println("Email sent succesfully");
   }
 }

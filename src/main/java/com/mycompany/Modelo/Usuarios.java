@@ -1,11 +1,7 @@
 package com.mycompany.Modelo;
 
-import com.mycompany.Controlador.HibernateUtil;
 import lombok.*;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.proxy.HibernateProxy;
-
 import javax.persistence.*;
 import java.util.HashSet;
 import java.util.Objects;
@@ -49,19 +45,6 @@ public class Usuarios implements java.io.Serializable {
     this.contrasena = contrasena;
     this.email = email;
     this.nombre = nombre;
-  }
-
-  /**
-   * Metodo para buscar el equipo
-   * @param usuario
-   * @return 
-   */
-  public static Equipo findByEquipo(Usuarios usuario) {
-    SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
-    Session session = sessionFactory.openSession();
-    Equipo equipo = session.createQuery("from Equipo e WHERE e.usuarios.id = :idusuario ", Equipo.class).setParameter("idusuario", usuario.getId()).getSingleResult();
-    session.close();
-    return equipo;
   }
 
   @Override
