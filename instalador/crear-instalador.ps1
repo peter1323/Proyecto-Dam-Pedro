@@ -18,7 +18,7 @@ Copy-Item 'target\trabajointerfaces-1.0-SNAPSHOT-jar-with-dependencies.jar' "$en
 $opciones = @(
   '--name', 'NGALAXYSTAR',
   # Hay que subir este numero en cada version para que sustituya a la anterior
-  '--app-version', '1.1.0',
+  '--app-version', '1.1.1',
   '--vendor', 'Pedro Garcia Vicente',
   '--description', 'Gestion de equipos de baloncesto',
   '--icon', 'instalador\ngalaxystar.ico',
@@ -31,7 +31,7 @@ $opciones = @(
 # 3. Con WiX se crea el instalador, sin el solo la carpeta
 if (Get-Command candle -ErrorAction SilentlyContinue) {
   # upgrade-uuid no se debe cambiar nunca: sirve para que una version nueva sustituya a la anterior
-  $opciones += '--type', 'exe', '--win-per-user-install', '--win-menu', '--win-shortcut',
+  $opciones += '--type', 'exe', '--win-per-user-install', '--win-menu', '--win-menu-group', 'NGALAXYSTAR', '--win-shortcut',
     '--win-upgrade-uuid', '6f0c2b1e-5d0a-4c57-9a43-2f8f4f0f7b61'
 } else {
   $opciones += '--type', 'app-image'

@@ -11,6 +11,7 @@ import com.mycompany.Controlador.sqlhelperinscripartido;
 import com.mycompany.Controlador.sqlhelpertablas;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Partidos;
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -18,6 +19,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import javax.swing.JFormattedTextField;
 import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 import javax.swing.ListSelectionModel;
@@ -48,9 +50,15 @@ public class partidos extends javax.swing.JPanel {
 
     //los campos solo dejan poner fechas y puntos correctos
     spfecha.setModel(new SpinnerDateModel(new Date(), null, new Date(), Calendar.DAY_OF_MONTH));
-    spfecha.setEditor(new JSpinner.DateEditor(spfecha, "dd/MM/yyyy"));
+    JSpinner.DateEditor editorfecha = new JSpinner.DateEditor(spfecha, "dd/MM/yyyy");
+    editorfecha.getFormat().setLenient(false);
+    spfecha.setEditor(editorfecha);
     splocal.setModel(new SpinnerNumberModel(0, 0, 300, 1));
     spvisitante.setModel(new SpinnerNumberModel(0, 0, 300, 1));
+    //si se escribe algo mal se queda a la vista, para avisar en vez de cambiarlo sin decir nada
+    for (JSpinner campo : List.of(spfecha, splocal, spvisitante)) {
+      ((JSpinner.DefaultEditor) campo.getEditor()).getTextField().setFocusLostBehavior(JFormattedTextField.COMMIT);
+    }
     tablapartidos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
     //for para poner de rivales a todos los equipos menos el del usuario
@@ -309,6 +317,16 @@ public class partidos extends javax.swing.JPanel {
    * @param evt
    */
     private void btninscribirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btninscribirActionPerformed
+    //guarda lo ultimo que se ha escrito en los campos antes de leerlos
+    try {
+      spfecha.commitEdit();
+      splocal.commitEdit();
+      spvisitante.commitEdit();
+    } catch (ParseException e) {
+      JOptionPane.showMessageDialog(this, "Revisa la fecha (día/mes/año, no puede ser futura) y los puntos (de 0 a 300)", "Partidos", JOptionPane.WARNING_MESSAGE);
+      return;
+    }
+
     int elegido = cbrival.getSelectedIndex();
     Equipo rival = elegido == -1 ? null : rivales.get(elegido);
     LocalDate fecha = ((Date) spfecha.getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();

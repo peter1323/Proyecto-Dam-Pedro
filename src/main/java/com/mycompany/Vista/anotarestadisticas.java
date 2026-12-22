@@ -56,8 +56,6 @@ public class anotarestadisticas {
       modelo.addRow(fila);
     }
     tabla = new JTable(modelo);
-    //para que no se pierda el ultimo numero si se pulsa Aceptar mientras se escribe
-    tabla.putClientProperty("terminateEditOnFocusLost", true);
   }
 
   /**
@@ -67,6 +65,11 @@ public class anotarestadisticas {
   public void mostrar(Component ventana) {
     Object[] contenido = {"Deja en blanco a los jugadores que no jugaron", new JScrollPane(tabla)};
     while (JOptionPane.showConfirmDialog(ventana, contenido, "Anotar estadísticas", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
+      //guarda el numero que se estaba escribiendo al pulsar Aceptar, y avisa si no es un numero
+      if (tabla.isEditing() && !tabla.getCellEditor().stopCellEditing()) {
+        JOptionPane.showMessageDialog(ventana, "Hay una casilla con algo que no es un número", "Estadísticas", JOptionPane.WARNING_MESSAGE);
+        continue;
+      }
       List<Estadisticas> lista = leerTabla();
       String motivo = sql.revisarEstadisticas(partido, lista);
       if (motivo != null) {
