@@ -34,7 +34,7 @@ public class actujugador extends javax.swing.JPanel {
 
     tfnombre.putClientProperty("JTextField.placeholderText", "Selecciona un jugador de la tabla");
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
-    tfdorsal.putClientProperty("JTextField.placeholderText", "Introduzca dorsal");
+    tfdorsal.putClientProperty("JTextField.placeholderText", "Introduce el dorsal");
     tfdorsal.putClientProperty("FlatLaf.style", "arc:" + 12);
 
     //al elegir un jugador en la tabla se rellenan sus datos
@@ -62,9 +62,9 @@ public class actujugador extends javax.swing.JPanel {
     tablajugadores = new javax.swing.JTable();
     btnborrar = new javax.swing.JButton();
 
-    setPreferredSize(new java.awt.Dimension(1160, 900));
+    setPreferredSize(new java.awt.Dimension(900, 750));
 
-    jPanel1.setPreferredSize(new java.awt.Dimension(1160, 900));
+    jPanel1.setPreferredSize(new java.awt.Dimension(900, 750));
 
     jLabel1.setBackground(new java.awt.Color(255, 255, 255));
     jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -76,11 +76,11 @@ public class actujugador extends javax.swing.JPanel {
 
     jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
     jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel5.setText("Nombre Jugador");
+    jLabel5.setText("Nombre del jugador");
 
     btnactujugador.setBackground(new java.awt.Color(98, 75, 255));
     btnactujugador.setForeground(new java.awt.Color(255, 255, 255));
-    btnactujugador.setText("Actualizar Jugador");
+    btnactujugador.setText("Actualizar jugador");
     btnactujugador.setBorder(null);
     btnactujugador.setBorderPainted(false);
     btnactujugador.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -122,7 +122,7 @@ public class actujugador extends javax.swing.JPanel {
 
     btnborrar.setBackground(new java.awt.Color(98, 75, 255));
     btnborrar.setForeground(new java.awt.Color(255, 255, 255));
-    btnborrar.setText("Borrar Jugador");
+    btnborrar.setText("Borrar jugador");
     btnborrar.setBorder(null);
     btnborrar.setBorderPainted(false);
     btnborrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -180,14 +180,11 @@ public class actujugador extends javax.swing.JPanel {
     jPanel1Layout.setHorizontalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel1Layout.createSequentialGroup()
-        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(142, 142, 142)
-            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(360, 360, 360)
-            .addComponent(jLabel1)))
-        .addContainerGap(165, Short.MAX_VALUE))
+        .addContainerGap(23, Short.MAX_VALUE)
+        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabel1)
+          .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addContainerGap(24, Short.MAX_VALUE))
     );
     jPanel1Layout.setVerticalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -195,8 +192,8 @@ public class actujugador extends javax.swing.JPanel {
         .addGap(26, 26, 26)
         .addComponent(jLabel1)
         .addGap(18, 18, 18)
-        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addContainerGap(28, Short.MAX_VALUE))
+        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 620, Short.MAX_VALUE)
+        .addGap(28, 28, 28))
     );
 
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

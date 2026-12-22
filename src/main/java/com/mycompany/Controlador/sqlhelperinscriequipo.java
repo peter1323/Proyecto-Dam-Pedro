@@ -53,7 +53,7 @@ public class sqlhelperinscriequipo {
         if (transaction != null) {
           // Rollback en caso de error
           transaction.rollback();
-          JOptionPane.showMessageDialog(null, "Equipo mal inscrito,porque ya existe uno con ese nombre o ya tiene uno creado.");
+          JOptionPane.showMessageDialog(null, "No se ha podido inscribir: ya existe un equipo con ese nombre o ya tienes uno.");
         }
         e.printStackTrace();
       } finally {

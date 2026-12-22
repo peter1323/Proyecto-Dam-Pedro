@@ -24,17 +24,17 @@ public class inscriequipo extends javax.swing.JPanel {
     initComponents();
 
     UIManager.put("Button.arc", 10);
-    tfnombre.putClientProperty("JTextField.placeholderText", "Introduzca nombre equipo");
+    tfnombre.putClientProperty("JTextField.placeholderText", "Introduce el nombre del equipo");
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
 
-    tfciudad.putClientProperty("JTextField.placeholderText", "Introduzca Ciudad");
+    tfciudad.putClientProperty("JTextField.placeholderText", "Introduce la ciudad");
     tfciudad.putClientProperty("FlatLaf.style", "arc:" + 12);
 
     //tfnombrepresi.putClientProperty("JTextField.placeholderText", "Nombre Presidente");
     tfnombrepresi.putClientProperty("FlatLaf.style", "arc:" + 12);
     tfnombrepresi.setText(SesionUsuario.getUsuario());
 
-    tfestadio.putClientProperty("JTextField.placeholderText", "Introduzca nombre estadio");
+    tfestadio.putClientProperty("JTextField.placeholderText", "Introduce el estadio");
     tfestadio.putClientProperty("FlatLaf.style", "arc:" + 12);
   }
 
@@ -58,9 +58,9 @@ public class inscriequipo extends javax.swing.JPanel {
     tfciudad = new javax.swing.JTextField();
     tfnombrepresi = new javax.swing.JTextField();
 
-    setPreferredSize(new java.awt.Dimension(1160, 900));
+    setPreferredSize(new java.awt.Dimension(900, 790));
 
-    jPanel1.setPreferredSize(new java.awt.Dimension(1160, 900));
+    jPanel1.setPreferredSize(new java.awt.Dimension(900, 790));
 
     jLabel1.setBackground(new java.awt.Color(255, 255, 255));
     jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -76,7 +76,7 @@ public class inscriequipo extends javax.swing.JPanel {
 
     jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
     jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel3.setText("Nombre del Presidente");
+    jLabel3.setText("Nombre del presidente");
 
     jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
     jLabel4.setForeground(new java.awt.Color(255, 255, 255));
@@ -84,7 +84,7 @@ public class inscriequipo extends javax.swing.JPanel {
 
     jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
     jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel5.setText("Nombre Equipo");
+    jLabel5.setText("Nombre del equipo");
 
     btninscribir.setBackground(new java.awt.Color(98, 75, 255));
     btninscribir.setForeground(new java.awt.Color(255, 255, 255));
@@ -98,16 +98,16 @@ public class inscriequipo extends javax.swing.JPanel {
       }
     });
 
-    tfnombre.setToolTipText("nombre equipo");
+    tfnombre.setToolTipText("nombre del equipo");
     tfnombre.setPreferredSize(new java.awt.Dimension(263, 42));
 
-    tfestadio.setToolTipText("Estadio equipo");
+    tfestadio.setToolTipText("estadio del equipo");
     tfestadio.setPreferredSize(new java.awt.Dimension(263, 42));
 
-    tfciudad.setToolTipText("ciudad equipo");
+    tfciudad.setToolTipText("ciudad del equipo");
     tfciudad.setPreferredSize(new java.awt.Dimension(263, 42));
 
-    tfnombrepresi.setToolTipText("nombre del presidente login");
+    tfnombrepresi.setToolTipText("nombre del presidente");
     tfnombrepresi.setEnabled(false);
     tfnombrepresi.setPreferredSize(new java.awt.Dimension(263, 42));
 
@@ -164,14 +164,11 @@ public class inscriequipo extends javax.swing.JPanel {
     jPanel1Layout.setHorizontalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel1Layout.createSequentialGroup()
-        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(142, 142, 142)
-            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(410, 410, 410)
-            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE)))
-        .addContainerGap(165, Short.MAX_VALUE))
+        .addContainerGap(23, Short.MAX_VALUE)
+        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabel1)
+          .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addContainerGap(24, Short.MAX_VALUE))
     );
     jPanel1Layout.setVerticalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -179,8 +176,8 @@ public class inscriequipo extends javax.swing.JPanel {
         .addGap(26, 26, 26)
         .addComponent(jLabel1)
         .addGap(18, 18, 18)
-        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addContainerGap(28, Short.MAX_VALUE))
+        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 620, Short.MAX_VALUE)
+        .addGap(28, 28, 28))
     );
 
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

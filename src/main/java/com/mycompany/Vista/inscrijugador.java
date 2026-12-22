@@ -23,10 +23,10 @@ public class inscrijugador extends javax.swing.JPanel {
     initComponents();
     UIManager.put("Button.arc", 10);
 
-    tfnombre.putClientProperty("JTextField.placeholderText", "Introduzca nombre Jugador");
+    tfnombre.putClientProperty("JTextField.placeholderText", "Introduce el nombre del jugador");
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
 
-    tfdorsal.putClientProperty("JTextField.placeholderText", "Introduzca dorsal");
+    tfdorsal.putClientProperty("JTextField.placeholderText", "Introduce el dorsal");
     tfdorsal.putClientProperty("FlatLaf.style", "arc:" + 12);
 
   }
@@ -47,9 +47,9 @@ public class inscrijugador extends javax.swing.JPanel {
     tfnombre = new javax.swing.JTextField();
     tfdorsal = new javax.swing.JTextField();
 
-    setPreferredSize(new java.awt.Dimension(1160, 900));
+    setPreferredSize(new java.awt.Dimension(900, 740));
 
-    jPanel1.setPreferredSize(new java.awt.Dimension(1160, 900));
+    jPanel1.setPreferredSize(new java.awt.Dimension(900, 740));
 
     jLabel1.setBackground(new java.awt.Color(255, 255, 255));
     jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -65,11 +65,11 @@ public class inscrijugador extends javax.swing.JPanel {
 
     jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
     jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel5.setText("Nombre Jugador");
+    jLabel5.setText("Nombre del jugador");
 
     btninscribir.setBackground(new java.awt.Color(98, 75, 255));
     btninscribir.setForeground(new java.awt.Color(255, 255, 255));
-    btninscribir.setText("Inscribir Jugador");
+    btninscribir.setText("Inscribir jugador");
     btninscribir.setBorder(null);
     btninscribir.setBorderPainted(false);
     btninscribir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -79,7 +79,7 @@ public class inscrijugador extends javax.swing.JPanel {
       }
     });
 
-    tfnombre.setToolTipText("nombre jugador");
+    tfnombre.setToolTipText("nombre del jugador");
     tfnombre.setPreferredSize(new java.awt.Dimension(263, 42));
 
     tfdorsal.setToolTipText("dorsal");
@@ -126,14 +126,11 @@ public class inscrijugador extends javax.swing.JPanel {
     jPanel1Layout.setHorizontalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel1Layout.createSequentialGroup()
-        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(142, 142, 142)
-            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(367, 367, 367)
-            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 381, javax.swing.GroupLayout.PREFERRED_SIZE)))
-        .addContainerGap(165, Short.MAX_VALUE))
+        .addContainerGap(23, Short.MAX_VALUE)
+        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabel1)
+          .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addContainerGap(24, Short.MAX_VALUE))
     );
     jPanel1Layout.setVerticalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -141,8 +138,8 @@ public class inscrijugador extends javax.swing.JPanel {
         .addGap(26, 26, 26)
         .addComponent(jLabel1)
         .addGap(18, 18, 18)
-        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addContainerGap(28, Short.MAX_VALUE))
+        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 620, Short.MAX_VALUE)
+        .addGap(28, 28, 28))
     );
 
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -177,13 +174,13 @@ public class inscrijugador extends javax.swing.JPanel {
       if (esDorsalValido(dorsalText)) {
         //este if es para el numero de jugadores en un equipo
         if (sql.obtenerConteoJugadoresPorEquipo() >= 12) {
-          JOptionPane.showMessageDialog(this, "maximo de jugadores en tu equipo", "jugadores", JOptionPane.WARNING_MESSAGE);
+          JOptionPane.showMessageDialog(this, "Tu equipo ya tiene el máximo de 12 jugadores", "Jugadores", JOptionPane.WARNING_MESSAGE);
         } else {
           int dorsal = Integer.parseInt(dorsalText);
 
           //este if es para verificar el dorsal si esta repetido
           if (sql.verificarDorsalRepetido(dorsal) == true) {
-            JOptionPane.showMessageDialog(this, "ya existe un jugador con ese dorsal en tu equipo", "jugadoresdorsal", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Ya existe un jugador con ese dorsal en tu equipo", "Dorsal", JOptionPane.WARNING_MESSAGE);
           } else {
             sql.inscribirJugador(nombre, dorsal);
 

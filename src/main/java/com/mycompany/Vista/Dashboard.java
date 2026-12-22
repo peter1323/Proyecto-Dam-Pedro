@@ -6,7 +6,10 @@ package com.mycompany.Vista;
 
 import com.mycompany.Controlador.SesionUsuario;
 import java.awt.Color;
+import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.UIManager;
 
 /**
@@ -26,6 +29,11 @@ public class Dashboard extends javax.swing.JFrame {
     mostrarpanel(new inicio());
     //btnmenu.putClientProperty("JButton.buttonType", "arc:5");
     UIManager.put("Button.arc", 5);
+
+    //la ventana nunca es mas grande que la pantalla
+    Rectangle pantalla = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+    setSize(Math.min(1465, pantalla.width), Math.min(938, pantalla.height));
+    setLocationRelativeTo(null);
 
     /* //---- buttonGroup1 ----
     ButtonGroup buttonGroup1 = new ButtonGroup();
@@ -58,10 +66,9 @@ public class Dashboard extends javax.swing.JFrame {
     frame = new javax.swing.JPanel();
 
     setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-    getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
     jPanel1.setBackground(new java.awt.Color(0, 0, 0));
-    jPanel1.setPreferredSize(new java.awt.Dimension(291, 900));
+    jPanel1.setPreferredSize(new java.awt.Dimension(300, 700));
     jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
     jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
@@ -73,7 +80,7 @@ public class Dashboard extends javax.swing.JFrame {
     btnactualizar.setBackground(new java.awt.Color(51, 51, 51));
     btnactualizar.setForeground(new java.awt.Color(255, 255, 255));
     btnactualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Car.png"))); // NOI18N
-    btnactualizar.setText("Actualizar Equipo");
+    btnactualizar.setText("Actualizar equipo");
     btnactualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnactualizar.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
     btnactualizar.setIconTextGap(10);
@@ -96,7 +103,7 @@ public class Dashboard extends javax.swing.JFrame {
     btnmenu.setForeground(new java.awt.Color(255, 255, 255));
     btnmenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Dashboard.png"))); // NOI18N
     btnmenu.setText("Dashboard");
-    btnmenu.setToolTipText("menu principal");
+    btnmenu.setToolTipText("menú principal");
     btnmenu.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnmenu.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
     btnmenu.setIconTextGap(13);
@@ -119,7 +126,7 @@ public class Dashboard extends javax.swing.JFrame {
     btninscriequipo.setBackground(new java.awt.Color(51, 51, 51));
     btninscriequipo.setForeground(new java.awt.Color(255, 255, 255));
     btninscriequipo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fa-solid_user-edit.png"))); // NOI18N
-    btninscriequipo.setText("Inscribir Equipo");
+    btninscriequipo.setText("Inscribir equipo");
     btninscriequipo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btninscriequipo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
     btninscriequipo.setIconTextGap(10);
@@ -141,8 +148,8 @@ public class Dashboard extends javax.swing.JFrame {
     btnlogout.setBackground(new java.awt.Color(51, 51, 51));
     btnlogout.setForeground(new java.awt.Color(255, 255, 255));
     btnlogout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Frame 39997.png"))); // NOI18N
-    btnlogout.setText("Cerrar Sesion");
-    btnlogout.setToolTipText("cerrar sesion");
+    btnlogout.setText("Cerrar sesión");
+    btnlogout.setToolTipText("cerrar sesión");
     btnlogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnlogout.setIconTextGap(10);
     btnlogout.addActionListener(new java.awt.event.ActionListener() {
@@ -150,7 +157,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnlogoutActionPerformed(evt);
       }
     });
-    jPanel1.add(btnlogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 790, 220, 50));
+    jPanel1.add(btnlogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 585, 220, 50));
 
     btninscrientrenador.setBackground(new java.awt.Color(51, 51, 51));
     btninscrientrenador.setForeground(new java.awt.Color(255, 255, 255));
@@ -199,7 +206,7 @@ public class Dashboard extends javax.swing.JFrame {
     btninscrijugadores.setBackground(new java.awt.Color(51, 51, 51));
     btninscrijugadores.setForeground(new java.awt.Color(255, 255, 255));
     btninscrijugadores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fa-solid_user-edit.png"))); // NOI18N
-    btninscrijugadores.setText("Inscribir Jugadores");
+    btninscrijugadores.setText("Inscribir jugadores");
     btninscrijugadores.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btninscrijugadores.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
     btninscrijugadores.setIconTextGap(10);
@@ -284,20 +291,10 @@ public class Dashboard extends javax.swing.JFrame {
     });
     jPanel1.add(btncontrasena, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 530, 220, 40));
 
-    getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 300, -1));
+    getContentPane().add(jPanel1, java.awt.BorderLayout.WEST);
 
-    javax.swing.GroupLayout frameLayout = new javax.swing.GroupLayout(frame);
-    frame.setLayout(frameLayout);
-    frameLayout.setHorizontalGroup(
-      frameLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-      .addGap(0, 1160, Short.MAX_VALUE)
-    );
-    frameLayout.setVerticalGroup(
-      frameLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-      .addGap(0, 0, Short.MAX_VALUE)
-    );
-
-    getContentPane().add(frame, new org.netbeans.lib.awtextra.AbsoluteConstraints(289, 0, 1160, 900));
+    frame.setLayout(new java.awt.BorderLayout());
+    getContentPane().add(frame, java.awt.BorderLayout.CENTER);
 
     pack();
     setLocationRelativeTo(null);
@@ -551,11 +548,13 @@ public class Dashboard extends javax.swing.JFrame {
    * @param p el parametro pasado como jpanel
    */
   private void mostrarpanel(JPanel p) {
-    p.setSize(1160, 900);
-    p.setLocation(0, 0);
+    //si el panel no cabe en la ventana aparece una barra de desplazamiento
+    JScrollPane scroll = new JScrollPane(p);
+    scroll.setBorder(null);
+    scroll.getVerticalScrollBar().setUnitIncrement(16);
 
     frame.removeAll();
-    frame.add(p, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+    frame.add(scroll);
     frame.revalidate();
     frame.repaint();
   }

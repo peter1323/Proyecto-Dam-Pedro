@@ -27,10 +27,10 @@ public class iniciosesion extends javax.swing.JFrame {
     getRootPane().setDefaultButton(btnini);
     tfusername.putClientProperty("FlatLaf.style", "arc:" + 12);
     // UIManager.put( "TextComponent.arc", 999 );
-    tfusername.putClientProperty("JTextField.placeholderText", "Introduzca usuario");
+    tfusername.putClientProperty("JTextField.placeholderText", "Introduce el usuario");
 
     tfpassword.putClientProperty("FlatLaf.style", "arc:" + 12);
-    tfpassword.putClientProperty("JTextField.placeholderText", "Introduzca contraseña");
+    tfpassword.putClientProperty("JTextField.placeholderText", "Introduce la contraseña");
     btnini.putClientProperty("JButton.buttonType", "roundRect");
   }
 
@@ -51,6 +51,7 @@ public class iniciosesion extends javax.swing.JFrame {
     btnini = new javax.swing.JButton();
 
     setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+    setResizable(false);
 
     jPanel1.setBackground(new java.awt.Color(34, 34, 34));
 
@@ -58,10 +59,10 @@ public class iniciosesion extends javax.swing.JFrame {
     labeltitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/NGALAXYSTARb.png"))); // NOI18N
 
     jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel1.setText("No tienes cuenta");
+    jLabel1.setText("¿No tienes cuenta?");
 
     labelregistro.setForeground(new java.awt.Color(204, 0, 204));
-    labelregistro.setText("<html><u>Registrate</u></html>");
+    labelregistro.setText("<html><u>Regístrate</u></html>");
     labelregistro.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     labelregistro.addMouseListener(new java.awt.event.MouseAdapter() {
       public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -75,7 +76,7 @@ public class iniciosesion extends javax.swing.JFrame {
 
     jLabel2.setFont(jLabel2.getFont().deriveFont(jLabel2.getFont().getStyle() & ~java.awt.Font.BOLD));
     jLabel2.setForeground(new java.awt.Color(204, 0, 204));
-    jLabel2.setText("<html><u>Olvidastes la Contraseña</u></html>");
+    jLabel2.setText("<html><u>¿Has olvidado la contraseña?</u></html>");
     jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
       public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -86,7 +87,7 @@ public class iniciosesion extends javax.swing.JFrame {
     btnini.setBackground(new java.awt.Color(75, 6, 99));
     btnini.setForeground(new java.awt.Color(255, 255, 255));
     btnini.setText("Iniciar Sesión");
-    btnini.setToolTipText("boton inicio sesion");
+    btnini.setToolTipText("iniciar sesión");
     btnini.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnini.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -110,7 +111,7 @@ public class iniciosesion extends javax.swing.JFrame {
         .addGap(110, 110, 110))
       .addGroup(jPanel1Layout.createSequentialGroup()
         .addGap(135, 135, 135)
-        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
         .addComponent(labelregistro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))

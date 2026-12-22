@@ -6,8 +6,15 @@ package com.mycompany.Vista;
 
 import com.mycompany.Controlador.sqlhelpertablas;
 import com.mycompany.Modelo.Entrenadores;
+import java.util.Comparator;
 import java.util.List;
+import java.util.regex.Pattern;
+import javax.swing.RowFilter;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
+import javax.swing.table.TableRowSorter;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
 
@@ -24,11 +31,11 @@ public class inicio extends javax.swing.JPanel {
   public inicio() {
     sqlhelpertablas sql = new sqlhelpertablas();
     initComponents();
-    String textoreglas = "<html><p>1.Solo se podra inscribir un equipo por presidente no puedes ser dueño de dos equipos.</p>" + "<p></p>"
-      + "2.Los presidentes seran quienes inscriban a su equipo con los datos que se pidan.\n" + "<p></p>"
-      + "3.No podras incribir a un entrenador si no has inscrito primero al equipo.\n" + "<p></p>"
-      + "<p>4.Si se lesiona algun jugador,ese equipo podra fichar a otro jugador para sustituirlo.</p>" + "<p></p>"
-      + "<p>5.Los estadios tienen que cumplir las medidas y seguridades por la policia y el propio torneo.</p></html>";
+    String textoreglas = "<html><p>1. Solo se puede inscribir un equipo por presidente.</p><br>"
+      + "<p>2. Cada presidente inscribe a su equipo con los datos que se piden.</p><br>"
+      + "<p>3. No podrás inscribir a un entrenador si antes no has inscrito el equipo.</p><br>"
+      + "<p>4. Si se lesiona algún jugador, el equipo podrá fichar a otro para sustituirlo.</p><br>"
+      + "<p>5. Los estadios tienen que cumplir las medidas de seguridad de la policía y del propio torneo.</p></html>";
     labelreglas.setText(textoreglas);
 
     //tabla equipos
@@ -64,8 +71,46 @@ public class inicio extends javax.swing.JPanel {
         j.getDorsal(),});
     }
 
-// Notifica a la tabla que se han realizado cambios en el modelo
-    tableModel.fireTableDataChanged();
+    prepararBuscador();
+  }
+
+  /**
+   * Metodo para que el buscador filtre las dos tablas mientras se escribe
+   */
+  private void prepararBuscador() {
+    tfbuscar.putClientProperty("JTextField.placeholderText", "Equipo, ciudad, jugador, dorsal...");
+    tfbuscar.putClientProperty("FlatLaf.style", "arc:" + 12);
+
+    TableRowSorter<TableModel> equipos = new TableRowSorter<>(Tablaequipos.getModel());
+    TableRowSorter<TableModel> jugadores = new TableRowSorter<>(tablajugadores.getModel());
+    //el dorsal se ordena como numero, si no el 10 iria antes que el 4
+    jugadores.setComparator(2, Comparator.comparingInt((Integer dorsal) -> dorsal));
+    Tablaequipos.setRowSorter(equipos);
+    tablajugadores.setRowSorter(jugadores);
+
+    tfbuscar.getDocument().addDocumentListener(new DocumentListener() {
+      private void filtrar() {
+        //(?iu) es para no distinguir mayusculas y quote para que se busque el texto tal cual
+        RowFilter<Object, Object> filtro = RowFilter.regexFilter("(?iu)" + Pattern.quote(tfbuscar.getText().trim()));
+        equipos.setRowFilter(filtro);
+        jugadores.setRowFilter(filtro);
+      }
+
+      @Override
+      public void insertUpdate(DocumentEvent e) {
+        filtrar();
+      }
+
+      @Override
+      public void removeUpdate(DocumentEvent e) {
+        filtrar();
+      }
+
+      @Override
+      public void changedUpdate(DocumentEvent e) {
+        filtrar();
+      }
+    });
   }
 
   /**
@@ -83,10 +128,12 @@ public class inicio extends javax.swing.JPanel {
     Tablaequipos = new javax.swing.JTable();
     jScrollPane2 = new javax.swing.JScrollPane();
     tablajugadores = new javax.swing.JTable();
+    jLabel2 = new javax.swing.JLabel();
+    tfbuscar = new javax.swing.JTextField();
 
-    setPreferredSize(new java.awt.Dimension(1160, 900));
+    setPreferredSize(new java.awt.Dimension(940, 740));
 
-    jPanel1.setPreferredSize(new java.awt.Dimension(1160, 900));
+    jPanel1.setPreferredSize(new java.awt.Dimension(940, 740));
 
     jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -106,7 +153,7 @@ public class inicio extends javax.swing.JPanel {
     jLabel1.setForeground(new java.awt.Color(255, 255, 255));
     jLabel1.setText("Reglas");
 
-    labelreglas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+    labelreglas.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
     labelreglas.setForeground(new java.awt.Color(255, 255, 255));
     labelreglas.setText("jLabel2");
 
@@ -120,7 +167,7 @@ public class inicio extends javax.swing.JPanel {
         {null, null, null, null, null, null}
       },
       new String [] {
-        "N.Equipo", "Ciudad", "Estadio", "N.Entrenador", "cLocalColor", "cVisitanteColor"
+        "Equipo", "Ciudad", "Estadio", "Entrenador", "Camiseta local", "Camiseta visitante"
       }
     ) {
       boolean[] canEdit = new boolean [] {
@@ -131,7 +178,7 @@ public class inicio extends javax.swing.JPanel {
         return canEdit [columnIndex];
       }
     });
-    Tablaequipos.setToolTipText("Tabla Equipos");
+    Tablaequipos.setToolTipText("Tabla equipos");
     jScrollPane1.setViewportView(Tablaequipos);
     if (Tablaequipos.getColumnModel().getColumnCount() > 0) {
       Tablaequipos.getColumnModel().getColumn(1).setResizable(false);
@@ -148,7 +195,7 @@ public class inicio extends javax.swing.JPanel {
         {null, null, null}
       },
       new String [] {
-        "N.Equipo", "Jugador", "Dorsal"
+        "Equipo", "Jugador", "Dorsal"
       }
     ) {
       boolean[] canEdit = new boolean [] {
@@ -166,39 +213,53 @@ public class inicio extends javax.swing.JPanel {
       tablajugadores.getColumnModel().getColumn(2).setResizable(false);
     }
 
+    jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+    jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+    jLabel2.setText("Buscar");
+
+    tfbuscar.setToolTipText("busca en las dos tablas");
+
     javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
     jPanel1.setLayout(jPanel1Layout);
     jPanel1Layout.setHorizontalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
       .addGroup(jPanel1Layout.createSequentialGroup()
+        .addGap(52, 52, 52)
         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(52, 52, 52)
-            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(labelreglas, javax.swing.GroupLayout.PREFERRED_SIZE, 1012, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGap(0, 0, Short.MAX_VALUE))
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(12, 12, 12)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 668, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(18, 18, 18)
-            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 456, Short.MAX_VALUE)))
+          .addComponent(jLabel1)
+          .addComponent(labelreglas, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE))
+        .addContainerGap())
+      .addGroup(jPanel1Layout.createSequentialGroup()
+        .addGap(12, 12, 12)
+        .addComponent(jLabel2)
+        .addGap(18, 18, 18)
+        .addComponent(tfbuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addContainerGap(588, Short.MAX_VALUE))
+      .addGroup(jPanel1Layout.createSequentialGroup()
+        .addGap(12, 12, 12)
+        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 580, Short.MAX_VALUE)
+        .addGap(18, 18, 18)
+        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 370, Short.MAX_VALUE)
         .addContainerGap())
     );
     jPanel1Layout.setVerticalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-      .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-        .addGap(36, 36, 36)
+      .addGroup(jPanel1Layout.createSequentialGroup()
+        .addGap(24, 24, 24)
         .addComponent(jLabel1)
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-        .addComponent(labelreglas, javax.swing.GroupLayout.PREFERRED_SIZE, 310, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+        .addGap(12, 12, 12)
+        .addComponent(labelreglas, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addGap(12, 12, 12)
         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
-        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-          .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-          .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 414, Short.MAX_VALUE))
+        .addGap(18, 18, 18)
+        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(jLabel2)
+          .addComponent(tfbuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addGap(12, 12, 12)
+        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+          .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE))
         .addGap(32, 32, 32))
     );
 
@@ -217,11 +278,13 @@ public class inicio extends javax.swing.JPanel {
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JTable Tablaequipos;
   private javax.swing.JLabel jLabel1;
+  private javax.swing.JLabel jLabel2;
   private javax.swing.JPanel jPanel1;
   private javax.swing.JPanel jPanel2;
   private javax.swing.JScrollPane jScrollPane1;
   private javax.swing.JScrollPane jScrollPane2;
   private javax.swing.JLabel labelreglas;
   private javax.swing.JTable tablajugadores;
+  private javax.swing.JTextField tfbuscar;
   // End of variables declaration//GEN-END:variables
 }

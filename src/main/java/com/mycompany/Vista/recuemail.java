@@ -36,7 +36,7 @@ public class recuemail extends javax.swing.JFrame {
     btnvolver.putClientProperty("JButton.buttonType", "roundRect");
 
     tfemail.putClientProperty("FlatLaf.style", "arc:" + 12);
-    tfemail.putClientProperty("JTextField.placeholderText", "Introduzca Email");
+    tfemail.putClientProperty("JTextField.placeholderText", "Introduce el email");
   }
 
   /**
@@ -54,6 +54,7 @@ public class recuemail extends javax.swing.JFrame {
     btnvolver = new javax.swing.JButton();
 
     setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+    setResizable(false);
 
     jPanel1.setBackground(new java.awt.Color(34, 34, 34));
 
@@ -62,7 +63,7 @@ public class recuemail extends javax.swing.JFrame {
     labeltitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/NGALAXYSTARb.png"))); // NOI18N
 
     labelrpassw.setForeground(new java.awt.Color(255, 255, 255));
-    labelrpassw.setText("Recuperar Contraseña");
+    labelrpassw.setText("Recuperar contraseña");
 
     tfemail.setToolTipText("email de la cuenta");
     tfemail.addActionListener(new java.awt.event.ActionListener() {
@@ -84,7 +85,7 @@ public class recuemail extends javax.swing.JFrame {
 
     btnvolver.setForeground(new java.awt.Color(75, 6, 99));
     btnvolver.setText("Volver");
-    btnvolver.setToolTipText("boton volver la inicio de sesion");
+    btnvolver.setToolTipText("volver al inicio de sesión");
     btnvolver.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnvolver.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -197,14 +198,14 @@ public class recuemail extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(rootPane, "No se ha podido cambiar la contraseña. Ignora el correo y usa la anterior", "Error", JOptionPane.ERROR_MESSAGE);
         return;
       }
-      JOptionPane.showMessageDialog(rootPane, "Se le ha enviado el correo de recuperar contraseña");
+      JOptionPane.showMessageDialog(rootPane, "Te hemos enviado un correo con tu nueva contraseña");
       if (loginn == null) {
         loginn = new iniciosesion();
         loginn.setVisible(true);
       }
       dispose();
     } else {
-      JOptionPane.showMessageDialog(rootPane, "No existe el correo en la base de datos");
+      JOptionPane.showMessageDialog(rootPane, "No hay ninguna cuenta con ese correo");
     }
 
     }//GEN-LAST:event_btnrecuActionPerformed

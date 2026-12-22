@@ -17,7 +17,7 @@ Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto
 | 🏟️ **Equipos** | Inscribir y actualizar el equipo del usuario (nombre, ciudad y estadio). |
 | 👟 **Jugadores** | Inscribir jugadores (nombre y dorsal), elegirlos en una tabla y actualizarlos o borrarlos. |
 | 🧑‍🏫 **Entrenador** | Inscribir, actualizar y borrar el entrenador del equipo, con los colores de la equipación local y visitante. |
-| 📊 **Dashboard** | Panel principal con menú lateral para acceder a todas las opciones y cerrar sesión. |
+| 📊 **Dashboard** | Panel principal con menú lateral, tablas de equipos y jugadores que se pueden ordenar, y un buscador. |
 | 🎨 **Interfaz moderna** | Pantalla de carga (*splash*) y tema visual con **FlatLaf**. |
 
 ---

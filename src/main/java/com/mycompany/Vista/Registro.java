@@ -25,23 +25,23 @@ public class Registro extends javax.swing.JFrame {
 
     tfusername.putClientProperty("FlatLaf.style", "arc:" + 12);
     // UIManager.put( "TextComponent.arc", 999 );
-    tfusername.putClientProperty("JTextField.placeholderText", "Introduzca usuario");
+    tfusername.putClientProperty("JTextField.placeholderText", "Introduce el usuario");
 
     tfpassword.putClientProperty("FlatLaf.style", "arc:" + 12);
-    tfpassword.putClientProperty("JTextField.placeholderText", "Introduzca contraseña");
+    tfpassword.putClientProperty("JTextField.placeholderText", "Introduce la contraseña");
 
     btnregi.putClientProperty("JButton.buttonType", "roundRect");
     getRootPane().setDefaultButton(btnregi);
     btnvolver.putClientProperty("JButton.buttonType", "roundRect");
 
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
-    tfnombre.putClientProperty("JTextField.placeholderText", "Introduzca Nombre");
+    tfnombre.putClientProperty("JTextField.placeholderText", "Introduce el nombre");
 
     tfapellidos.putClientProperty("FlatLaf.style", "arc:" + 12);
-    tfapellidos.putClientProperty("JTextField.placeholderText", "Introduzca Apellidos");
+    tfapellidos.putClientProperty("JTextField.placeholderText", "Introduce los apellidos");
 
     tfemail.putClientProperty("FlatLaf.style", "arc:" + 12);
-    tfemail.putClientProperty("JTextField.placeholderText", "Introduzca Email");
+    tfemail.putClientProperty("JTextField.placeholderText", "Introduce el email");
 
   }
 
@@ -63,12 +63,13 @@ public class Registro extends javax.swing.JFrame {
     btnvolver = new javax.swing.JButton();
 
     setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+    setResizable(false);
 
     jPanel1.setBackground(new java.awt.Color(34, 34, 34));
 
     tfemail.setToolTipText("email");
 
-    tfusername.setToolTipText("nombre usuario");
+    tfusername.setToolTipText("nombre de usuario");
 
     labeltitulo.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
     labeltitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/NGALAXYSTARb.png"))); // NOI18N
@@ -180,7 +181,7 @@ public class Registro extends javax.swing.JFrame {
         boolean comprueba = sql.verificarCredenciales(user, correo);
         //if para comprobar si existe ya ese usuario o email
         if (comprueba == true) {
-          JOptionPane.showMessageDialog(rootPane, "El usuario o email ya existe en la base de datos", "Error", JOptionPane.ERROR_MESSAGE);
+          JOptionPane.showMessageDialog(rootPane, "El usuario o el email ya existe", "Error", JOptionPane.ERROR_MESSAGE);
           tfusername.setText("");
           tfpassword.setText("");
           tfemail.setText("");
@@ -194,7 +195,7 @@ public class Registro extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "Formato de correo electrónico inválido", "Error", JOptionPane.ERROR_MESSAGE);
             tfemail.setText("");
           } else if (sql.introducirUsuario(user, cont, correo, nombre, apellido)) {
-            JOptionPane.showMessageDialog(rootPane, "Usuario Creado correctamente");
+            JOptionPane.showMessageDialog(rootPane, "Usuario creado correctamente");
             tfusername.setText("");
             tfpassword.setText("");
             tfemail.setText("");

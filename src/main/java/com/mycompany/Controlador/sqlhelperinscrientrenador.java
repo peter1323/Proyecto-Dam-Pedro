@@ -48,12 +48,12 @@ public class sqlhelperinscrientrenador {
 
         // Commit de la transacción
         transaction.commit();
-        JOptionPane.showMessageDialog(null, "Entreandor inscrito.");
+        JOptionPane.showMessageDialog(null, "Entrenador inscrito.");
       } catch (Exception e) {
         if (transaction != null) {
           // Rollback en caso de error
           transaction.rollback();
-          JOptionPane.showMessageDialog(null, "Entrenador no inscrito,porque ya tienes uno en tu equipo o no tienes equipo inscrito.");
+          JOptionPane.showMessageDialog(null, "No se ha podido inscribir: ya tienes un entrenador en tu equipo.");
         }
         e.printStackTrace();
       } finally {

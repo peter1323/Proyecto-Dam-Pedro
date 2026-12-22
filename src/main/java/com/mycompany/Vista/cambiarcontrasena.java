@@ -24,13 +24,13 @@ public class cambiarcontrasena extends javax.swing.JPanel {
     initComponents();
     UIManager.put("Button.arc", 10);
 
-    tfactual.putClientProperty("JTextField.placeholderText", "Introduzca contraseña actual");
+    tfactual.putClientProperty("JTextField.placeholderText", "Introduce la contraseña actual");
     tfactual.putClientProperty("FlatLaf.style", "arc:" + 12);
 
-    tfnueva.putClientProperty("JTextField.placeholderText", "Introduzca contraseña nueva");
+    tfnueva.putClientProperty("JTextField.placeholderText", "Introduce la contraseña nueva");
     tfnueva.putClientProperty("FlatLaf.style", "arc:" + 12);
 
-    tfrepetir.putClientProperty("JTextField.placeholderText", "Repita contraseña nueva");
+    tfrepetir.putClientProperty("JTextField.placeholderText", "Repite la contraseña nueva");
     tfrepetir.putClientProperty("FlatLaf.style", "arc:" + 12);
 
   }
@@ -53,9 +53,9 @@ public class cambiarcontrasena extends javax.swing.JPanel {
     tfnueva = new javax.swing.JPasswordField();
     tfrepetir = new javax.swing.JPasswordField();
 
-    setPreferredSize(new java.awt.Dimension(1160, 900));
+    setPreferredSize(new java.awt.Dimension(900, 740));
 
-    jPanel1.setPreferredSize(new java.awt.Dimension(1160, 900));
+    jPanel1.setPreferredSize(new java.awt.Dimension(900, 740));
 
     jLabel1.setBackground(new java.awt.Color(255, 255, 255));
     jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -149,14 +149,11 @@ public class cambiarcontrasena extends javax.swing.JPanel {
     jPanel1Layout.setHorizontalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel1Layout.createSequentialGroup()
-        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(142, 142, 142)
-            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-          .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(351, 351, 351)
-            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 434, javax.swing.GroupLayout.PREFERRED_SIZE)))
-        .addContainerGap(165, Short.MAX_VALUE))
+        .addContainerGap(23, Short.MAX_VALUE)
+        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+          .addComponent(jLabel1)
+          .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addContainerGap(24, Short.MAX_VALUE))
     );
     jPanel1Layout.setVerticalGroup(
       jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -164,8 +161,8 @@ public class cambiarcontrasena extends javax.swing.JPanel {
         .addGap(26, 26, 26)
         .addComponent(jLabel1)
         .addGap(18, 18, 18)
-        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addContainerGap(28, Short.MAX_VALUE))
+        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 620, Short.MAX_VALUE)
+        .addGap(28, 28, 28))
     );
 
     javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

@@ -49,7 +49,7 @@ public class sqlhelperactuequipo {
       // Manejar cualquier excepción
       if (transaction != null) {
         transaction.rollback();
-        JOptionPane.showMessageDialog(null, "Error al actualizar equipo,ese nombre ya esta en uso en otro equipo.");
+        JOptionPane.showMessageDialog(null, "No se ha podido actualizar: ese nombre ya lo usa otro equipo.");
       }
       e.printStackTrace();
     } finally {

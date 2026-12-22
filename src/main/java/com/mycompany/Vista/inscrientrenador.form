@@ -3,7 +3,7 @@
 <Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
   <Properties>
     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-      <Dimension value="[1160, 900]"/>
+      <Dimension value="[900, 740]"/>
     </Property>
   </Properties>
   <AuxValues>
@@ -34,7 +34,7 @@
     <Container class="javax.swing.JPanel" name="jPanel1">
       <Properties>
         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[1160, 900]"/>
+          <Dimension value="[900, 740]"/>
         </Property>
       </Properties>
       <AuxValues>
@@ -45,17 +45,12 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" attributes="0">
-                  <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" attributes="0">
-                          <EmptySpace min="-2" pref="142" max="-2" attributes="0"/>
-                          <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace min="-2" pref="351" max="-2" attributes="0"/>
-                          <Component id="jLabel1" min="-2" pref="434" max="-2" attributes="0"/>
-                      </Group>
+                  <EmptySpace pref="23" max="32767" attributes="0"/>
+                  <Group type="103" groupAlignment="2" attributes="0">
+                      <Component id="jLabel1" alignment="2" min="-2" max="-2" attributes="0"/>
+                      <Component id="jPanel2" alignment="2" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace pref="165" max="32767" attributes="0"/>
+                  <EmptySpace pref="24" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -65,8 +60,8 @@
                   <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                   <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace pref="28" max="32767" attributes="0"/>
+                  <Component id="jPanel2" pref="620" max="32767" attributes="0"/>
+                  <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -168,7 +163,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Camiseta Local(color)"/>
+                <Property name="text" type="java.lang.String" value="Camiseta local (color)"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel3">
@@ -179,7 +174,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Camiseta Visitante(color)"/>
+                <Property name="text" type="java.lang.String" value="Camiseta visitante (color)"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel5">
@@ -190,7 +185,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Nombre Completo del Entrenador"/>
+                <Property name="text" type="java.lang.String" value="Nombre completo del entrenador"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JButton" name="btninscribir">
@@ -216,7 +211,7 @@
             </Component>
             <Component class="javax.swing.JTextField" name="tfnombre">
               <Properties>
-                <Property name="toolTipText" type="java.lang.String" value="nombre de entrenador"/>
+                <Property name="toolTipText" type="java.lang.String" value="nombre del entrenador"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[263, 42]"/>
                 </Property>
@@ -224,7 +219,7 @@
             </Component>
             <Component class="javax.swing.JTextField" name="tfclocal">
               <Properties>
-                <Property name="toolTipText" type="java.lang.String" value="camiseta local color"/>
+                <Property name="toolTipText" type="java.lang.String" value="color de la camiseta local"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[263, 42]"/>
                 </Property>
@@ -232,7 +227,7 @@
             </Component>
             <Component class="javax.swing.JTextField" name="tfcvisitante">
               <Properties>
-                <Property name="toolTipText" type="java.lang.String" value="camiseta visitante color"/>
+                <Property name="toolTipText" type="java.lang.String" value="color de la camiseta visitante"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[263, 42]"/>
                 </Property>

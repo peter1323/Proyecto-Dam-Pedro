@@ -49,12 +49,12 @@ public class sqlhelperinscrijugador {
         // Commit de la transacción
         transaction.commit();
 
-        JOptionPane.showMessageDialog(null, "Inscrito correctamente.");
+        JOptionPane.showMessageDialog(null, "Jugador inscrito.");
       } catch (Exception e) {
         if (transaction != null) {
           // Rollback en caso de error
           transaction.rollback();
-          JOptionPane.showMessageDialog(null, "Erro al inscribir jugador.");
+          JOptionPane.showMessageDialog(null, "No se ha podido inscribir el jugador.");
         }
         e.printStackTrace();
       } finally {
