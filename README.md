@@ -3,7 +3,7 @@
 > Proyecto de Fin de Grado · **Desarrollo de Aplicaciones Multiplataforma (DAM)**
 > Autor: **Pedro García Vicente**
 
-Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto: cada usuario se registra, inscribe su equipo y administra sus jugadores y su entrenador. Los datos se guardan en **MySQL** a través de **Hibernate**.
+Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto: cada usuario se registra, inscribe su equipo y administra sus jugadores y su entrenador. Funciona **sin internet**: los datos se guardan en el propio ordenador con una base de datos **H2** incluida en la aplicación, a través de **Hibernate**.
 
 ---
 
@@ -18,6 +18,7 @@ Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto
 | 👟 **Jugadores** | Inscribir jugadores (nombre y dorsal), elegirlos en una tabla y actualizarlos o borrarlos. |
 | 🧑‍🏫 **Entrenador** | Inscribir, actualizar y borrar el entrenador del equipo, con los colores de la equipación local y visitante. |
 | 🏀 **Partidos** | El presidente inscribe los partidos que su equipo juega en casa, con fecha y resultado. |
+| 🛡️ **Administrador** | Es el primer usuario que se registra. Puede borrar los partidos de cualquier equipo para corregir resultados. |
 | 🏆 **Clasificación** | Se calcula sola con los partidos: 2 puntos por ganar y 1 por perder. |
 | 📊 **Dashboard** | Panel principal con menú lateral, tablas de equipos y jugadores que se pueden ordenar, y un buscador. |
 | 🎨 **Interfaz moderna** | Pantalla de carga (*splash*) y tema visual con **FlatLaf**. |
@@ -29,12 +30,12 @@ Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto
 - **Java 17** + **Swing** (formularios diseñados con NetBeans)
 - **Maven** para dependencias y compilación
 - **Hibernate 5.6** (ORM con anotaciones JPA)
-- **MySQL 8** (`mysql-connector-j`)
+- **H2**, base de datos incluida en la aplicación (no hay que instalar nada)
 - **jBCrypt** para el cifrado de contraseñas
 - **JavaMail** para el envío de correos
 - **FlatLaf** para el aspecto visual
 - **Lombok** para reducir código repetitivo en las entidades
-- **JUnit 5** y **H2** para los tests
+- **JUnit 5** para los tests
 
 ---
 
@@ -59,70 +60,21 @@ src/main/
 
 ## 🗄️ Base de datos
 
-Base de datos **`t_baloncesto`**:
+Se crea sola la primera vez que se abre la aplicación, en la carpeta del usuario de Windows:
+
+```
+C:\Users\tu_usuario\NGALAXYSTAR\basededatosbaloncesto.mv.db
+```
+
+- **Copia de seguridad:** cierra la aplicación y copia ese archivo.
+- Cada ordenador tiene sus propios datos.
+
 
 ```
 usuarios (1) ──── (1) equipo (1) ──┬── (N) jugadores
                                    ├── (1) entrenadores
                                    └── (N) partidos (como local o visitante)
 ```
-
-<details>
-<summary>📜 Script SQL para crear las tablas</summary>
-
-```sql
-CREATE DATABASE IF NOT EXISTS t_baloncesto;
-USE t_baloncesto;
-
-CREATE TABLE usuarios (
-  id         INT AUTO_INCREMENT PRIMARY KEY,
-  usuario    VARCHAR(15)  NOT NULL UNIQUE,
-  contrasena VARCHAR(255) NOT NULL UNIQUE,
-  email      VARCHAR(50)  NOT NULL UNIQUE,
-  nombre     VARCHAR(100) NOT NULL,
-  apellidos  VARCHAR(100) NOT NULL
-);
-
-CREATE TABLE equipo (
-  id_equipo     INT AUTO_INCREMENT PRIMARY KEY,
-  id_usuario    INT NOT NULL UNIQUE,
-  nombre_equipo VARCHAR(50) NOT NULL UNIQUE,
-  ciudad        VARCHAR(50) NOT NULL,
-  estadio       VARCHAR(50) NOT NULL,
-  FOREIGN KEY (id_usuario) REFERENCES usuarios(id) ON DELETE CASCADE
-);
-
-CREATE TABLE jugadores (
-  idjugador     INT AUTO_INCREMENT PRIMARY KEY,
-  idequipo      INT NOT NULL,
-  nombrejugador VARCHAR(255) NOT NULL,
-  dorsal        INT NOT NULL,
-  FOREIGN KEY (idequipo) REFERENCES equipo(id_equipo) ON DELETE CASCADE
-);
-
-CREATE TABLE entrenadores (
-  id                       INT AUTO_INCREMENT PRIMARY KEY,
-  idequipo                 INT NOT NULL UNIQUE,
-  nombreCompletoentrenador VARCHAR(255) NOT NULL,
-  cLocalColor              VARCHAR(255) NOT NULL,
-  cvisitantecolor          VARCHAR(255) NOT NULL,
-  FOREIGN KEY (idequipo) REFERENCES equipo(id_equipo) ON DELETE CASCADE
-);
-
-CREATE TABLE partidos (
-  idpartido       INT AUTO_INCREMENT PRIMARY KEY,
-  idlocal         INT  NOT NULL,
-  idvisitante     INT  NOT NULL,
-  fecha           DATE NOT NULL,
-  puntoslocal     INT  NOT NULL,
-  puntosvisitante INT  NOT NULL,
-  UNIQUE (idlocal, idvisitante, fecha),
-  FOREIGN KEY (idlocal) REFERENCES equipo(id_equipo) ON DELETE CASCADE,
-  FOREIGN KEY (idvisitante) REFERENCES equipo(id_equipo) ON DELETE CASCADE
-);
-```
-
-</details>
 
 ---
 
@@ -132,7 +84,6 @@ CREATE TABLE partidos (
 
 - JDK 17 o superior
 - Maven 3.8+
-- MySQL 8 en ejecución
 
 ### Pasos
 
@@ -142,16 +93,7 @@ CREATE TABLE partidos (
    cd Proyecto-Dam-Pedro
    ```
 
-2. **Crea la base de datos** con el script SQL de arriba.
-
-3. **Configura la conexión** en `src/main/resources/hibernate.cfg.xml` (usuario y contraseña de tu MySQL):
-   ```xml
-   <property name="hibernate.connection.url">jdbc:mysql://localhost/t_baloncesto</property>
-   <property name="hibernate.connection.username">root</property>
-   <property name="hibernate.connection.password">tu_contraseña</property>
-   ```
-
-4. **Configura el correo** (solo para recuperar contraseña) con variables de entorno. No escribas nunca la contraseña en el código:
+2. **Configura el correo** (opcional, solo para recuperar contraseña y necesita internet) con variables de entorno. No escribas nunca la contraseña en el código:
 
    | Variable | Valor |
    |---|---|
@@ -159,14 +101,14 @@ CREATE TABLE partidos (
    | `NGALAXYSTAR_MAIL_PASSWORD` | Su contraseña (o contraseña de aplicación) |
    | `NGALAXYSTAR_MAIL_HOST` | Opcional. Servidor SMTP, por defecto `smtp-mail.outlook.com` (puerto 587) |
 
-5. **Compila y ejecuta**
+3. **Compila y ejecuta**
    ```bash
    mvn clean package
    java -jar target/trabajointerfaces-1.0-SNAPSHOT-jar-with-dependencies.jar
    ```
    La aplicación arranca desde la clase `com.mycompany.Vista.Splash`.
 
-6. **Ejecuta los tests** (usan una base de datos en memoria, no la tuya)
+4. **Ejecuta los tests** (usan una base de datos en memoria, no la tuya)
    ```bash
    mvn test
    ```
@@ -178,7 +120,7 @@ CREATE TABLE partidos (
 ## 🔄 Flujo de uso
 
 1. Se muestra la pantalla de carga.
-2. El usuario **se registra** o **inicia sesión** (o recupera su contraseña por email).
+2. El usuario **se registra** (el primero será el administrador) o **inicia sesión** (o recupera su contraseña por email).
 3. En el **Dashboard** inscribe su equipo.
 4. Añade **jugadores** y un **entrenador**, y puede actualizarlos o borrarlos cuando quiera.
 

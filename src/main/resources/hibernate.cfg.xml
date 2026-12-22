@@ -3,10 +3,15 @@
         "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
     <session-factory>
-        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="hibernate.connection.url">jdbc:mysql://localhost/t_baloncesto</property>
-        <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <property name="hibernate.connection.driver_class">org.h2.Driver</property>
+        <!-- Los datos se guardan en un archivo dentro de la carpeta del usuario de Windows.
+             IGNORECASE es para no distinguir mayusculas de minusculas y WRITE_DELAY=0 para
+             guardar al instante, asi no se pierde nada si se va la luz -->
+        <property name="hibernate.connection.url">jdbc:h2:~/NGALAXYSTAR/basededatosbaloncesto;IGNORECASE=TRUE;WRITE_DELAY=0</property>
+        <property name="hibernate.connection.username">sa</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.H2Dialect</property>
+        <!-- Crea las tablas la primera vez y nunca borra datos -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
 
         <mapping class="com.mycompany.Modelo.Usuarios"/>
         <mapping class="com.mycompany.Modelo.Equipo"/>

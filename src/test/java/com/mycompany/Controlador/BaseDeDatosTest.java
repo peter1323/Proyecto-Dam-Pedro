@@ -41,6 +41,8 @@ class BaseDeDatosTest {
   void detectaUsuarioOEmailRepetido() {
     assertTrue(registro.verificarCredenciales("ana", "otro@correo.com"));
     assertTrue(registro.verificarCredenciales("otro", "ana@correo.com"));
+    // Sin distinguir mayusculas
+    assertTrue(registro.verificarCredenciales("ANA", "otro@correo.com"));
     assertFalse(registro.verificarCredenciales("otro", "otro@correo.com"));
   }
 
@@ -161,7 +163,7 @@ class BaseDeDatosTest {
   }
 
   @Test
-  void soloGuardaPartidosValidosYLosBorraElEquipoDeCasa() {
+  void soloGuardaPartidosValidosYLosBorraElDeCasaOElAdministrador() {
     guardarEquipoConJugador("Lakers", "Pau", 16);
     Equipo lakers = sqlhelpercomun.obtenerEquipo();
     assertTrue(registro.introducirUsuario("bea", "clave1", "bea@correo.com", "Bea", "Lopez"));
@@ -191,6 +193,21 @@ class BaseDeDatosTest {
     SesionUsuario.setUsuario("ana");
     assertTrue(new sqlhelperborrarpartido().borrarPartido(partidos.get(0)));
     assertTrue(sqlhelpertablas.selectPartidos().isEmpty());
+
+    // El administrador puede borrar el partido de otro equipo
+    assertTrue(inscribir.inscribirPartido(bulls, fecha, 80, 70));
+    sqlhelpercomun.guardarCambio(session -> session.createQuery("UPDATE Usuarios SET administrador = true WHERE usuario = 'bea'").executeUpdate());
+    SesionUsuario.setUsuario("bea");
+    assertTrue(new sqlhelperborrarpartido().borrarPartido(sqlhelpertablas.selectPartidos().get(0)));
+  }
+
+  @Test
+  void elPrimerUsuarioEsElAdministrador() {
+    assertTrue(sqlhelpercomun.obtenerUsuario().isAdministrador());
+
+    assertTrue(registro.introducirUsuario("bea", "clave1", "bea@correo.com", "Bea", "Lopez"));
+    SesionUsuario.setUsuario("bea");
+    assertFalse(sqlhelpercomun.obtenerUsuario().isAdministrador());
   }
 
   private void guardarEquipoConJugador(String nombreEquipo, String nombreJugador, int dorsal) {

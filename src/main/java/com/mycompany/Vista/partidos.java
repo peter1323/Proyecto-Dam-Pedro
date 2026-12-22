@@ -306,7 +306,7 @@ public class partidos extends javax.swing.JPanel {
 
     if (fila == -1) {
       JOptionPane.showMessageDialog(this, "Elige un partido de la tabla", "Partidos", JOptionPane.WARNING_MESSAGE);
-    } else if (!lista.get(fila).getLocal().equals(miequipo)) {
+    } else if (!sqlborrar.puedeBorrar(lista.get(fila))) {
       JOptionPane.showMessageDialog(this, "Solo puedes borrar los partidos que tu equipo jugó en casa", "Partidos", JOptionPane.WARNING_MESSAGE);
     } else if (JOptionPane.showConfirmDialog(this, "¿Seguro que quieres borrar este partido?", "Borrar partido", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
       if (sqlborrar.borrarPartido(lista.get(fila))) {

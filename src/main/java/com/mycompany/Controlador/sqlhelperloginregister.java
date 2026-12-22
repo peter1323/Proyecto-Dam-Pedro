@@ -45,7 +45,20 @@ public class sqlhelperloginregister {
   }
 
   /**
-   * Metodo para registrar usuario
+   * Metodo para saber si ya hay algun usuario registrado
+   * @return true si hay alguno, tambien si falla para no crear un administrador por error
+   */
+  public boolean hayUsuarios() {
+    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+      return session.createQuery("SELECT COUNT(*) FROM Usuarios", Long.class).uniqueResult() > 0;
+    } catch (Exception e) {
+      e.printStackTrace();
+      return true;
+    }
+  }
+
+  /**
+   * Metodo para registrar usuario. El primero que se registra es el administrador
    * @param username nombre de usuario
    * @param password contraseña
    * @param email email
@@ -77,6 +90,7 @@ public class sqlhelperloginregister {
       user.setNombre(nombre);
 
       user.setApellidos(apellido);
+      user.setAdministrador(!hayUsuarios());
       // Guarda el usuario en la base de datos
       session.save(user);
 

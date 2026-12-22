@@ -50,7 +50,7 @@ public class sqlhelpertablas {
       return session.createQuery(hql, Partidos.class).list();
     } catch (Exception e) {
       e.printStackTrace();
-      JOptionPane.showMessageDialog(null, "No se han podido cargar los partidos. Comprueba que MySQL está encendido y que existe la tabla partidos", "Error", JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(null, "No se han podido cargar los partidos", "Error", JOptionPane.ERROR_MESSAGE);
       return List.of();
     }
   }

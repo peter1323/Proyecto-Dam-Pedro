@@ -190,12 +190,13 @@ public class Registro extends javax.swing.JFrame {
           // Utilizo el ValidadorEmail para verificar el formato del correo
           ValidadorEmail validadorEmail = new ValidadorEmail();
 
+          boolean primero = !sql.hayUsuarios();
           //este if es para validar el email
           if (!validadorEmail.validarEmail(correo)) {
             JOptionPane.showMessageDialog(rootPane, "Formato de correo electrónico inválido", "Error", JOptionPane.ERROR_MESSAGE);
             tfemail.setText("");
           } else if (sql.introducirUsuario(user, cont, correo, nombre, apellido)) {
-            JOptionPane.showMessageDialog(rootPane, "Usuario creado correctamente");
+            JOptionPane.showMessageDialog(rootPane, primero ? "Usuario creado. Eres el primero, así que eres el administrador" : "Usuario creado correctamente");
             tfusername.setText("");
             tfpassword.setText("");
             tfemail.setText("");

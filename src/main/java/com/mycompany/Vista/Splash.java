@@ -5,6 +5,8 @@
 package com.mycompany.Vista;
 
 import com.formdev.flatlaf.intellijthemes.FlatLightFlatIJTheme;
+import com.mycompany.Controlador.HibernateUtil;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -145,6 +147,14 @@ public class Splash extends javax.swing.JFrame {
         }catch(Exception e){
             
         }
+        //abre la base de datos, solo la puede usar una ventana de la aplicacion a la vez
+        try {
+            HibernateUtil.getSessionFactory();
+        } catch (ExceptionInInitializerError e) {
+            JOptionPane.showMessageDialog(sp, "No se han podido abrir los datos. Comprueba que la aplicación no esté ya abierta", "Error", JOptionPane.ERROR_MESSAGE);
+            System.exit(1);
+        }
+
         //para ir a la otra ventana
         iniciosesion ini = new iniciosesion();
         //cerrar o esconder antes de abrir principal

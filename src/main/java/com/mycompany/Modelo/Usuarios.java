@@ -32,6 +32,10 @@ public class Usuarios implements java.io.Serializable {
   @Column(name = "apellidos", length = 100, nullable = false)
   private String apellidos;
 
+  // El administrador puede borrar los partidos de cualquier equipo
+  @Column(name = "administrador", nullable = false)
+  private boolean administrador;
+
   @OneToMany(mappedBy = "usuarios", cascade = CascadeType.ALL, orphanRemoval = true) @ToString.Exclude
   private Set<Equipo> equipos = new HashSet<>();
 
