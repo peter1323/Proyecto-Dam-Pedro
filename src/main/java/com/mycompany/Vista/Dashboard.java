@@ -6,7 +6,6 @@ package com.mycompany.Vista;
 
 import com.mycompany.Controlador.SesionUsuario;
 import com.mycompany.Controlador.sqlhelpercomun;
-import com.mycompany.Modelo.Usuarios;
 import java.awt.Color;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
@@ -28,13 +27,14 @@ public class Dashboard extends javax.swing.JFrame {
    */
   public Dashboard() {
     initComponents();
+    setTitle("NGALAXYSTAR");
+    setIconImage(new javax.swing.ImageIcon(getClass().getResource("/img/icono.png")).getImage());
     mostrarpanel(new inicio());
     //btnmenu.putClientProperty("JButton.buttonType", "arc:5");
     UIManager.put("Button.arc", 5);
 
     //este boton solo lo ve el administrador
-    Usuarios usuario = sqlhelpercomun.obtenerUsuario();
-    btnrestablecer.setVisible(usuario != null && usuario.isAdministrador());
+    btnusuarios.setVisible(sqlhelpercomun.esAdministrador());
 
     //la ventana nunca es mas grande que la pantalla
     Rectangle pantalla = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
@@ -69,7 +69,7 @@ public class Dashboard extends javax.swing.JFrame {
     btnactualizarjuga = new javax.swing.JButton();
     btnactualizarentre = new javax.swing.JButton();
     btncontrasena = new javax.swing.JButton();
-    btnrestablecer = new javax.swing.JButton();
+    btnusuarios = new javax.swing.JButton();
     btnclasificacion = new javax.swing.JButton();
     btnpartidos = new javax.swing.JButton();
     frame = new javax.swing.JPanel();
@@ -300,14 +300,14 @@ public class Dashboard extends javax.swing.JFrame {
     });
     jPanel1.add(btncontrasena, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 500, 220, 36));
 
-    btnrestablecer.setBackground(new java.awt.Color(51, 51, 51));
-    btnrestablecer.setForeground(new java.awt.Color(255, 255, 255));
-    btnrestablecer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fa-solid_user-edit.png"))); // NOI18N
-    btnrestablecer.setText("Restablecer contraseña");
-    btnrestablecer.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-    btnrestablecer.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-    btnrestablecer.setIconTextGap(10);
-    btnrestablecer.addFocusListener(new java.awt.event.FocusAdapter() {
+    btnusuarios.setBackground(new java.awt.Color(51, 51, 51));
+    btnusuarios.setForeground(new java.awt.Color(255, 255, 255));
+    btnusuarios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fa-solid_user-edit.png"))); // NOI18N
+    btnusuarios.setText("Gestionar usuarios");
+    btnusuarios.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnusuarios.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+    btnusuarios.setIconTextGap(10);
+    btnusuarios.addFocusListener(new java.awt.event.FocusAdapter() {
       public void focusGained(java.awt.event.FocusEvent evt) {
         btnmenuFocusGained(evt);
       }
@@ -315,12 +315,12 @@ public class Dashboard extends javax.swing.JFrame {
         btnmenuFocusLost(evt);
       }
     });
-    btnrestablecer.addActionListener(new java.awt.event.ActionListener() {
+    btnusuarios.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
-        btnrestablecerActionPerformed(evt);
+        btnusuariosActionPerformed(evt);
       }
     });
-    jPanel1.add(btnrestablecer, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 539, 220, 36));
+    jPanel1.add(btnusuarios, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 539, 220, 36));
 
     btnclasificacion.setBackground(new java.awt.Color(51, 51, 51));
     btnclasificacion.setForeground(new java.awt.Color(255, 255, 255));
@@ -481,9 +481,9 @@ public class Dashboard extends javax.swing.JFrame {
    *
    * @param evt
    */
-  private void btnrestablecerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnrestablecerActionPerformed
-    mostrarpanel(new restablecercontrasena());
-  }//GEN-LAST:event_btnrestablecerActionPerformed
+  private void btnusuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnusuariosActionPerformed
+    mostrarpanel(new gestionarusuarios());
+  }//GEN-LAST:event_btnusuariosActionPerformed
 
   /**
    * boton para ir a un panel
@@ -674,7 +674,7 @@ public class Dashboard extends javax.swing.JFrame {
   private javax.swing.JButton btnlogout;
   private javax.swing.JButton btnmenu;
   private javax.swing.JButton btnpartidos;
-  private javax.swing.JButton btnrestablecer;
+  private javax.swing.JButton btnusuarios;
   private javax.swing.JPanel frame;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JPanel jPanel1;

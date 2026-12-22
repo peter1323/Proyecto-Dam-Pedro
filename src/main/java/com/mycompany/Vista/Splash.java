@@ -19,6 +19,8 @@ public class Splash extends javax.swing.JFrame {
      */
     public Splash() {
         initComponents();
+        setTitle("NGALAXYSTAR");
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/img/icono.png")).getImage());
         
     }
 

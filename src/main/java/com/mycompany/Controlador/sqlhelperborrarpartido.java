@@ -1,7 +1,6 @@
 package com.mycompany.Controlador;
 
 import com.mycompany.Modelo.Partidos;
-import com.mycompany.Modelo.Usuarios;
 
 /**
  *
@@ -15,9 +14,8 @@ public class sqlhelperborrarpartido {
    * @return true si su equipo jugo en casa o si es administrador
    */
   public boolean puedeBorrar(Partidos partido) {
-    Usuarios usuario = sqlhelpercomun.obtenerUsuario();
     return partido.getLocal().equals(sqlhelpercomun.obtenerEquipo())
-      || (usuario != null && usuario.isAdministrador());
+      || sqlhelpercomun.esAdministrador();
   }
 
   /**

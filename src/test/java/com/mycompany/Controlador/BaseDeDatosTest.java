@@ -228,6 +228,27 @@ class BaseDeDatosTest {
     assertTrue(login.verificarContrasena("nueva", login.obtenerContrasenaDeUsuario("bea")));
   }
 
+  @Test
+  void soloUnAdministradorPuedeNombrarAOtro() {
+    assertTrue(registro.introducirUsuario("bea", "clave1", "bea@correo.com", "Bea", "Lopez"));
+    sqlhelpernombraradmin nombrar = new sqlhelpernombraradmin();
+    SesionUsuario.setUsuario("bea");
+    Usuarios bea = sqlhelpercomun.obtenerUsuario();
+
+    assertFalse(nombrar.nombrarAdministrador(bea));
+    assertFalse(sqlhelpercomun.esAdministrador());
+
+    SesionUsuario.setUsuario("ana");
+    assertTrue(nombrar.nombrarAdministrador(bea));
+    SesionUsuario.setUsuario("bea");
+    assertTrue(sqlhelpercomun.esAdministrador());
+    // El segundo administrador puede ayudar al primero si olvida la suya
+    SesionUsuario.setUsuario("ana");
+    Usuarios ana = sqlhelpercomun.obtenerUsuario();
+    SesionUsuario.setUsuario("bea");
+    assertTrue(new sqlhelperrestablecer().restablecerContrasena(ana, "nueva"));
+  }
+
   private void guardarEquipoConJugador(String nombreEquipo, String nombreJugador, int dorsal) {
     Equipo equipo = new Equipo();
     equipo.setUsuarios(sqlhelpercomun.obtenerUsuario());

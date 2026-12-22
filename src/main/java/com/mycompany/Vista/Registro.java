@@ -22,6 +22,8 @@ public class Registro extends javax.swing.JFrame {
    */
   public Registro() {
     initComponents();
+    setTitle("NGALAXYSTAR");
+    setIconImage(new javax.swing.ImageIcon(getClass().getResource("/img/icono.png")).getImage());
 
     tfusername.putClientProperty("FlatLaf.style", "arc:" + 12);
     // UIManager.put( "TextComponent.arc", 999 );

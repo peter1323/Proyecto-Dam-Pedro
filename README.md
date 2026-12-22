@@ -18,7 +18,7 @@ Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto
 | 👟 **Jugadores** | Inscribir jugadores (nombre y dorsal), elegirlos en una tabla y actualizarlos o borrarlos. |
 | 🧑‍🏫 **Entrenador** | Inscribir, actualizar y borrar el entrenador del equipo, con los colores de la equipación local y visitante. |
 | 🏀 **Partidos** | El presidente inscribe los partidos que su equipo juega en casa, con fecha y resultado. |
-| 🛡️ **Administrador** | Es el primer usuario que se registra. Puede borrar los partidos de cualquier equipo para corregir resultados y poner una contraseña nueva a quien la olvide, sin internet. |
+| 🛡️ **Administrador** | Es el primer usuario que se registra. Puede borrar los partidos de cualquier equipo para corregir resultados, poner una contraseña nueva a quien la olvide, sin internet, y nombrar a otros administradores. |
 | 🏆 **Clasificación** | Se calcula sola con los partidos: 2 puntos por ganar y 1 por perder. |
 | 📊 **Dashboard** | Panel principal con menú lateral, tablas de equipos y jugadores que se pueden ordenar, y un buscador. |
 | 🎨 **Interfaz moderna** | Pantalla de carga (*splash*) y tema visual con **FlatLaf**. |
@@ -112,6 +112,12 @@ usuarios (1) ──── (1) equipo (1) ──┬── (N) jugadores
    ```bash
    mvn test
    ```
+
+5. **Crea la versión para Windows** (lleva Java incluido, quien la use no tiene que instalar nada más)
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File instalador\crear-instalador.ps1
+   ```
+   Deja el resultado en `target\instalador`. Con [WiX Toolset 3](https://github.com/wixtoolset/wix3/releases) instalado crea un instalador `.exe`; sin él, una carpeta con el programa listo para copiar.
 
 > 💡 También puedes abrir el proyecto en **NetBeans** o **IntelliJ IDEA** y ejecutar directamente `Splash.java`.
 

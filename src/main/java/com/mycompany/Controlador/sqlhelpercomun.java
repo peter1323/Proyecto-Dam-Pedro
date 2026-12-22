@@ -34,6 +34,15 @@ public class sqlhelpercomun {
   }
 
   /**
+   * Metodo para saber si el usuario que ha iniciado sesion es administrador
+   * @return true si lo es
+   */
+  public static boolean esAdministrador() {
+    Usuarios usuario = obtenerUsuario();
+    return usuario != null && usuario.isAdministrador();
+  }
+
+  /**
    * Metodo para obtener el equipo del usuario que ha iniciado sesion
    * @return devuelve el equipo, o null si todavia no tiene
    */

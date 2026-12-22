@@ -24,6 +24,8 @@ public class iniciosesion extends javax.swing.JFrame {
    */
   public iniciosesion() {
     initComponents();
+    setTitle("NGALAXYSTAR");
+    setIconImage(new javax.swing.ImageIcon(getClass().getResource("/img/icono.png")).getImage());
     getRootPane().setDefaultButton(btnini);
     tfusername.putClientProperty("FlatLaf.style", "arc:" + 12);
     // UIManager.put( "TextComponent.arc", 999 );

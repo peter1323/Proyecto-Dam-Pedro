@@ -29,6 +29,8 @@ public class recuemail extends javax.swing.JFrame {
 
   public recuemail() {
     initComponents();
+    setTitle("NGALAXYSTAR");
+    setIconImage(new javax.swing.ImageIcon(getClass().getResource("/img/icono.png")).getImage());
     labelrpassw.putClientProperty("FlatLaf.style", "font: $h0.font");
 
     btnrecu.putClientProperty("JButton.buttonType", "roundRect");

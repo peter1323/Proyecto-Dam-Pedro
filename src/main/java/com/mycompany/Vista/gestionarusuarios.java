@@ -5,6 +5,7 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.sqlhelpercomun;
+import com.mycompany.Controlador.sqlhelpernombraradmin;
 import com.mycompany.Controlador.sqlhelperrestablecer;
 import com.mycompany.Controlador.sqlhelpertablas;
 import com.mycompany.Modelo.Usuarios;
@@ -17,16 +18,17 @@ import javax.swing.UIManager;
  *
  * @author pedro Garcia vicente
  */
-public class restablecercontrasena extends javax.swing.JPanel {
+public class gestionarusuarios extends javax.swing.JPanel {
 
   private sqlhelperrestablecer sql = new sqlhelperrestablecer();
+  private sqlhelpernombraradmin sqladmin = new sqlhelpernombraradmin();
   private List<Usuarios> usuarios = new ArrayList<>();
 
   /**
    * Creates new form inicio
    */
 
-  public restablecercontrasena() {
+  public gestionarusuarios() {
     initComponents();
     UIManager.put("Button.arc", 10);
 
@@ -61,6 +63,7 @@ public class restablecercontrasena extends javax.swing.JPanel {
     jLabel3 = new javax.swing.JLabel();
     jLabel5 = new javax.swing.JLabel();
     btnrestablecer = new javax.swing.JButton();
+    btnadmin = new javax.swing.JButton();
     cbusuario = new javax.swing.JComboBox<>();
     tfnueva = new javax.swing.JPasswordField();
     tfrepetir = new javax.swing.JPasswordField();
@@ -72,7 +75,7 @@ public class restablecercontrasena extends javax.swing.JPanel {
     jLabel1.setBackground(new java.awt.Color(255, 255, 255));
     jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
     jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel1.setText("RESTABLECER CONTRASEÑA");
+    jLabel1.setText("GESTIONAR USUARIOS");
 
     jPanel2.setBackground(new java.awt.Color(0, 0, 0));
     jPanel2.setPreferredSize(new java.awt.Dimension(853, 780));
@@ -91,13 +94,25 @@ public class restablecercontrasena extends javax.swing.JPanel {
 
     btnrestablecer.setBackground(new java.awt.Color(98, 75, 255));
     btnrestablecer.setForeground(new java.awt.Color(255, 255, 255));
-    btnrestablecer.setText("Restablecer");
+    btnrestablecer.setText("Cambiar contraseña");
     btnrestablecer.setBorder(null);
     btnrestablecer.setBorderPainted(false);
     btnrestablecer.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnrestablecer.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
         btnrestablecerActionPerformed(evt);
+      }
+    });
+
+    btnadmin.setBackground(new java.awt.Color(98, 75, 255));
+    btnadmin.setForeground(new java.awt.Color(255, 255, 255));
+    btnadmin.setText("Hacer administrador");
+    btnadmin.setBorder(null);
+    btnadmin.setBorderPainted(false);
+    btnadmin.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnadmin.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnadminActionPerformed(evt);
       }
     });
 
@@ -132,8 +147,10 @@ public class restablecercontrasena extends javax.swing.JPanel {
               .addComponent(cbusuario, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
               .addComponent(tfnueva, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))
           .addGroup(jPanel2Layout.createSequentialGroup()
-            .addGap(363, 363, 363)
-            .addComponent(btnrestablecer, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addGap(284, 284, 284)
+            .addComponent(btnrestablecer, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(41, 41, 41)
+            .addComponent(btnadmin, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))
         .addContainerGap(40, Short.MAX_VALUE))
     );
     jPanel2Layout.setVerticalGroup(
@@ -152,7 +169,9 @@ public class restablecercontrasena extends javax.swing.JPanel {
           .addComponent(jLabel3)
           .addComponent(tfrepetir, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addGap(98, 98, 98)
-        .addComponent(btnrestablecer, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(btnrestablecer, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(btnadmin, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addContainerGap(247, Short.MAX_VALUE))
     );
 
@@ -215,7 +234,29 @@ public class restablecercontrasena extends javax.swing.JPanel {
     }
     }//GEN-LAST:event_btnrestablecerActionPerformed
 
+  /**
+   * Este boton es para hacer administrador al usuario elegido
+   *
+   * @param evt
+   */
+    private void btnadminActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnadminActionPerformed
+    int elegido = cbusuario.getSelectedIndex();
+
+    if (elegido == -1) {
+      JOptionPane.showMessageDialog(this, "No hay ningún otro usuario registrado", "Administrador", JOptionPane.WARNING_MESSAGE);
+    } else if (usuarios.get(elegido).isAdministrador()) {
+      JOptionPane.showMessageDialog(this, "Ese usuario ya es administrador", "Administrador", JOptionPane.WARNING_MESSAGE);
+    } else if (JOptionPane.showConfirmDialog(this, "¿Seguro que quieres hacer administrador a " + usuarios.get(elegido).getUsuario() + "?\nPodrá cambiar contraseñas, incluida la tuya, y borrar cualquier partido", "Administrador", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+      if (sqladmin.nombrarAdministrador(usuarios.get(elegido))) {
+        JOptionPane.showMessageDialog(this, "Ya es administrador");
+      } else {
+        JOptionPane.showMessageDialog(this, "No se ha podido hacer administrador", "Error", JOptionPane.ERROR_MESSAGE);
+      }
+    }
+    }//GEN-LAST:event_btnadminActionPerformed
+
   // Variables declaration - do not modify//GEN-BEGIN:variables
+  private javax.swing.JButton btnadmin;
   private javax.swing.JButton btnrestablecer;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JLabel jLabel2;
