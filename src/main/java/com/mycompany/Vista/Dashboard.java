@@ -5,6 +5,8 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.SesionUsuario;
+import com.mycompany.Controlador.sqlhelpercomun;
+import com.mycompany.Modelo.Usuarios;
 import java.awt.Color;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
@@ -29,6 +31,10 @@ public class Dashboard extends javax.swing.JFrame {
     mostrarpanel(new inicio());
     //btnmenu.putClientProperty("JButton.buttonType", "arc:5");
     UIManager.put("Button.arc", 5);
+
+    //este boton solo lo ve el administrador
+    Usuarios usuario = sqlhelpercomun.obtenerUsuario();
+    btnrestablecer.setVisible(usuario != null && usuario.isAdministrador());
 
     //la ventana nunca es mas grande que la pantalla
     Rectangle pantalla = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
@@ -63,6 +69,7 @@ public class Dashboard extends javax.swing.JFrame {
     btnactualizarjuga = new javax.swing.JButton();
     btnactualizarentre = new javax.swing.JButton();
     btncontrasena = new javax.swing.JButton();
+    btnrestablecer = new javax.swing.JButton();
     btnclasificacion = new javax.swing.JButton();
     btnpartidos = new javax.swing.JButton();
     frame = new javax.swing.JPanel();
@@ -99,7 +106,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnactualizarActionPerformed(evt);
       }
     });
-    jPanel1.add(btnactualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 278, 220, 38));
+    jPanel1.add(btnactualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 266, 220, 36));
 
     btnmenu.setBackground(new java.awt.Color(51, 51, 51));
     btnmenu.setForeground(new java.awt.Color(255, 255, 255));
@@ -123,7 +130,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnmenuActionPerformed(evt);
       }
     });
-    jPanel1.add(btnmenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 110, 220, 38));
+    jPanel1.add(btnmenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 110, 220, 36));
 
     btninscriequipo.setBackground(new java.awt.Color(51, 51, 51));
     btninscriequipo.setForeground(new java.awt.Color(255, 255, 255));
@@ -145,7 +152,7 @@ public class Dashboard extends javax.swing.JFrame {
         btninscriequipoActionPerformed(evt);
       }
     });
-    jPanel1.add(btninscriequipo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 236, 220, 38));
+    jPanel1.add(btninscriequipo, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 227, 220, 36));
 
     btnlogout.setBackground(new java.awt.Color(51, 51, 51));
     btnlogout.setForeground(new java.awt.Color(255, 255, 255));
@@ -181,7 +188,7 @@ public class Dashboard extends javax.swing.JFrame {
         btninscrientrenadorActionPerformed(evt);
       }
     });
-    jPanel1.add(btninscrientrenador, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 320, 220, 38));
+    jPanel1.add(btninscrientrenador, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 305, 220, 36));
 
     btnborrarentre.setBackground(new java.awt.Color(51, 51, 51));
     btnborrarentre.setForeground(new java.awt.Color(255, 255, 255));
@@ -203,7 +210,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnborrarentreActionPerformed(evt);
       }
     });
-    jPanel1.add(btnborrarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 404, 220, 38));
+    jPanel1.add(btnborrarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 383, 220, 36));
 
     btninscrijugadores.setBackground(new java.awt.Color(51, 51, 51));
     btninscrijugadores.setForeground(new java.awt.Color(255, 255, 255));
@@ -225,7 +232,7 @@ public class Dashboard extends javax.swing.JFrame {
         btninscrijugadoresActionPerformed(evt);
       }
     });
-    jPanel1.add(btninscrijugadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 446, 220, 38));
+    jPanel1.add(btninscrijugadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 422, 220, 36));
 
     btnactualizarjuga.setBackground(new java.awt.Color(51, 51, 51));
     btnactualizarjuga.setForeground(new java.awt.Color(255, 255, 255));
@@ -247,7 +254,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnactualizarjugaActionPerformed(evt);
       }
     });
-    jPanel1.add(btnactualizarjuga, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 488, 220, 38));
+    jPanel1.add(btnactualizarjuga, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 461, 220, 36));
 
     btnactualizarentre.setBackground(new java.awt.Color(51, 51, 51));
     btnactualizarentre.setForeground(new java.awt.Color(255, 255, 255));
@@ -269,7 +276,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnactualizarentreActionPerformed(evt);
       }
     });
-    jPanel1.add(btnactualizarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 362, 220, 38));
+    jPanel1.add(btnactualizarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 344, 220, 36));
 
     btncontrasena.setBackground(new java.awt.Color(51, 51, 51));
     btncontrasena.setForeground(new java.awt.Color(255, 255, 255));
@@ -291,7 +298,29 @@ public class Dashboard extends javax.swing.JFrame {
         btncontrasenaActionPerformed(evt);
       }
     });
-    jPanel1.add(btncontrasena, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 530, 220, 38));
+    jPanel1.add(btncontrasena, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 500, 220, 36));
+
+    btnrestablecer.setBackground(new java.awt.Color(51, 51, 51));
+    btnrestablecer.setForeground(new java.awt.Color(255, 255, 255));
+    btnrestablecer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fa-solid_user-edit.png"))); // NOI18N
+    btnrestablecer.setText("Restablecer contraseña");
+    btnrestablecer.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnrestablecer.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+    btnrestablecer.setIconTextGap(10);
+    btnrestablecer.addFocusListener(new java.awt.event.FocusAdapter() {
+      public void focusGained(java.awt.event.FocusEvent evt) {
+        btnmenuFocusGained(evt);
+      }
+      public void focusLost(java.awt.event.FocusEvent evt) {
+        btnmenuFocusLost(evt);
+      }
+    });
+    btnrestablecer.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnrestablecerActionPerformed(evt);
+      }
+    });
+    jPanel1.add(btnrestablecer, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 539, 220, 36));
 
     btnclasificacion.setBackground(new java.awt.Color(51, 51, 51));
     btnclasificacion.setForeground(new java.awt.Color(255, 255, 255));
@@ -313,7 +342,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnclasificacionActionPerformed(evt);
       }
     });
-    jPanel1.add(btnclasificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 152, 220, 38));
+    jPanel1.add(btnclasificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 149, 220, 36));
 
     btnpartidos.setBackground(new java.awt.Color(51, 51, 51));
     btnpartidos.setForeground(new java.awt.Color(255, 255, 255));
@@ -335,7 +364,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnpartidosActionPerformed(evt);
       }
     });
-    jPanel1.add(btnpartidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 194, 220, 38));
+    jPanel1.add(btnpartidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 188, 220, 36));
 
     getContentPane().add(jPanel1, java.awt.BorderLayout.WEST);
 
@@ -446,6 +475,15 @@ public class Dashboard extends javax.swing.JFrame {
   private void btncontrasenaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btncontrasenaActionPerformed
     mostrarpanel(new cambiarcontrasena());
   }//GEN-LAST:event_btncontrasenaActionPerformed
+
+  /**
+   * boton para ir a un panel
+   *
+   * @param evt
+   */
+  private void btnrestablecerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnrestablecerActionPerformed
+    mostrarpanel(new restablecercontrasena());
+  }//GEN-LAST:event_btnrestablecerActionPerformed
 
   /**
    * boton para ir a un panel
@@ -636,6 +674,7 @@ public class Dashboard extends javax.swing.JFrame {
   private javax.swing.JButton btnlogout;
   private javax.swing.JButton btnmenu;
   private javax.swing.JButton btnpartidos;
+  private javax.swing.JButton btnrestablecer;
   private javax.swing.JPanel frame;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JPanel jPanel1;

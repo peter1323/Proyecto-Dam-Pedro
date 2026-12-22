@@ -164,7 +164,7 @@ public class recuemail extends javax.swing.JFrame {
       final String fromemail = System.getenv("NGALAXYSTAR_MAIL_USER");
       final String password = System.getenv("NGALAXYSTAR_MAIL_PASSWORD");
       if (fromemail == null || password == null) {
-        JOptionPane.showMessageDialog(rootPane, "El correo de la aplicación no está configurado", "Error", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(rootPane, "Pide al administrador que te ponga una contraseña nueva", "Recuperar contraseña", JOptionPane.INFORMATION_MESSAGE);
         return;
       }
       final String toemail = mail;
@@ -190,7 +190,7 @@ public class recuemail extends javax.swing.JFrame {
         EmailUtil.sendEmail(session, toemail, "Recuperar contraseña NGALAXYSTAR", "Tu nueva contraseña es: " + nuevac);
       } catch (MessagingException ex) {
         Logger.getLogger(recuemail.class.getName()).log(Level.SEVERE, null, ex);
-        JOptionPane.showMessageDialog(rootPane, "No se ha podido enviar el correo. Tu contraseña no ha cambiado", "Error", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(rootPane, "No se ha podido enviar el correo. Tu contraseña no ha cambiado.\nSi no tienes internet, pide al administrador que te ponga una nueva", "Error", JOptionPane.ERROR_MESSAGE);
         return;
       }
       //solo se cambia la contraseña si el correo se ha enviado bien

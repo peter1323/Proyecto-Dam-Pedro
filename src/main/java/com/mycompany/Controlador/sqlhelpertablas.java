@@ -7,6 +7,7 @@ package com.mycompany.Controlador;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
 import com.mycompany.Modelo.Partidos;
+import com.mycompany.Modelo.Usuarios;
 import java.util.List;
 import javax.swing.JOptionPane;
 import org.hibernate.Session;
@@ -52,6 +53,16 @@ public class sqlhelpertablas {
       e.printStackTrace();
       JOptionPane.showMessageDialog(null, "No se han podido cargar los partidos", "Error", JOptionPane.ERROR_MESSAGE);
       return List.of();
+    }
+  }
+
+  /**
+   * Metodo para obtener todos los usuarios registrados
+   * @return devuelve los usuarios ordenados por su nombre de usuario
+   */
+  public static List<Usuarios> selectUsuarios() {
+    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+      return session.createQuery("FROM Usuarios u ORDER BY u.usuario", Usuarios.class).list();
     }
   }
 }

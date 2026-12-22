@@ -9,6 +9,7 @@ import com.mycompany.Modelo.Entrenadores;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
 import com.mycompany.Modelo.Partidos;
+import com.mycompany.Modelo.Usuarios;
 import java.time.LocalDate;
 import java.util.List;
 import org.hibernate.Session;
@@ -208,6 +209,23 @@ class BaseDeDatosTest {
     assertTrue(registro.introducirUsuario("bea", "clave1", "bea@correo.com", "Bea", "Lopez"));
     SesionUsuario.setUsuario("bea");
     assertFalse(sqlhelpercomun.obtenerUsuario().isAdministrador());
+  }
+
+  @Test
+  void soloElAdministradorRestableceContrasenasDeOtros() {
+    assertTrue(registro.introducirUsuario("bea", "clave1", "bea@correo.com", "Bea", "Lopez"));
+    sqlhelperrestablecer restablecer = new sqlhelperrestablecer();
+    Usuarios ana = sqlhelpercomun.obtenerUsuario();
+    SesionUsuario.setUsuario("bea");
+    Usuarios bea = sqlhelpercomun.obtenerUsuario();
+
+    assertFalse(restablecer.restablecerContrasena(ana, "robada"));
+    assertTrue(login.verificarContrasena("clave1", login.obtenerContrasenaDeUsuario("ana")));
+
+    SesionUsuario.setUsuario("ana");
+    assertFalse(restablecer.restablecerContrasena(ana, "nueva"));
+    assertTrue(restablecer.restablecerContrasena(bea, "nueva"));
+    assertTrue(login.verificarContrasena("nueva", login.obtenerContrasenaDeUsuario("bea")));
   }
 
   private void guardarEquipoConJugador(String nombreEquipo, String nombreJugador, int dorsal) {
