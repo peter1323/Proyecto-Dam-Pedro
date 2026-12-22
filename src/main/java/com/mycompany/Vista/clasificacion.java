@@ -8,6 +8,12 @@ import com.mycompany.Controlador.ControladorClasificacion;
 import com.mycompany.Controlador.ControladorImprimir;
 import com.mycompany.Controlador.sqlhelpertablas;
 import com.mycompany.Modelo.Clasificacion;
+import java.awt.Component;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.ImageIcon;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -24,8 +30,10 @@ public class clasificacion extends javax.swing.JPanel {
     initComponents();
 
     DefaultTableModel modelo = (DefaultTableModel) tablaclasificacion.getModel();
+    List<Clasificacion> filas = ControladorClasificacion.calcular(sqlhelpertablas.selectEquipos(), sqlhelpertablas.selectPartidos());
+    List<ImageIcon> iconos = new ArrayList<>();
     int posicion = 1;
-    for (Clasificacion c : ControladorClasificacion.calcular(sqlhelpertablas.selectEquipos(), sqlhelpertablas.selectPartidos())) {
+    for (Clasificacion c : filas) {
       modelo.addRow(new Object[]{
         posicion++,
         c.getEquipo(),
@@ -37,7 +45,18 @@ public class clasificacion extends javax.swing.JPanel {
         c.getDiferencia(),
         c.getPuntos()
       });
+      iconos.add(Imagenes.crearIcono(c.getEscudo(), 30));
     }
+    //el escudo se pone al lado del nombre del equipo
+    tablaclasificacion.setRowHeight(34);
+    tablaclasificacion.getColumnModel().getColumn(1).setCellRenderer(new DefaultTableCellRenderer() {
+      @Override
+      public Component getTableCellRendererComponent(JTable tabla, Object valor, boolean elegida, boolean foco, int fila, int columna) {
+        super.getTableCellRendererComponent(tabla, valor, elegida, foco, fila, columna);
+        setIcon(iconos.get(fila));
+        return this;
+      }
+    });
     //la columna del nombre necesita mas sitio que las de numeros
     tablaclasificacion.getColumnModel().getColumn(1).setPreferredWidth(220);
   }

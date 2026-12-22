@@ -12,13 +12,15 @@ import lombok.Getter;
 public class Clasificacion {
 
   private final String equipo;
+  private final byte[] escudo;
   private int jugados;
   private int ganados;
   private int aFavor;
   private int enContra;
 
-  public Clasificacion(String equipo) {
+  public Clasificacion(String equipo, byte[] escudo) {
     this.equipo = equipo;
+    this.escudo = escudo;
   }
 
   /**

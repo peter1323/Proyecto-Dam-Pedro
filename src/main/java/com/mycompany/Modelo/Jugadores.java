@@ -25,6 +25,12 @@ public class Jugadores implements java.io.Serializable {
   @Column(name = "dorsal", nullable = false)
   private int dorsal;
 
+  // La foto del jugador en png, null si no tiene
+  @Lob
+  @Column(name = "foto")
+  @ToString.Exclude
+  private byte[] foto;
+
   // Constructors, getters, and setters
 
   @Override

@@ -62,4 +62,17 @@ public class sqlhelperactuequipo {
       }
     }
   }
+
+  /**
+   * Metodo para cambiar el escudo del equipo del usuario que ha iniciado sesion
+   * @param escudo la imagen nueva
+   * @return true si se ha guardado
+   */
+  public boolean cambiarEscudo(byte[] escudo) {
+    Equipo equipo = sqlhelpercomun.obtenerEquipo();
+    return equipo != null && sqlhelpercomun.guardarCambio(session -> {
+      equipo.setEscudo(escudo);
+      session.update(equipo);
+    });
+  }
 }

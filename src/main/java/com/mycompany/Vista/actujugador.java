@@ -8,7 +8,10 @@ import com.mycompany.Controlador.sqlhelperactujugador;
 import com.mycompany.Controlador.sqlhelperborrarjugador;
 import com.mycompany.Controlador.sqlhelpercomun;
 import com.mycompany.Modelo.Jugadores;
+import java.awt.Color;
 import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.UIManager;
@@ -36,6 +39,7 @@ public class actujugador extends javax.swing.JPanel {
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
     tfdorsal.putClientProperty("JTextField.placeholderText", "Introduce el dorsal");
     tfdorsal.putClientProperty("FlatLaf.style", "arc:" + 12);
+    lbfoto.setBorder(BorderFactory.createLineBorder(Color.WHITE));
 
     //al elegir un jugador en la tabla se rellenan sus datos
     tablajugadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -61,6 +65,8 @@ public class actujugador extends javax.swing.JPanel {
     jScrollPane1 = new javax.swing.JScrollPane();
     tablajugadores = new javax.swing.JTable();
     btnborrar = new javax.swing.JButton();
+    lbfoto = new javax.swing.JLabel();
+    btnfoto = new javax.swing.JButton();
 
     setPreferredSize(new java.awt.Dimension(900, 750));
 
@@ -132,6 +138,22 @@ public class actujugador extends javax.swing.JPanel {
       }
     });
 
+    lbfoto.setForeground(new java.awt.Color(255, 255, 255));
+    lbfoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+    lbfoto.setText("Sin foto");
+
+    btnfoto.setBackground(new java.awt.Color(98, 75, 255));
+    btnfoto.setForeground(new java.awt.Color(255, 255, 255));
+    btnfoto.setText("Elegir foto");
+    btnfoto.setBorder(null);
+    btnfoto.setBorderPainted(false);
+    btnfoto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnfoto.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnfotoActionPerformed(evt);
+      }
+    });
+
     javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
     jPanel2.setLayout(jPanel2Layout);
     jPanel2Layout.setHorizontalGroup(
@@ -141,15 +163,19 @@ public class actujugador extends javax.swing.JPanel {
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 565, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addGroup(jPanel2Layout.createSequentialGroup()
+            .addComponent(lbfoto, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(15, 15, 15)
             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE))
+              .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addGap(0, 0, 0)
             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(tfnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
-              .addComponent(tfdorsal, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))
+              .addComponent(tfnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(tfdorsal, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)))
           .addGroup(jPanel2Layout.createSequentialGroup()
-            .addGap(140, 140, 140)
+            .addGap(58, 58, 58)
+            .addComponent(btnfoto, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(41, 41, 41)
             .addComponent(btnactujugador, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addGap(41, 41, 41)
             .addComponent(btnborrar, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -158,21 +184,25 @@ public class actujugador extends javax.swing.JPanel {
     jPanel2Layout.setVerticalGroup(
       jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel2Layout.createSequentialGroup()
-        .addGap(80, 80, 80)
-        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addGap(50, 50, 50)
-        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-          .addComponent(jLabel5)
-          .addComponent(tfnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addGap(30, 30, 30)
-        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-          .addComponent(jLabel6)
-          .addComponent(tfdorsal, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addGap(60, 60, 60)
+        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addGap(40, 40, 40)
+        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addComponent(lbfoto, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addGroup(jPanel2Layout.createSequentialGroup()
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+              .addComponent(jLabel5)
+              .addComponent(tfnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGap(30, 30, 30)
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+              .addComponent(jLabel6)
+              .addComponent(tfdorsal, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))))
+        .addGap(40, 40, 40)
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(btnfoto, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(btnactujugador, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(btnborrar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(162, Short.MAX_VALUE))
+        .addContainerGap(212, Short.MAX_VALUE))
     );
 
     javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -238,6 +268,9 @@ public class actujugador extends javax.swing.JPanel {
     Jugadores jugador = obtenerSeleccionado();
     tfnombre.setText(jugador == null ? "" : jugador.getNombrejugador());
     tfdorsal.setText(jugador == null ? "" : String.valueOf(jugador.getDorsal()));
+    ImageIcon icono = jugador == null ? null : Imagenes.crearIcono(jugador.getFoto(), 100);
+    lbfoto.setIcon(icono);
+    lbfoto.setText(icono == null ? "Sin foto" : "");
   }
 
   /**
@@ -293,15 +326,40 @@ public class actujugador extends javax.swing.JPanel {
     }
     }//GEN-LAST:event_btnborrarActionPerformed
 
+  /**
+   * Este boton es para elegir la foto del jugador, se guarda al elegirla
+   *
+   * @param evt
+   */
+    private void btnfotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnfotoActionPerformed
+    int fila = tablajugadores.getSelectedRow();
+
+    if (fila == -1) {
+      JOptionPane.showMessageDialog(this, "Elige un jugador de la tabla", "Jugadores", JOptionPane.WARNING_MESSAGE);
+      return;
+    }
+    byte[] foto = Imagenes.elegirImagen(this);
+    if (foto != null) {
+      if (!sql.cambiarFoto(jugadores.get(fila), foto)) {
+        JOptionPane.showMessageDialog(this, "No se ha podido guardar la foto", "Error", JOptionPane.ERROR_MESSAGE);
+      }
+      cargarJugadores();
+      //vuelve a elegir al mismo jugador para que se vea su foto
+      tablajugadores.setRowSelectionInterval(fila, fila);
+    }
+    }//GEN-LAST:event_btnfotoActionPerformed
+
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JButton btnactujugador;
   private javax.swing.JButton btnborrar;
+  private javax.swing.JButton btnfoto;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JLabel jLabel5;
   private javax.swing.JLabel jLabel6;
   private javax.swing.JPanel jPanel1;
   private javax.swing.JPanel jPanel2;
   private javax.swing.JScrollPane jScrollPane1;
+  private javax.swing.JLabel lbfoto;
   private javax.swing.JTable tablajugadores;
   private javax.swing.JTextField tfdorsal;
   private javax.swing.JTextField tfnombre;

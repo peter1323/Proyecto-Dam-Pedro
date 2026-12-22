@@ -39,4 +39,17 @@ public class sqlhelperactujugador {
       session.update(jugador);
     });
   }
+
+  /**
+   * Metodo para cambiar la foto de un jugador
+   * @param jugador el jugador
+   * @param foto la imagen nueva
+   * @return true si se ha guardado
+   */
+  public boolean cambiarFoto(Jugadores jugador, byte[] foto) {
+    return sqlhelpercomun.guardarCambio(session -> {
+      jugador.setFoto(foto);
+      session.update(jugador);
+    });
+  }
 }

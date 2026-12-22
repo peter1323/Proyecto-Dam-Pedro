@@ -48,6 +48,6 @@ public class ControladorClasificacion {
    * @return devuelve la fila del equipo
    */
   private static Clasificacion obtenerFila(Map<Integer, Clasificacion> filas, Equipo equipo) {
-    return filas.computeIfAbsent(equipo.getIdEquipo(), id -> new Clasificacion(equipo.getNombreEquipo()));
+    return filas.computeIfAbsent(equipo.getIdEquipo(), id -> new Clasificacion(equipo.getNombreEquipo(), equipo.getEscudo()));
   }
 }

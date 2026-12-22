@@ -30,6 +30,12 @@ public class Equipo implements java.io.Serializable {
   @Column(name = "estadio", length = 50, nullable = false)
   private String estadio;
 
+  // El escudo del equipo en png, null si no tiene
+  @Lob
+  @Column(name = "escudo")
+  @ToString.Exclude
+  private byte[] escudo;
+
   @OneToMany(mappedBy = "equipo", cascade = CascadeType.ALL, orphanRemoval = true) @ToString.Exclude
   private Set<Jugadores> jugadoreses = new HashSet<>();
 

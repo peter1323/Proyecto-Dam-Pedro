@@ -5,6 +5,11 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.sqlhelperactuequipo;
+import com.mycompany.Controlador.sqlhelpercomun;
+import com.mycompany.Modelo.Equipo;
+import java.awt.Color;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 
@@ -15,6 +20,7 @@ import javax.swing.UIManager;
 public class actuequipo extends javax.swing.JPanel {
 
   private sqlhelperactuequipo sql = new sqlhelperactuequipo();
+
   /**
    * Creates new form inicio
    */
@@ -27,7 +33,9 @@ public class actuequipo extends javax.swing.JPanel {
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
     tfestadio.putClientProperty("JTextField.placeholderText", "Introduce el estadio");
     tfestadio.putClientProperty("FlatLaf.style", "arc:" + 12);
+    lbescudo.setBorder(BorderFactory.createLineBorder(Color.WHITE));
 
+    cargarEquipo();
   }
 
   /**
@@ -45,6 +53,9 @@ public class actuequipo extends javax.swing.JPanel {
     btnactuequipo = new javax.swing.JButton();
     tfnombre = new javax.swing.JTextField();
     tfestadio = new javax.swing.JTextField();
+    jLabel3 = new javax.swing.JLabel();
+    lbescudo = new javax.swing.JLabel();
+    btnescudo = new javax.swing.JButton();
 
     setPreferredSize(new java.awt.Dimension(900, 740));
 
@@ -84,6 +95,26 @@ public class actuequipo extends javax.swing.JPanel {
     tfestadio.setToolTipText("estadio");
     tfestadio.setPreferredSize(new java.awt.Dimension(263, 42));
 
+    jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+    jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+    jLabel3.setText("Escudo");
+
+    lbescudo.setForeground(new java.awt.Color(255, 255, 255));
+    lbescudo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+    lbescudo.setText("Sin escudo");
+
+    btnescudo.setBackground(new java.awt.Color(98, 75, 255));
+    btnescudo.setForeground(new java.awt.Color(255, 255, 255));
+    btnescudo.setText("Elegir escudo");
+    btnescudo.setBorder(null);
+    btnescudo.setBorderPainted(false);
+    btnescudo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnescudo.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnescudoActionPerformed(evt);
+      }
+    });
+
     javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
     jPanel2.setLayout(jPanel2Layout);
     jPanel2Layout.setHorizontalGroup(
@@ -91,32 +122,41 @@ public class actuequipo extends javax.swing.JPanel {
       .addGroup(jPanel2Layout.createSequentialGroup()
         .addGap(147, 147, 147)
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jLabel5)
-          .addComponent(jLabel2))
-        .addGap(152, 152, 152)
+          .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addGap(0, 0, 0)
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addComponent(tfnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(tfestadio, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addContainerGap(142, Short.MAX_VALUE))
-      .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+          .addComponent(tfestadio, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(lbescudo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(btnescudo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addContainerGap(147, Short.MAX_VALUE))
+      .addGroup(jPanel2Layout.createSequentialGroup()
+        .addGap(366, 366, 366)
         .addComponent(btnactuequipo, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addGap(363, 363, 363))
+        .addContainerGap(365, Short.MAX_VALUE))
     );
     jPanel2Layout.setVerticalGroup(
       jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel2Layout.createSequentialGroup()
-        .addGap(117, 117, 117)
+        .addGap(60, 60, 60)
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
           .addComponent(jLabel5)
           .addComponent(tfnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addGap(79, 79, 79)
-        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        .addGap(45, 45, 45)
+        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
           .addComponent(jLabel2)
           .addComponent(tfestadio, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addGap(97, 97, 97)
+        .addGap(45, 45, 45)
+        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addComponent(jLabel3)
+          .addComponent(lbescudo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addGap(15, 15, 15)
+        .addComponent(btnescudo, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addGap(50, 50, 50)
         .addComponent(btnactuequipo, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addContainerGap(369, Short.MAX_VALUE))
+        .addContainerGap(283, Short.MAX_VALUE))
     );
 
     javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -151,8 +191,9 @@ public class actuequipo extends javax.swing.JPanel {
       .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
     );
   }// </editor-fold>//GEN-END:initComponents
-/**
-   * Este boton es para incribir un equipo en la base de datos y uso un controlador para pasarle los datos
+
+  /**
+   * Este boton es para actualizar el equipo en la base de datos y uso un controlador para pasarle los datos
    *
    * @param evt
    */
@@ -166,19 +207,60 @@ public class actuequipo extends javax.swing.JPanel {
       JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
     } else {
       sql.actualizarEquipo(nequipo, estadio);
-      tfnombre.setText("");
-      tfestadio.setText("");
+      cargarEquipo();
     }
 
   }//GEN-LAST:event_btnactuequipoActionPerformed
 
+  /**
+   * Este boton es para elegir el escudo del equipo, se guarda al elegirlo
+   *
+   * @param evt
+   */
+    private void btnescudoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnescudoActionPerformed
+    if (sqlhelpercomun.obtenerEquipo() == null) {
+      JOptionPane.showMessageDialog(this, "Antes tienes que inscribir tu equipo", "Equipo", JOptionPane.WARNING_MESSAGE);
+      return;
+    }
+    byte[] escudo = Imagenes.elegirImagen(this);
+    if (escudo != null) {
+      if (!sql.cambiarEscudo(escudo)) {
+        JOptionPane.showMessageDialog(this, "No se ha podido guardar el escudo", "Error", JOptionPane.ERROR_MESSAGE);
+      }
+      cargarEscudo();
+    }
+    }//GEN-LAST:event_btnescudoActionPerformed
+
+  /**
+   * Metodo para poner en los campos los datos que ya tiene el equipo
+   */
+  private void cargarEquipo() {
+    Equipo equipo = sqlhelpercomun.obtenerEquipo();
+    tfnombre.setText(equipo == null ? "" : equipo.getNombreEquipo());
+    tfestadio.setText(equipo == null ? "" : equipo.getEstadio());
+    cargarEscudo();
+  }
+
+  /**
+   * Metodo para mostrar el escudo guardado
+   */
+  private void cargarEscudo() {
+    Equipo equipo = sqlhelpercomun.obtenerEquipo();
+    ImageIcon icono = equipo == null ? null : Imagenes.crearIcono(equipo.getEscudo(), 120);
+    lbescudo.setIcon(icono);
+    lbescudo.setText(icono == null ? "Sin escudo" : "");
+  }
+
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JButton btnactuequipo;
+  private javax.swing.JButton btnescudo;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JLabel jLabel2;
+  private javax.swing.JLabel jLabel3;
   private javax.swing.JLabel jLabel5;
   private javax.swing.JPanel jPanel1;
   private javax.swing.JPanel jPanel2;
+  private javax.swing.JLabel lbescudo;
   private javax.swing.JTextField tfestadio;
   private javax.swing.JTextField tfnombre;
   // End of variables declaration//GEN-END:variables
