@@ -200,12 +200,12 @@ public class inscrijugador extends javax.swing.JPanel {
     }//GEN-LAST:event_btninscribirActionPerformed
 
   /**
-   * Método para verificar si una cadena es un entero
+   * Método para verificar si un texto es un dorsal válido, un número entre 0 y 99
    *
-   * @param texto el texto pasado para comprobar si es entero
+   * @param texto el texto a comprobar
    * @return devuelve true o false
    */
-  private static boolean esDorsalValido(String texto) {
+  static boolean esDorsalValido(String texto) {
     try {
       int dorsal = Integer.parseInt(texto);
       return dorsal >= 0 && dorsal <= 99;

@@ -53,6 +53,8 @@ public class Dashboard extends javax.swing.JFrame {
     btnborrarentre = new javax.swing.JButton();
     btninscrijugadores = new javax.swing.JButton();
     btnactualizarjuga = new javax.swing.JButton();
+    btnactualizarentre = new javax.swing.JButton();
+    btncontrasena = new javax.swing.JButton();
     frame = new javax.swing.JPanel();
 
     setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -192,7 +194,7 @@ public class Dashboard extends javax.swing.JFrame {
         btnborrarentreActionPerformed(evt);
       }
     });
-    jPanel1.add(btnborrarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 330, 220, 40));
+    jPanel1.add(btnborrarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 380, 220, 40));
 
     btninscrijugadores.setBackground(new java.awt.Color(51, 51, 51));
     btninscrijugadores.setForeground(new java.awt.Color(255, 255, 255));
@@ -214,12 +216,12 @@ public class Dashboard extends javax.swing.JFrame {
         btninscrijugadoresActionPerformed(evt);
       }
     });
-    jPanel1.add(btninscrijugadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 380, 220, 40));
+    jPanel1.add(btninscrijugadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 430, 220, 40));
 
     btnactualizarjuga.setBackground(new java.awt.Color(51, 51, 51));
     btnactualizarjuga.setForeground(new java.awt.Color(255, 255, 255));
     btnactualizarjuga.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Car.png"))); // NOI18N
-    btnactualizarjuga.setText("Actualizar jugadores");
+    btnactualizarjuga.setText("Gestionar jugadores");
     btnactualizarjuga.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnactualizarjuga.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
     btnactualizarjuga.setIconTextGap(10);
@@ -236,7 +238,51 @@ public class Dashboard extends javax.swing.JFrame {
         btnactualizarjugaActionPerformed(evt);
       }
     });
-    jPanel1.add(btnactualizarjuga, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 430, 220, 40));
+    jPanel1.add(btnactualizarjuga, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 480, 220, 40));
+
+    btnactualizarentre.setBackground(new java.awt.Color(51, 51, 51));
+    btnactualizarentre.setForeground(new java.awt.Color(255, 255, 255));
+    btnactualizarentre.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Car.png"))); // NOI18N
+    btnactualizarentre.setText("Actualizar entrenador");
+    btnactualizarentre.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnactualizarentre.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+    btnactualizarentre.setIconTextGap(10);
+    btnactualizarentre.addFocusListener(new java.awt.event.FocusAdapter() {
+      public void focusGained(java.awt.event.FocusEvent evt) {
+        btnmenuFocusGained(evt);
+      }
+      public void focusLost(java.awt.event.FocusEvent evt) {
+        btnmenuFocusLost(evt);
+      }
+    });
+    btnactualizarentre.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnactualizarentreActionPerformed(evt);
+      }
+    });
+    jPanel1.add(btnactualizarentre, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 330, 220, 40));
+
+    btncontrasena.setBackground(new java.awt.Color(51, 51, 51));
+    btncontrasena.setForeground(new java.awt.Color(255, 255, 255));
+    btncontrasena.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fa-solid_user-edit.png"))); // NOI18N
+    btncontrasena.setText("Cambiar contraseña");
+    btncontrasena.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btncontrasena.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+    btncontrasena.setIconTextGap(10);
+    btncontrasena.addFocusListener(new java.awt.event.FocusAdapter() {
+      public void focusGained(java.awt.event.FocusEvent evt) {
+        btnmenuFocusGained(evt);
+      }
+      public void focusLost(java.awt.event.FocusEvent evt) {
+        btnmenuFocusLost(evt);
+      }
+    });
+    btncontrasena.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btncontrasenaActionPerformed(evt);
+      }
+    });
+    jPanel1.add(btncontrasena, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 530, 220, 40));
 
     getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 300, -1));
 
@@ -339,6 +385,24 @@ public class Dashboard extends javax.swing.JFrame {
     // TODO add your handling code here:
     mostrarpanel(new actujugador());
   }//GEN-LAST:event_btnactualizarjugaActionPerformed
+
+  /**
+   * boton para ir a un panel
+   *
+   * @param evt
+   */
+  private void btnactualizarentreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnactualizarentreActionPerformed
+    mostrarpanel(new actuentrenador());
+  }//GEN-LAST:event_btnactualizarentreActionPerformed
+
+  /**
+   * boton para ir a un panel
+   *
+   * @param evt
+   */
+  private void btncontrasenaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btncontrasenaActionPerformed
+    mostrarpanel(new cambiarcontrasena());
+  }//GEN-LAST:event_btncontrasenaActionPerformed
 
   /**
    * evento del boton dashboard para que cambie de color a azul
@@ -498,8 +562,10 @@ public class Dashboard extends javax.swing.JFrame {
 
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JButton btnactualizar;
+  private javax.swing.JButton btnactualizarentre;
   private javax.swing.JButton btnactualizarjuga;
   private javax.swing.JButton btnborrarentre;
+  private javax.swing.JButton btncontrasena;
   private javax.swing.JButton btninscrientrenador;
   private javax.swing.JButton btninscriequipo;
   private javax.swing.JButton btninscrijugadores;

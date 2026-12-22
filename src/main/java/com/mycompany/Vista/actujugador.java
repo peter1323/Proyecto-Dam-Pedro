@@ -5,8 +5,14 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.sqlhelperactujugador;
+import com.mycompany.Controlador.sqlhelperborrarjugador;
+import com.mycompany.Controlador.sqlhelpercomun;
+import com.mycompany.Modelo.Jugadores;
+import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
 import javax.swing.UIManager;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -15,6 +21,9 @@ import javax.swing.UIManager;
 public class actujugador extends javax.swing.JPanel {
 
   private sqlhelperactujugador sql = new sqlhelperactujugador();
+  private sqlhelperborrarjugador sqlborrar = new sqlhelperborrarjugador();
+  private List<Jugadores> jugadores;
+
   /**
    * Creates new form inicio
    */
@@ -23,11 +32,15 @@ public class actujugador extends javax.swing.JPanel {
     initComponents();
     UIManager.put("Button.arc", 10);
 
-    tfnombre.putClientProperty("JTextField.placeholderText", "Introduzca nombre nuevo a cambiar");
+    tfnombre.putClientProperty("JTextField.placeholderText", "Selecciona un jugador de la tabla");
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
-    jTfcambion.putClientProperty("JTextField.placeholderText", "Introduzca nombre jugador");
-    jTfcambion.putClientProperty("FlatLaf.style", "arc:" + 12);
+    tfdorsal.putClientProperty("JTextField.placeholderText", "Introduzca dorsal");
+    tfdorsal.putClientProperty("FlatLaf.style", "arc:" + 12);
 
+    //al elegir un jugador en la tabla se rellenan sus datos
+    tablajugadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    tablajugadores.getSelectionModel().addListSelectionListener(e -> mostrarSeleccionado());
+    cargarJugadores();
   }
 
   /**
@@ -43,8 +56,11 @@ public class actujugador extends javax.swing.JPanel {
     jLabel5 = new javax.swing.JLabel();
     btnactujugador = new javax.swing.JButton();
     tfnombre = new javax.swing.JTextField();
-    jTfcambion = new javax.swing.JTextField();
+    tfdorsal = new javax.swing.JTextField();
     jLabel6 = new javax.swing.JLabel();
+    jScrollPane1 = new javax.swing.JScrollPane();
+    tablajugadores = new javax.swing.JTable();
+    btnborrar = new javax.swing.JButton();
 
     setPreferredSize(new java.awt.Dimension(1160, 900));
 
@@ -53,14 +69,14 @@ public class actujugador extends javax.swing.JPanel {
     jLabel1.setBackground(new java.awt.Color(255, 255, 255));
     jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
     jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel1.setText("ACTUALIZAR JUGADOR");
+    jLabel1.setText("GESTIONAR JUGADORES");
 
     jPanel2.setBackground(new java.awt.Color(0, 0, 0));
     jPanel2.setPreferredSize(new java.awt.Dimension(853, 780));
 
     jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
     jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel5.setText("Nombre Jugador a cambiar");
+    jLabel5.setText("Nombre Jugador");
 
     btnactujugador.setBackground(new java.awt.Color(98, 75, 255));
     btnactujugador.setForeground(new java.awt.Color(255, 255, 255));
@@ -74,48 +90,89 @@ public class actujugador extends javax.swing.JPanel {
       }
     });
 
-    tfnombre.setToolTipText("nombre nuevo");
+    tfnombre.setToolTipText("nombre del jugador");
     tfnombre.setPreferredSize(new java.awt.Dimension(263, 42));
 
-    jTfcambion.setToolTipText("nombre del jugador ya inscrito");
+    tfdorsal.setToolTipText("dorsal del jugador");
 
     jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
     jLabel6.setForeground(new java.awt.Color(255, 255, 255));
-    jLabel6.setText("Nombre Jugador");
+    jLabel6.setText("Dorsal");
+
+    tablajugadores.setBackground(new java.awt.Color(51, 51, 51));
+    tablajugadores.setForeground(new java.awt.Color(255, 255, 255));
+    tablajugadores.setModel(new javax.swing.table.DefaultTableModel(
+      new Object [][] {
+
+      },
+      new String [] {
+        "Jugador", "Dorsal"
+      }
+    ) {
+      boolean[] canEdit = new boolean [] {
+        false, false
+      };
+
+      public boolean isCellEditable(int rowIndex, int columnIndex) {
+        return canEdit [columnIndex];
+      }
+    });
+    tablajugadores.setToolTipText("elige un jugador");
+    jScrollPane1.setViewportView(tablajugadores);
+
+    btnborrar.setBackground(new java.awt.Color(98, 75, 255));
+    btnborrar.setForeground(new java.awt.Color(255, 255, 255));
+    btnborrar.setText("Borrar Jugador");
+    btnborrar.setBorder(null);
+    btnborrar.setBorderPainted(false);
+    btnborrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btnborrar.addActionListener(new java.awt.event.ActionListener() {
+      public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnborrarActionPerformed(evt);
+      }
+    });
 
     javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
     jPanel2.setLayout(jPanel2Layout);
     jPanel2Layout.setHorizontalGroup(
       jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-      .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        .addComponent(btnactujugador, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addGap(364, 364, 364))
-      .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+      .addGroup(jPanel2Layout.createSequentialGroup()
         .addGap(144, 144, 144)
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-          .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 294, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabel5))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 56, Short.MAX_VALUE)
-        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-          .addComponent(tfnombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-          .addComponent(jTfcambion))
-        .addGap(96, 96, 96))
+          .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 565, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addGroup(jPanel2Layout.createSequentialGroup()
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGap(0, 0, 0)
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+              .addComponent(tfnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
+              .addComponent(tfdorsal, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))
+          .addGroup(jPanel2Layout.createSequentialGroup()
+            .addGap(140, 140, 140)
+            .addComponent(btnactujugador, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(41, 41, 41)
+            .addComponent(btnborrar, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        .addContainerGap(144, Short.MAX_VALUE))
     );
     jPanel2Layout.setVerticalGroup(
       jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addGroup(jPanel2Layout.createSequentialGroup()
-        .addGap(226, 226, 226)
+        .addGap(80, 80, 80)
+        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addGap(50, 50, 50)
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
           .addComponent(jLabel5)
           .addComponent(tfnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addGap(12, 12, 12)
+        .addGap(30, 30, 30)
         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-          .addComponent(jTfcambion, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addGap(79, 79, 79)
-        .addComponent(btnactujugador, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addContainerGap(343, Short.MAX_VALUE))
+          .addComponent(jLabel6)
+          .addComponent(tfdorsal, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addGap(60, 60, 60)
+        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(btnactujugador, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+          .addComponent(btnborrar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addContainerGap(162, Short.MAX_VALUE))
     );
 
     javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -128,7 +185,7 @@ public class actujugador extends javax.swing.JPanel {
             .addGap(142, 142, 142)
             .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
           .addGroup(jPanel1Layout.createSequentialGroup()
-            .addGap(371, 371, 371)
+            .addGap(360, 360, 360)
             .addComponent(jLabel1)))
         .addContainerGap(165, Short.MAX_VALUE))
     );
@@ -153,36 +210,103 @@ public class actujugador extends javax.swing.JPanel {
       .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
     );
   }// </editor-fold>//GEN-END:initComponents
-/**
-   * Este boton es para actualizar el equipo le paso los datos a un controlador
+
+  /**
+   * Metodo para cargar en la tabla los jugadores del equipo del usuario
+   */
+  private void cargarJugadores() {
+    jugadores = sqlhelpercomun.obtenerJugadores();
+    DefaultTableModel modelo = (DefaultTableModel) tablajugadores.getModel();
+    modelo.setRowCount(0);
+    for (Jugadores j : jugadores) {
+      modelo.addRow(new Object[]{j.getNombrejugador(), j.getDorsal()});
+    }
+    mostrarSeleccionado();
+  }
+
+  /**
+   * Metodo para saber que jugador esta elegido en la tabla
+   *
+   * @return devuelve el jugador, o null si no hay ninguno elegido
+   */
+  private Jugadores obtenerSeleccionado() {
+    int fila = tablajugadores.getSelectedRow();
+    return fila == -1 ? null : jugadores.get(fila);
+  }
+
+  /**
+   * Metodo para poner en los campos los datos del jugador elegido
+   */
+  private void mostrarSeleccionado() {
+    Jugadores jugador = obtenerSeleccionado();
+    tfnombre.setText(jugador == null ? "" : jugador.getNombrejugador());
+    tfdorsal.setText(jugador == null ? "" : String.valueOf(jugador.getDorsal()));
+  }
+
+  /**
+   * Este boton es para actualizar el jugador elegido, le paso los datos a un controlador
    *
    * @param evt
    */
     private void btnactujugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnactujugadorActionPerformed
-    // TODO add your handling code here:
+    Jugadores jugador = obtenerSeleccionado();
+    String nombre = tfnombre.getText();
+    String dorsalText = tfdorsal.getText();
 
-    //if por los campos vacios
-    if (tfnombre.getText().toString().isEmpty() || jTfcambion.getText().toString().isEmpty()) {
+    if (jugador == null) {
+      JOptionPane.showMessageDialog(this, "Elige un jugador de la tabla", "Jugadores", JOptionPane.WARNING_MESSAGE);
+      //if por los campos vacios
+    } else if (nombre.isBlank() || dorsalText.isBlank()) {
       JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
+    } else if (!inscrijugador.esDorsalValido(dorsalText)) {
+      JOptionPane.showMessageDialog(this, "El dorsal tiene que ser un número entre 0 y 99", "Dorsal", JOptionPane.WARNING_MESSAGE);
     } else {
-      String njugador = tfnombre.getText();
-      String njugadorcambiar = jTfcambion.getText();
-
-      sql.actualizarJugador(njugadorcambiar, njugador);
-
-      tfnombre.setText("");
-      jTfcambion.setText("");
+      int dorsal = Integer.parseInt(dorsalText);
+      //este if es para verificar que el dorsal no sea de otro jugador
+      if (sql.dorsalOcupado(jugador, dorsal)) {
+        JOptionPane.showMessageDialog(this, "Ya existe un jugador con ese dorsal en tu equipo", "Dorsal", JOptionPane.WARNING_MESSAGE);
+      } else {
+        if (sql.actualizarJugador(jugador, nombre, dorsal)) {
+          JOptionPane.showMessageDialog(this, "Jugador actualizado");
+        } else {
+          JOptionPane.showMessageDialog(this, "No se ha podido actualizar el jugador", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+        cargarJugadores();
+      }
     }
     }//GEN-LAST:event_btnactujugadorActionPerformed
 
+  /**
+   * Este boton es para borrar el jugador elegido
+   *
+   * @param evt
+   */
+    private void btnborrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnborrarActionPerformed
+    Jugadores jugador = obtenerSeleccionado();
+
+    if (jugador == null) {
+      JOptionPane.showMessageDialog(this, "Elige un jugador de la tabla", "Jugadores", JOptionPane.WARNING_MESSAGE);
+    } else if (JOptionPane.showConfirmDialog(this, "¿Seguro que quieres borrar a " + jugador.getNombrejugador() + "?", "Borrar jugador", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+      if (sqlborrar.borrarJugador(jugador)) {
+        JOptionPane.showMessageDialog(this, "Jugador borrado");
+      } else {
+        JOptionPane.showMessageDialog(this, "No se ha podido borrar el jugador", "Error", JOptionPane.ERROR_MESSAGE);
+      }
+      cargarJugadores();
+    }
+    }//GEN-LAST:event_btnborrarActionPerformed
+
   // Variables declaration - do not modify//GEN-BEGIN:variables
   private javax.swing.JButton btnactujugador;
+  private javax.swing.JButton btnborrar;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JLabel jLabel5;
   private javax.swing.JLabel jLabel6;
   private javax.swing.JPanel jPanel1;
   private javax.swing.JPanel jPanel2;
-  private javax.swing.JTextField jTfcambion;
+  private javax.swing.JScrollPane jScrollPane1;
+  private javax.swing.JTable tablajugadores;
+  private javax.swing.JTextField tfdorsal;
   private javax.swing.JTextField tfnombre;
   // End of variables declaration//GEN-END:variables
 }

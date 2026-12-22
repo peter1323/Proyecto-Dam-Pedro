@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.mycompany.Modelo.Entrenadores;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
 import java.util.List;
@@ -97,6 +98,64 @@ class BaseDeDatosTest {
 
     assertTrue(sqlhelpertablas.selectEquipos().get(0).getEntrenadoreses().isEmpty());
     assertEquals("Lakers", sqlhelpertablas.selectjugadores().get(0).getEquipo().getNombreEquipo());
+  }
+
+  @Test
+  void actualizaYBorraUnJugador() {
+    guardarEquipoConJugador("Lakers", "Pau", 16);
+    Jugadores jugador = sqlhelpercomun.obtenerJugadores().get(0);
+
+    assertTrue(new sqlhelperactujugador().actualizarJugador(jugador, "Marc", 33));
+    jugador = sqlhelpercomun.obtenerJugadores().get(0);
+    assertEquals("Marc", jugador.getNombrejugador());
+    assertEquals(33, jugador.getDorsal());
+
+    assertTrue(new sqlhelperborrarjugador().borrarJugador(jugador));
+    assertTrue(sqlhelpercomun.obtenerJugadores().isEmpty());
+    assertEquals("Lakers", sqlhelpercomun.obtenerEquipo().getNombreEquipo());
+  }
+
+  @Test
+  void actualizaYBorraElEntrenador() {
+    guardarEquipoConJugador("Lakers", "Pau", 16);
+    assertNull(sqlhelpercomun.obtenerEntrenador());
+    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+      session.beginTransaction();
+      session.save(new Entrenadores(sqlhelpercomun.obtenerEquipo(), "Phil", "oro", "morado"));
+      session.getTransaction().commit();
+    }
+
+    assertTrue(new sqlhelperactuentrenador().actualizarEntrenador(sqlhelpercomun.obtenerEntrenador(), "Pat", "blanco", "negro"));
+    assertEquals("Pat", sqlhelpercomun.obtenerEntrenador().getNombreCompletoentrenador());
+    assertEquals("negro", sqlhelpercomun.obtenerEntrenador().getCvisitanteColor());
+
+    assertTrue(new sqlhelperborrarentrenador().borrarEntrenador(sqlhelpercomun.obtenerEntrenador()));
+    assertNull(sqlhelpercomun.obtenerEntrenador());
+  }
+
+  @Test
+  void soloCambiaLaContrasenaSiLaActualEsCorrecta() {
+    assertFalse(login.cambiarContrasena("mala", "nueva"));
+    assertTrue(login.verificarContrasena("clave1", login.obtenerContrasenaDeUsuario("ana")));
+
+    assertTrue(login.cambiarContrasena("clave1", "nueva"));
+    assertTrue(login.verificarContrasena("nueva", login.obtenerContrasenaDeUsuario("ana")));
+  }
+
+  @Test
+  void noDejaPonerElDorsalDeOtroJugador() {
+    guardarEquipoConJugador("Lakers", "Pau", 16);
+    Jugadores marc = new Jugadores();
+    marc.setEquipo(sqlhelpercomun.obtenerEquipo());
+    marc.setNombrejugador("Marc");
+    marc.setDorsal(33);
+    assertTrue(sqlhelpercomun.guardarCambio(session -> session.save(marc)));
+    sqlhelperactujugador actualizar = new sqlhelperactujugador();
+
+    assertFalse(actualizar.actualizarJugador(marc, "Marc", 16));
+    assertEquals(33, sqlhelpercomun.obtenerJugadores().get(1).getDorsal());
+    // Con su propio dorsal si puede cambiar el nombre
+    assertTrue(actualizar.actualizarJugador(marc, "Marcos", 33));
   }
 
   private void guardarEquipoConJugador(String nombreEquipo, String nombreJugador, int dorsal) {

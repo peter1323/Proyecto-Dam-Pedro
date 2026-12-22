@@ -5,6 +5,8 @@
 package com.mycompany.Vista;
 
 import com.mycompany.Controlador.sqlhelperborrarentrenador;
+import com.mycompany.Controlador.sqlhelpercomun;
+import com.mycompany.Modelo.Entrenadores;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 
@@ -18,14 +20,16 @@ public class borrarentrenador extends javax.swing.JPanel {
    * Creates new form inicio
    */
   private sqlhelperborrarentrenador sql = new sqlhelperborrarentrenador();
+  private Entrenadores entrenador;
 
   public borrarentrenador() {
     initComponents();
     UIManager.put("Button.arc", 10);
 
-    tfnombre.putClientProperty("JTextField.placeholderText", "Introduzca nombre entrenador");
+    tfnombre.putClientProperty("JTextField.placeholderText", "Sin entrenador");
     tfnombre.putClientProperty("FlatLaf.style", "arc:" + 12);
 
+    cargarEntrenador();
   }
 
   /**
@@ -70,6 +74,7 @@ public class borrarentrenador extends javax.swing.JPanel {
       }
     });
 
+    tfnombre.setEditable(false);
     tfnombre.setToolTipText("nombre entrenador");
     tfnombre.setPreferredSize(new java.awt.Dimension(263, 42));
 
@@ -136,18 +141,29 @@ public class borrarentrenador extends javax.swing.JPanel {
     );
   }// </editor-fold>//GEN-END:initComponents
 
+  /**
+   * Metodo para mostrar el entrenador del equipo del usuario
+   */
+  private void cargarEntrenador() {
+    entrenador = sqlhelpercomun.obtenerEntrenador();
+    tfnombre.setText(entrenador == null ? "" : entrenador.getNombreCompletoentrenador());
+  }
+
+  /**
+   * Este boton es para borrar el entrenador del equipo
+   *
+   * @param evt
+   */
     private void btnborrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnborrarActionPerformed
-    // TODO add your handling code here:
-
-    //if para campos vacios
-    if (tfnombre.getText().toString().isEmpty()) {
-      JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
-    } else {
-      String nequipo = tfnombre.getText();
-
-      sql.borrarEntrenador(nequipo);
-
-      tfnombre.setText("");
+    if (entrenador == null) {
+      JOptionPane.showMessageDialog(this, "No hay ningún entrenador para borrar", "Entrenador", JOptionPane.WARNING_MESSAGE);
+    } else if (JOptionPane.showConfirmDialog(this, "¿Seguro que quieres borrar a " + entrenador.getNombreCompletoentrenador() + "?", "Borrar entrenador", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+      if (sql.borrarEntrenador(entrenador)) {
+        JOptionPane.showMessageDialog(this, "Entrenador borrado correctamente");
+      } else {
+        JOptionPane.showMessageDialog(this, "No se ha podido borrar el entrenador", "Error", JOptionPane.ERROR_MESSAGE);
+      }
+      cargarEntrenador();
     }
     }//GEN-LAST:event_btnborrarActionPerformed
 

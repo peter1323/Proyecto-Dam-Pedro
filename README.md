@@ -13,9 +13,10 @@ Aplicación de escritorio en **Java Swing** para gestionar equipos de baloncesto
 |---|---|
 | 🔐 **Registro e inicio de sesión** | Alta de usuarios con validación de email. Las contraseñas se guardan cifradas con **BCrypt**. |
 | 📧 **Recuperar contraseña** | Si el email existe, genera una contraseña aleatoria segura, la guarda cifrada y la envía por correo (SMTP). |
+| 🔑 **Cambiar contraseña** | Desde el dashboard, comprobando antes la contraseña actual. |
 | 🏟️ **Equipos** | Inscribir y actualizar el equipo del usuario (nombre, ciudad y estadio). |
-| 👟 **Jugadores** | Inscribir jugadores (nombre y dorsal) y actualizarlos. |
-| 🧑‍🏫 **Entrenador** | Inscribir y borrar el entrenador del equipo, con los colores de la equipación local y visitante. |
+| 👟 **Jugadores** | Inscribir jugadores (nombre y dorsal), elegirlos en una tabla y actualizarlos o borrarlos. |
+| 🧑‍🏫 **Entrenador** | Inscribir, actualizar y borrar el entrenador del equipo, con los colores de la equipación local y visitante. |
 | 📊 **Dashboard** | Panel principal con menú lateral para acceder a todas las opciones y cerrar sesión. |
 | 🎨 **Interfaz moderna** | Pantalla de carga (*splash*) y tema visual con **FlatLaf**. |
 

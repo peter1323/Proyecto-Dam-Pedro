@@ -76,4 +76,17 @@ public class sqlhelperlogin {
     // Implementa aquí la lógica para verificar la contraseña (puedes usar BCrypt)
     return BCrypt.checkpw(contrasenaInput, contrasenaAlmacenada);
   }
+
+  /**
+   * Metodo para que el usuario que ha iniciado sesion cambie su contraseña
+   * @param actual la contraseña que tiene ahora
+   * @param nueva la contraseña nueva
+   * @return true si se ha cambiado, false si la actual no es correcta o falla
+   */
+  public boolean cambiarContrasena(String actual, String nueva) {
+    Usuarios usuario = sqlhelpercomun.obtenerUsuario();
+    return usuario != null
+      && verificarContrasena(actual, usuario.getContrasena())
+      && new ControladorEmail().actualizarContrasena(usuario.getEmail(), nueva);
+  }
 }
