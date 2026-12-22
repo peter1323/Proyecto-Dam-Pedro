@@ -4,6 +4,7 @@
  */
 package com.mycompany.Vista;
 
+import com.mycompany.Controlador.SesionUsuario;
 import com.formdev.flatlaf.intellijthemes.FlatLightFlatIJTheme;
 import com.mycompany.Modelo.Usuarios;
 import java.awt.Color;
@@ -304,7 +305,10 @@ public class Dashboard extends javax.swing.JFrame {
    */
   private void btnlogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnlogoutActionPerformed
     // TODO add your handling code here:
-    System.exit(0);
+    //cierra la sesion y vuelve al login
+    SesionUsuario.setUsuario("");
+    new iniciosesion().setVisible(true);
+    dispose();
   }//GEN-LAST:event_btnlogoutActionPerformed
 
   /**

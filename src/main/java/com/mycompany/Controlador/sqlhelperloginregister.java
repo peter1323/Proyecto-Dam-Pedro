@@ -18,33 +18,23 @@ import org.mindrot.jbcrypt.BCrypt;
  */
 public class sqlhelperloginregister {
 /**
- * Metodo para verificar el correo,usuario y contraseña
+ * Metodo para verificar si ya existe el usuario o el email
  * @param username nombre de usuario
  * @param email email
- * @param contrasena contraseña
  * @return  devuelve true o false
  */
-  public boolean verificarCredenciales(String username, String email, String contrasena) {
+  public boolean verificarCredenciales(String username, String email) {
     boolean credencialesValidas = false;
     SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
     Session sesion = sessionFactory.openSession();
     Transaction tx = sesion.beginTransaction();
 
     try {
-      // Crear la consulta HQL
-      String hql = "FROM Usuarios WHERE usuario = :usuario OR email = :email OR contrasena = :contrasena";
-      Query<Usuarios> query = sesion.createQuery(hql, Usuarios.class);
+      String hql = "SELECT COUNT(*) FROM Usuarios WHERE usuario = :usuario OR email = :email";
+      Query<Long> query = sesion.createQuery(hql, Long.class);
       query.setParameter("usuario", username);
       query.setParameter("email", email);
-      query.setParameter("contrasena", contrasena);
-
-      // Obtener el resultado de la consulta
-      Usuarios usuario = query.uniqueResult();
-
-      // Verificar si se encontró un usuario con las credenciales proporcionadas
-      if (usuario != null) {
-        credencialesValidas = true;
-      }
+      credencialesValidas = query.uniqueResult() > 0;
     } catch (Exception e) {
       e.printStackTrace();
     } finally {
@@ -62,8 +52,9 @@ public class sqlhelperloginregister {
    * @param email email
    * @param nombre nombre del presidente
    * @param apellido apellidos del presidente
+   * @return true si se ha guardado
    */
-  public void introducirUsuario(String username, String password, String email, String nombre, String apellido) {
+  public boolean introducirUsuario(String username, String password, String email, String nombre, String apellido) {
     // Obtén la sesión de Hibernate
     Session session = HibernateUtil.getSessionFactory().openSession();
 
@@ -92,13 +83,15 @@ public class sqlhelperloginregister {
 
       // Confirma la transacción
       transaction.commit();
+      return true;
     } catch (Exception e) {
       // Si hay algún error, realiza un rollback de la transacción
       if (transaction != null) {
         transaction.rollback();
        
       }
-      e.printStackTrace(); 
+      e.printStackTrace();
+      return false;
     } finally {
       // Cierra la sesión de Hibernate
       session.close();

@@ -73,7 +73,7 @@ CREATE TABLE usuarios (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   usuario    VARCHAR(15)  NOT NULL UNIQUE,
   contrasena VARCHAR(255) NOT NULL UNIQUE,
-  email      VARCHAR(50)  NOT NULL,
+  email      VARCHAR(50)  NOT NULL UNIQUE,
   nombre     VARCHAR(100) NOT NULL,
   apellidos  VARCHAR(100) NOT NULL
 );
@@ -134,7 +134,13 @@ CREATE TABLE entrenadores (
    <property name="hibernate.connection.password">tu_contraseña</property>
    ```
 
-4. **Configura el correo** (solo para recuperar contraseña): pon tu cuenta en `Vista/recuemail.java` y `Controlador/EmailUtil.java`. Usa el servidor SMTP de Outlook (`smtp-mail.outlook.com:587`).
+4. **Configura el correo** (solo para recuperar contraseña) con variables de entorno. No escribas nunca la contraseña en el código:
+
+   | Variable | Valor |
+   |---|---|
+   | `NGALAXYSTAR_MAIL_USER` | Tu dirección de correo |
+   | `NGALAXYSTAR_MAIL_PASSWORD` | Su contraseña (o contraseña de aplicación) |
+   | `NGALAXYSTAR_MAIL_HOST` | Opcional. Servidor SMTP, por defecto `smtp-mail.outlook.com` (puerto 587) |
 
 5. **Compila y ejecuta**
    ```bash

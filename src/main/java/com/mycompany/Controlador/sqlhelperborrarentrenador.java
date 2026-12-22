@@ -9,9 +9,6 @@ import com.mycompany.Modelo.Entrenadores;
 import com.mycompany.Modelo.Equipo;
 
 import com.mycompany.Modelo.Usuarios;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
@@ -27,30 +24,8 @@ import org.hibernate.query.Query;
  */
 public class sqlhelperborrarentrenador {
 
-  private String nombreArchivo = "src/main/resources/nombreusuario.txt";
-  private String contenidoLeido = leerDesdeArchivo(nombreArchivo);
+  private String contenidoLeido = SesionUsuario.getUsuario();
   private int idusuario;
-
-  /**
-   * Este metodo es para leer desde un archivo txt el nombre del usuario iniciado
-   * @param nombreArchivo archivo txt con el nombre de usuario logeado
-   * @return  devuelve lo escrito en le txt
-   */
-  private static String leerDesdeArchivo(String nombreArchivo) {
-    StringBuilder contenido = new StringBuilder();
-
-    try (BufferedReader reader = new BufferedReader(new FileReader(nombreArchivo))) {
-      String linea;
-      while ((linea = reader.readLine()) != null) {
-        contenido.append(linea);
-      }
-      System.out.println("Información leída desde el archivo: " + nombreArchivo);
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-
-    return contenido.toString();
-  }
 
   /**
    * metodo para obtener id de usuario

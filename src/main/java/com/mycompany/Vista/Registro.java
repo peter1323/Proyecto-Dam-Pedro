@@ -62,7 +62,7 @@ public class Registro extends javax.swing.JFrame {
     tfapellidos = new javax.swing.JTextField();
     btnregi = new javax.swing.JButton();
     tfnombre = new javax.swing.JTextField();
-    tfpassword = new javax.swing.JTextField();
+    tfpassword = new javax.swing.JPasswordField();
     btnvolver = new javax.swing.JButton();
 
     setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -168,16 +168,19 @@ public class Registro extends javax.swing.JFrame {
   private void btnregiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnregiActionPerformed
     // TODO add your handling code here:
     String user = tfusername.getText();
-    String cont = tfpassword.getText();
+    String cont = new String(tfpassword.getPassword());
     String correo = tfemail.getText();
     String nombre = tfnombre.getText();
     String apellido = tfapellidos.getText();
     //if para campos vacios
     if (user.isEmpty() || cont.isEmpty() || correo.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
       JOptionPane.showMessageDialog(rootPane, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
+      //if para que no se pase del tamaño de las columnas de la base de datos
+    } else if (user.length() > 15 || correo.length() > 50 || nombre.length() > 100 || apellido.length() > 100) {
+      JOptionPane.showMessageDialog(rootPane, "Máximo 15 letras para el usuario, 50 para el email y 100 para nombre y apellidos", "Texto demasiado largo", JOptionPane.WARNING_MESSAGE);
     } else {
       try {
-        boolean comprueba = sql.verificarCredenciales(user, cont, correo);
+        boolean comprueba = sql.verificarCredenciales(user, correo);
         //if para comprobar si existe ya ese usuario o email
         if (comprueba == true) {
           JOptionPane.showMessageDialog(rootPane, "El usuario o email ya existe en la base de datos", "Error", JOptionPane.ERROR_MESSAGE);
@@ -189,9 +192,11 @@ public class Registro extends javax.swing.JFrame {
           // Utilizo el ValidadorEmail para verificar el formato del correo
           ValidadorEmail validadorEmail = new ValidadorEmail();
 
-          //este if es apra validar el email
-          if (validadorEmail.validarEmail(correo)) {
-            sql.introducirUsuario(user, cont, correo, nombre, apellido);
+          //este if es para validar el email
+          if (!validadorEmail.validarEmail(correo)) {
+            JOptionPane.showMessageDialog(rootPane, "Formato de correo electrónico inválido", "Error", JOptionPane.ERROR_MESSAGE);
+            tfemail.setText("");
+          } else if (sql.introducirUsuario(user, cont, correo, nombre, apellido)) {
             JOptionPane.showMessageDialog(rootPane, "Usuario Creado correctamente");
             tfusername.setText("");
             tfpassword.setText("");
@@ -203,8 +208,7 @@ public class Registro extends javax.swing.JFrame {
             ini.setVisible(true);
             dispose();
           } else {
-            JOptionPane.showMessageDialog(rootPane, "Formato de correo electrónico inválido", "Error", JOptionPane.ERROR_MESSAGE);
-            tfemail.setText("");
+            JOptionPane.showMessageDialog(rootPane, "No se ha podido crear el usuario", "Error", JOptionPane.ERROR_MESSAGE);
           }
         }
       } catch (ClassCastException e) {
@@ -270,7 +274,7 @@ public class Registro extends javax.swing.JFrame {
   private javax.swing.JTextField tfapellidos;
   private javax.swing.JTextField tfemail;
   private javax.swing.JTextField tfnombre;
-  private javax.swing.JTextField tfpassword;
+  private javax.swing.JPasswordField tfpassword;
   private javax.swing.JTextField tfusername;
   // End of variables declaration//GEN-END:variables
 }

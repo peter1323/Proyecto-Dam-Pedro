@@ -4,13 +4,11 @@
  */
 package com.mycompany.Vista;
 
+import com.mycompany.Controlador.SesionUsuario;
 import com.mycompany.Controlador.sqlhelperinscriequipo;
 import com.mycompany.Modelo.Usuarios;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
@@ -33,8 +31,6 @@ public class inscriequipo extends javax.swing.JPanel {
   public inscriequipo() {
     //this.setContentPane(fondo);
     initComponents();
-    String nombreArchivo = "src/main/resources/nombreusuario.txt";
-    String contenidoLeido = leerDesdeArchivo(nombreArchivo);
 
     UIManager.put("Button.arc", 10);
     //tfpassword.putClientProperty( "JComponent.roundRect", true );
@@ -46,7 +42,7 @@ public class inscriequipo extends javax.swing.JPanel {
 
     //tfnombrepresi.putClientProperty("JTextField.placeholderText", "Nombre Presidente");
     tfnombrepresi.putClientProperty("FlatLaf.style", "arc:" + 12);
-    tfnombrepresi.setText(contenidoLeido);
+    tfnombrepresi.setText(SesionUsuario.getUsuario());
 
     tfestadio.putClientProperty("JTextField.placeholderText", "Introduzca nombre estadio");
     tfestadio.putClientProperty("FlatLaf.style", "arc:" + 12);
@@ -280,25 +276,4 @@ public class inscriequipo extends javax.swing.JPanel {
     }
   }
 
-  /**
-   * Metodo para leer de un archivo txt el nombre de usuario iniciado
-   *
-   * @param nombreArchivo
-   * @return devuelve lo que hay en el archivo txt
-   */
-  private static String leerDesdeArchivo(String nombreArchivo) {
-    StringBuilder contenido = new StringBuilder();
-
-    try (BufferedReader reader = new BufferedReader(new FileReader(nombreArchivo))) {
-      String linea;
-      while ((linea = reader.readLine()) != null) {
-        contenido.append(linea);
-      }
-      System.out.println("Información leída desde el archivo: " + nombreArchivo);
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-
-    return contenido.toString();
-  }
 }

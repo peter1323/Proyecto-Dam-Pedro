@@ -172,10 +172,14 @@ public class actuequipo extends javax.swing.JPanel {
     String nequipo = tfnombre.getText();
     String estadio = tfestadio.getText();
 
-    sql.actualizarEquipo(nequipo, estadio);
-
-    tfnombre.setText("");
-    tfestadio.setText("");
+    //if para campos vacios
+    if (nequipo.isBlank() || estadio.isBlank()) {
+      JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
+    } else {
+      sql.actualizarEquipo(nequipo, estadio);
+      tfnombre.setText("");
+      tfestadio.setText("");
+    }
 
   }//GEN-LAST:event_btnactuequipoActionPerformed
 

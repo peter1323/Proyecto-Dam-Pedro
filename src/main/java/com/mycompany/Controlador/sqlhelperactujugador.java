@@ -7,9 +7,7 @@ package com.mycompany.Controlador;
 import com.mycompany.Modelo.Equipo;
 import com.mycompany.Modelo.Jugadores;
 import com.mycompany.Modelo.Usuarios;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
@@ -25,31 +23,9 @@ import org.hibernate.query.Query;
  */
 public class sqlhelperactujugador {
 
-  private String nombreArchivo = "src/main/resources/nombreusuario.txt";
-  private String contenidoLeido = leerDesdeArchivo(nombreArchivo);
+  private String contenidoLeido = SesionUsuario.getUsuario();
   private int idusuario;
 
-  /**
-   * Este metodo es para leer desde un archivo txt el nombre del usuario iniciado
-   * @param nombreArchivo archivo txt con el nombre de usuario logeado
-   * @return  devuelve lo escrito en le txt
-   */
-  private static String leerDesdeArchivo(String nombreArchivo) {
-    StringBuilder contenido = new StringBuilder();
-
-    try (BufferedReader reader = new BufferedReader(new FileReader(nombreArchivo))) {
-      String linea;
-      while ((linea = reader.readLine()) != null) {
-        contenido.append(linea);
-      }
-      System.out.println("Información leída desde el archivo: " + nombreArchivo);
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-
-    return contenido.toString();
-  }
-  
     /**
    * metodo para obtener id de usuario
    * @return devuelve el id del usuario
@@ -114,7 +90,17 @@ public class sqlhelperactujugador {
 
       if (equipo != null) {
         // Obtener el jugador por nombre y perteneciente al equipo
-        Jugadores jugador = findJugadorByNombreYEquipo(nombreJugador, equipo);
+        List<Jugadores> encontrados = findJugadoresByNombreYEquipo(nombreJugador, equipo);
+        Jugadores jugador = encontrados.isEmpty() ? null : encontrados.get(0);
+        // Si hay varios con el mismo nombre, el usuario elige por dorsal
+        if (encontrados.size() > 1) {
+          Object dorsal = JOptionPane.showInputDialog(null, "Hay varios jugadores con ese nombre. Elige el dorsal:", "Actualizar jugador",
+            JOptionPane.QUESTION_MESSAGE, null, encontrados.stream().map(Jugadores::getDorsal).toArray(), jugador.getDorsal());
+          if (dorsal == null) {
+            return;
+          }
+          jugador = encontrados.stream().filter(j -> dorsal.equals(j.getDorsal())).findFirst().get();
+        }
 
         if (jugador != null) {
           // Actualizar el nombre del jugador
@@ -150,10 +136,10 @@ public class sqlhelperactujugador {
     /**
      * Metodo para buscar jugador de un equipo
      * @param nombreJugador nombre jugador
-     * @param equipo el equipo en el quye buscar
-     * @return devuelve el jugador
+     * @param equipo el equipo en el que buscar
+     * @return devuelve los jugadores con ese nombre
      */
-  private Jugadores findJugadorByNombreYEquipo(String nombreJugador, Equipo equipo) {
+  private List<Jugadores> findJugadoresByNombreYEquipo(String nombreJugador, Equipo equipo) {
     try (Session session = HibernateUtil.getSessionFactory().openSession()) {
       CriteriaBuilder builder = session.getCriteriaBuilder();
       CriteriaQuery<Jugadores> criteria = builder.createQuery(Jugadores.class);
@@ -163,11 +149,11 @@ public class sqlhelperactujugador {
         .where(builder.equal(root.get("nombrejugador"), nombreJugador),
           builder.equal(root.get("equipo"), equipo));
 
-      return session.createQuery(criteria).uniqueResult();
+      return session.createQuery(criteria).list();
     } catch (Exception e) {
       e.printStackTrace();
     }
-    return null;
+    return List.of();
   }
 
 /**

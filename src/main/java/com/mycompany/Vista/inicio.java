@@ -42,7 +42,13 @@ public class inicio extends javax.swing.JPanel {
     //tabla equipos
     List<Equipo> lista = sql.selectEquipos();
     DefaultTableModel tableModel = (DefaultTableModel) Tablaequipos.getModel();
+    //quita las filas vacias que trae la tabla del diseñador
+    tableModel.setRowCount(0);
     for (Equipo e : lista) {
+      //if para que tambien salgan los equipos que aun no tienen entrenador
+      if (e.getEntrenadoreses().isEmpty()) {
+        tableModel.addRow(new Object[]{e.getNombreEquipo(), e.getCiudad(), e.getEstadio(), "", "", ""});
+      }
       for (Entrenadores entrenador : e.getEntrenadoreses()) {
         tableModel.addRow(new Object[]{
           e.getNombreEquipo(),
@@ -57,6 +63,7 @@ public class inicio extends javax.swing.JPanel {
     //tabla jugadores
     List<Jugadores> listaa = sql.selectjugadores();
     DefaultTableModel tableModel1 = (DefaultTableModel) tablajugadores.getModel();
+    tableModel1.setRowCount(0);
 
     for (Jugadores j : listaa) {
       tableModel1.addRow(new Object[]{

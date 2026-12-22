@@ -5,12 +5,9 @@
 package com.mycompany.Vista;
 
 import com.formdev.flatlaf.intellijthemes.FlatLightFlatIJTheme;
+import com.mycompany.Controlador.SesionUsuario;
 import com.mycompany.Controlador.sqlhelperlogin;
 import com.mycompany.Modelo.Usuarios;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 
 import javax.swing.JOptionPane;
 
@@ -51,7 +48,7 @@ public class iniciosesion extends javax.swing.JFrame {
     labeltitulo = new javax.swing.JLabel();
     jLabel1 = new javax.swing.JLabel();
     labelregistro = new javax.swing.JLabel();
-    tfpassword = new javax.swing.JTextField();
+    tfpassword = new javax.swing.JPasswordField();
     tfusername = new javax.swing.JTextField();
     jLabel2 = new javax.swing.JLabel();
     btnini = new javax.swing.JButton();
@@ -176,7 +173,7 @@ public class iniciosesion extends javax.swing.JFrame {
     private void btniniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btniniActionPerformed
     // TODO add your handling code here:
     String usu = tfusername.getText();
-    String cont = tfpassword.getText();
+    String cont = new String(tfpassword.getPassword());
     try {
       // Obtener la contraseña almacenada del usuario
       String contrasenaAlmacenada = sql.obtenerContrasenaDeUsuario(usu);
@@ -197,16 +194,7 @@ public class iniciosesion extends javax.swing.JFrame {
           //// Si el inicio de sesión es exitoso, guarda el usuario
           /*Usuarios user = new Usuarios();
           user.setUsuario(usu);*/
-          File f = new File("src/main/resources/nombreusuario.txt");
-
-          try (BufferedWriter writer = new BufferedWriter(new FileWriter(f))) {
-            // Escribir en el archivo
-            writer.write(usu);
-            writer.newLine();
-            System.out.println("Información guardada en el archivo: " + f);
-          } catch (IOException e) {
-            e.printStackTrace();
-          }
+          SesionUsuario.setUsuario(usu);
           // Acceder al usuario guardado esto en otro frame
           //String usuario = MiClase.getUsuarioActual();
           // Usa el valor del usuario como sea necesario en este otro frame
@@ -277,7 +265,7 @@ public class iniciosesion extends javax.swing.JFrame {
   private javax.swing.JPanel jPanel1;
   private javax.swing.JLabel labelregistro;
   private javax.swing.JLabel labeltitulo;
-  private javax.swing.JTextField tfpassword;
+  private javax.swing.JPasswordField tfpassword;
   private javax.swing.JTextField tfusername;
   // End of variables declaration//GEN-END:variables
 }

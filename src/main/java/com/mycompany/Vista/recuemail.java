@@ -7,7 +7,6 @@ package com.mycompany.Vista;
 import com.formdev.flatlaf.intellijthemes.FlatLightFlatIJTheme;
 import com.mycompany.Controlador.ControladorEmail;
 import com.mycompany.Controlador.EmailUtil;
-import java.security.Principal;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -161,15 +160,25 @@ public class recuemail extends javax.swing.JFrame {
     //if si existe el email
     if (existe) {
       String nuevac = cemail.generarContrasena(8, 20);
-      final String fromemail = "pedro.garvic@educa.jcyl.es";
-      final String password = "Pedro2327";
+      //la cuenta de correo se lee de variables de entorno para no escribir la clave en el codigo
+      final String fromemail = System.getenv("NGALAXYSTAR_MAIL_USER");
+      final String password = System.getenv("NGALAXYSTAR_MAIL_PASSWORD");
+      if (fromemail == null || password == null) {
+        JOptionPane.showMessageDialog(rootPane, "El correo de la aplicación no está configurado", "Error", JOptionPane.ERROR_MESSAGE);
+        return;
+      }
       final String toemail = mail;
       System.out.println("SSLEmail Start");
       Properties props = new Properties();
-      props.put("mail.smtp.host", "smtp-mail.outlook.com");
+      props.put("mail.user", fromemail);
+      props.put("mail.smtp.host", System.getenv().getOrDefault("NGALAXYSTAR_MAIL_HOST", "smtp-mail.outlook.com"));
       props.put("mail.smtp.port", "587");
       props.put("mail.smtp.auth", "true");
       props.put("mail.smtp.starttls.enable", "true");
+      props.put("mail.smtp.starttls.required", "true");
+      props.put("mail.smtp.ssl.checkserveridentity", "true");
+      props.put("mail.smtp.connectiontimeout", "10000");
+      props.put("mail.smtp.timeout", "10000");
 
       Authenticator auth = new Authenticator() {
         protected PasswordAuthentication getPasswordAuthentication() {
@@ -177,15 +186,21 @@ public class recuemail extends javax.swing.JFrame {
         }
       };
 
-      Session session = Session.getDefaultInstance(props, auth);
+      Session session = Session.getInstance(props, auth);
       System.out.println("Session created");
       try {
-        EmailUtil.sendEmail(session, toemail, "SSLEmail Testing Subject", nuevac);
+        EmailUtil.sendEmail(session, toemail, "Recuperar contraseña NGALAXYSTAR", "Tu nueva contraseña es: " + nuevac);
       } catch (MessagingException ex) {
-        Logger.getLogger(Principal.class.getName()).log(Level.SEVERE, null, ex);
+        Logger.getLogger(recuemail.class.getName()).log(Level.SEVERE, null, ex);
+        JOptionPane.showMessageDialog(rootPane, "No se ha podido enviar el correo. Tu contraseña no ha cambiado", "Error", JOptionPane.ERROR_MESSAGE);
+        return;
+      }
+      //solo se cambia la contraseña si el correo se ha enviado bien
+      if (!cemail.actualizarContrasena(mail, nuevac)) {
+        JOptionPane.showMessageDialog(rootPane, "No se ha podido cambiar la contraseña. Ignora el correo y usa la anterior", "Error", JOptionPane.ERROR_MESSAGE);
+        return;
       }
       JOptionPane.showMessageDialog(rootPane, "Se le ha enviado el correo de recuperar contraseña");
-      cemail.actualizarContrasena(mail, nuevac);
       if (loginn == null) {
         loginn = new iniciosesion();
         loginn.setVisible(true);

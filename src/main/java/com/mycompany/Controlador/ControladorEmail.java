@@ -83,8 +83,9 @@ public class ControladorEmail {
    * Este metodo es para guardar la contraseña nueva en la base de datos
    * @param email se pasa el email del usuario
    * @param contrasena contraseña
+   * @return true si se ha cambiado
    */
-  public void actualizarContrasena(String email, String contrasena) {
+  public boolean actualizarContrasena(String email, String contrasena) {
     Session session = HibernateUtil.getSessionFactory().openSession();
     // Comienza una transacción
     Transaction transaction = null;
@@ -112,6 +113,7 @@ public class ControladorEmail {
 
         // Confirma la transacción
         transaction.commit();
+        return true;
       } else {
         System.out.println("Usuario no encontrado.");
       }
@@ -125,5 +127,6 @@ public class ControladorEmail {
       // Cierra la sesión de Hibernate
       session.close();
     }
+    return false;
   }
 }

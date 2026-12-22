@@ -181,8 +181,8 @@ public class inscrijugador extends javax.swing.JPanel {
       String dorsalText = tfdorsal.getText();
       String nombre = tfnombre.getText();
 
-      //este if es por si es entero o no
-      if (esEntero(dorsalText)) {
+      //este if es por si es un numero entero entre 0 y 99
+      if (esDorsalValido(dorsalText)) {
         //este if es para el numero de jugadores en un equipo
         if (sql.obtenerConteoJugadoresPorEquipo() >= 12) {
           JOptionPane.showMessageDialog(this, "maximo de jugadores en tu equipo", "jugadores", JOptionPane.WARNING_MESSAGE);
@@ -201,7 +201,7 @@ public class inscrijugador extends javax.swing.JPanel {
         }
 
       } else {
-        JOptionPane.showMessageDialog(this, "dorsal tiene que ser numero entero", "entero", JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this, "El dorsal tiene que ser un número entre 0 y 99", "Dorsal", JOptionPane.WARNING_MESSAGE);
       }
 
     }
@@ -213,10 +213,10 @@ public class inscrijugador extends javax.swing.JPanel {
    * @param texto el texto pasado para comprobar si es entero
    * @return devuelve true o false
    */
-  private static boolean esEntero(String texto) {
+  private static boolean esDorsalValido(String texto) {
     try {
-      Integer.parseInt(texto);
-      return true;
+      int dorsal = Integer.parseInt(texto);
+      return dorsal >= 0 && dorsal <= 99;
     } catch (NumberFormatException e) {
       return false;
     }

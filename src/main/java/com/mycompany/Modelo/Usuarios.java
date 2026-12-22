@@ -27,7 +27,7 @@ public class Usuarios implements java.io.Serializable {
   @Column(name = "contrasena", length = 255, nullable = false, unique = true)
   private String contrasena;
 
-  @Column(name = "email", length = 50, nullable = false)
+  @Column(name = "email", length = 50, nullable = false, unique = true)
   private String email;
 
   @Column(name = "nombre", length = 100, nullable = false)

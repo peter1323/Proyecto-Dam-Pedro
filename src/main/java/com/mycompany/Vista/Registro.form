@@ -137,7 +137,7 @@
             <Property name="toolTipText" type="java.lang.String" value="nombre del presidente"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="tfpassword">
+        <Component class="javax.swing.JPasswordField" name="tfpassword">
           <Properties>
             <Property name="toolTipText" type="java.lang.String" value="contrase&#xf1;a"/>
           </Properties>
